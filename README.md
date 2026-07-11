@@ -36,3 +36,24 @@ Unternehmensanfragen und Pilotprojekte werden individuell geprüft und schriftli
 ---
 
 © Rhodium Germany. Alle Rechte vorbehalten.
+
+---
+
+## Geplanter Zusatzbaustein: Rhodium Eingangsgateway
+
+Für langsame oder schlecht strukturierte Kundenschnittstellen ist ein vorgeschaltetes Eingangsgateway vorgesehen.
+
+Mögliche Aufgaben:
+
+- Annahme und kontrollierte Weiterleitung freigegebener Datenströme
+- Pufferung bei schwankender Übertragungsgeschwindigkeit
+- Begrenzung von Lastspitzen
+- sichere Verbindungsverwaltung
+- Bündelung geeigneter Übertragungsvorgänge
+- technische Prüfung von Größe, Format und Übertragungsstatus
+
+Das Gateway soll Nutzdaten nicht fachlich auswerten und nicht dauerhaft speichern, sofern dies im jeweiligen Kundenauftrag so vereinbart und technisch umgesetzt wird.
+
+Die tatsächlich erreichbare Geschwindigkeit hängt weiterhin von Netzwerk, Kundensystem, Protokoll, Datenmenge und Serverkapazität ab. Leistungswerte werden erst nach einem konkreten Testaufbau veröffentlicht.
+
+Dieser Baustein befindet sich derzeit in Planung und ist kein bereits zugesicherter Bestandteil des Standardangebots.
