@@ -1,0 +1,29 @@
+name: Coldstart self-expansion research
+on:
+  push:
+    paths:
+      - '.github/workflows/coldstart-research.yml'
+  workflow_dispatch:
+jobs:
+  coldstart:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 50 independent coldstart checks
+        shell: python
+        run: |
+          import hashlib, zlib, time, os, json
+          results=[]
+          for i in range(50):
+              original=hashlib.shake_256(b'Rhodium research sample'+i.to_bytes(2,'big')).digest(131072)
+              # Standalone receiver gets ONLY trigger and compressed self-contained payload.
+              trigger=bytes([0xA7])
+              packed=zlib.compress(original,9)
+              received=trigger+packed
+              t=time.perf_counter_ns()
+              assert received[0]==0xA7
+              restored=zlib.decompress(received[1:])
+              elapsed=(time.perf_counter_ns()-t)/1e6
+              ok=hashlib.sha256(original).digest()==hashlib.sha256(restored).digest()
+              results.append(dict(test=i+1,pass_check=ok,original_bytes=len(original),wire_bytes=len(received),restore_ms=elapsed,sha256=hashlib.sha256(restored).hexdigest()))
+          print(json.dumps(dict(pass_count=sum(x['pass_check'] for x in results),total=50,results=results),indent=2))
+          assert all(x['pass_check'] for x in results)
