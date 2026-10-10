@@ -1,0 +1,48 @@
+name: PRIVATE REAL enwik9 Hutter fixed-path attempt - fail closed
+on:
+  push:
+    paths:
+      - '.github/workflows/hutter-live-real-enwik9.yml'
+  workflow_dispatch:
+jobs:
+  real-hutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enforce identical frozen path, require real enwik9 and real decoder
+        shell: bash
+        env:
+          RHODIUM_HUTTER_ENWIK9_PATH: benchmarks/enwik9
+          RHODIUM_HUTTER_CODEC_CONFIG: benchmarks/hutter-real-codec.json
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, sys
+          root=pathlib.Path.cwd()
+          frozen=json.loads((root/"benchmarks/FROZEN-9BIT-BASELINE-V1.json").read_text())
+          exact=frozen["source_git_blob_sha1"]
+          actual=subprocess.check_output(["git","hash-object",frozen["source_path"]], text=True).strip()
+          assert exact == actual, f"BLOCKED_FROZEN_PATH_MODIFIED actual={actual} expected={exact}"
+          print("FROZEN_PATH_HASH=PASS", flush=True)
+          inp=root/"benchmarks/enwik9"
+          codec=root/"benchmarks/hutter-real-codec.json"
+          blockers=[]
+          if not inp.is_file():
+              blockers.append("REAL_ENWIK9_MISSING")
+          elif inp.stat().st_size != 1_000_000_000:
+              blockers.append(f"REAL_ENWIK9_SIZE_INVALID={inp.stat().st_size}")
+          if not codec.is_file():
+              blockers.append("REAL_BOSS_ENCODER_DECODER_CONFIG_MISSING")
+          if blockers:
+              print("HUTTER_REAL_TEST=BLOCKED_BEFORE_COMPRESSION", flush=True)
+              for b in blockers: print("REASON="+b, flush=True)
+              print("NO_SYNTHETIC_SUBSTITUTE=true", flush=True)
+              sys.exit(2)
+          PY
+          python3 benchmarks/hutter_enwik9_frozen_gate.py \
+            --mode execute \
+            --input benchmarks/enwik9 \
+            --codec benchmarks/hutter-real-codec.json
