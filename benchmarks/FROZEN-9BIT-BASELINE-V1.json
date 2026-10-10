@@ -1,0 +1,20 @@
+{
+  "schema": "RHODIUM_FROZEN_NINE_BIT_REFERENCE_V1",
+  "status": "FROZEN_PROTOTYPE_BASELINE_ONLY",
+  "source_repo": "BlackboxLogicCore/rhodium-zero-point",
+  "source_path": "tests/boss_9bit_preknowledge_prototype.py",
+  "source_git_blob_sha1": "168512a6a16d10dfa66b8af56271d64ebd0f2c35",
+  "passed_reference_run": "https://github.com/BlackboxLogicCore/rhodium-zero-point/actions/runs/38023233531",
+  "entry_command": "python3 tests/boss_9bit_preknowledge_prototype.py",
+  "receiver_mode": "preinstalled fixed generative knowledge",
+  "trigger": "0xA7",
+  "ignition_bit": 1,
+  "protocol_bits": 9,
+  "physically_padded_bytes": 2,
+  "original_bytes": 1048576,
+  "original_boss_core_executed": false,
+  "hutter_eligibility_proven": false,
+  "edit_policy": "Freeze baseline program and command. Only add separate check/benchmark files. Reject modified source blob.",
+  "sha_check": "git hash-object",
+  "limit": "A successful 9-bit trigger test with preinstalled receiver generator does not demonstrate a 9-bit lossless compressor for arbitrary unknown files."
+}
