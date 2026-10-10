@@ -54,7 +54,7 @@ function Get-BossInspection {
   $lines = New-Object 'System.Collections.Generic.List[string]'
   $lines.Add('RHODIUM_BOX_REPORT=BOSS_PREFLIGHT')
   $lines.Add(('DEVICE={0}' -f $env:COMPUTERNAME))
-  $lines.Add(('DATE={0}' -f ([DateTime]::Now.ToString('s')))
+  $lines.Add(('DATE={0}' -f ([DateTime]::Now.ToString('s'))))
   $paths = @(
     'D:\Rhodium-Tests\boss_9bit_catalog_full_green.py',
     'D:\Rhodium-Tests\saa_one_byte_research.py',
@@ -93,7 +93,7 @@ function Invoke-ExistingBossTest {
   $lines = New-Object 'System.Collections.Generic.List[string]'
   $lines.Add('RHODIUM_BOX_REPORT=BOSS_TEST')
   $lines.Add(('DEVICE={0}' -f $env:COMPUTERNAME))
-  $lines.Add(('DATE={0}' -f ([DateTime]::Now.ToString('s')))
+  $lines.Add(('DATE={0}' -f ([DateTime]::Now.ToString('s'))))
   $target = 'D:\Rhodium-Tests\boss_9bit_catalog_full_green.py'
   if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
     $lines.Add('TEST_EXECUTED=false')
