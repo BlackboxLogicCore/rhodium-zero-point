@@ -1,0 +1,28 @@
+name: PRIVATE Frozen Path 9-bit Three Types and Hutter Preflight
+on:
+  push:
+    paths:
+      - '.github/workflows/frozen-path-9bit-3benchmarks.yml'
+      - 'tests/fixed_path_evidence_suite.py'
+  workflow_dispatch:
+jobs:
+  frozen-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run original locked path plus three genuinely different synthetic cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tests/fixed_path_evidence_suite.py
+      - name: Preserve private measured results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhodium-fixed-path-9bit-private-evidence
+          path: artifacts/fixed-path-9bit/
+          retention-days: 30
+          if-no-files-found: warn
