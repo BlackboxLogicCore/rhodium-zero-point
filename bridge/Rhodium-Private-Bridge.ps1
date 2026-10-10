@@ -150,6 +150,142 @@ function Invoke-ExistingBossTest {
   return ($lines -join [Environment]::NewLine)
 }
 
+function Get-FullBenchmarkInventory {
+  # Read-only search across mounted local volumes. Full path manifest stays on the PC.
+  # No content uploads, deletion, moves, core modifications, or arbitrary commands.
+  $started = [DateTime]::UtcNow
+  $stamp = [DateTime]::Now.ToString('yyyyMMdd-HHmmss')
+  $outDir = Join-Path $env:USERPROFILE 'Rhodium-Benchmark-Inventar'
+  New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+  $manifestPath = Join-Path $outDir ('FILES-' + $stamp + '.csv')
+  $errorPath = Join-Path $outDir ('ERRORS-' + $stamp + '.csv')
+  $manifest = [System.IO.StreamWriter]::new($manifestPath, $false, [Text.UTF8Encoding]::new($false))
+  $errorsWriter = [System.IO.StreamWriter]::new($errorPath, $false, [Text.UTF8Encoding]::new($false))
+  $manifest.WriteLine('"Path","Bytes","LastWriteUTC","Classification","SHA256","HashStatus"')
+  $errorsWriter.WriteLine('"Path","ErrorType"')
+  $total = [long]0
+  $candidates = [long]0
+  $hashed = [long]0
+  $hashDeferred = [long]0
+  $counter = @{ Errors = [long]0 }
+  $links = [long]0
+  $directories = [long]0
+  $bytesHashed = [long]0
+  $drivesSeen = [System.Collections.Generic.List[string]]::new()
+  $deadline = $started.AddMinutes(20)
+  $timeLimited = $false
+  $namePattern = '(?i)rhodium|benchmark|bench[-_ ]|evidence|proof|test|roundtrip|restore|matrix|fingerprint|reconstruct|cold|warm|delta|juno|earthscope|hutter|kaggle|cloudflare|m[a-z]*box|boss|dataset|receipt|sha256|manifest|telemetry|log10k|compression|pipeline|security|replay|trace|audit'
+  $sensitivePattern = '(?i)(token|secret|password|credential|private[-_]?key|\.env|kaggle\.json)'
+  function CsvCell([object]$Value) {
+    if ($null -eq $Value) { $Value = '' }
+    return ('"' + ([string]$Value).Replace('"','""') + '"')
+  }
+  function RecordIssue([string]$Path, [string]$Type) {
+    $counter.Errors++
+    $errorsWriter.WriteLine((CsvCell $Path) + ',' + (CsvCell $Type))
+  }
+  try {
+    $volumes = @([IO.DriveInfo]::GetDrives() | Where-Object {
+      $_.IsReady -and $_.DriveType -in @([IO.DriveType]::Fixed,[IO.DriveType]::Removable)
+    })
+    foreach ($drive in $volumes) {
+      $root = $drive.RootDirectory.FullName
+      $drivesSeen.Add($root)
+      $pending = [System.Collections.Generic.Stack[string]]::new()
+      $pending.Push($root)
+      while ($pending.Count -gt 0) {
+        if ([DateTime]::UtcNow -gt $deadline) { $timeLimited = $true; break }
+        $current = $pending.Pop()
+        $directories++
+        try {
+          foreach ($entry in [IO.Directory]::EnumerateFileSystemEntries($current)) {
+            try {
+              $attr = [IO.File]::GetAttributes($entry)
+              if (($attr -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+                $links++
+                RecordIssue $entry 'REPARSE_POINT_NOT_FOLLOWED'
+                continue
+              }
+              if (($attr -band [IO.FileAttributes]::Directory) -ne 0) {
+                if ($entry -ne $outDir) { $pending.Push($entry) }
+                continue
+              }
+              $f = [IO.FileInfo]::new($entry)
+              $size = [long]$f.Length
+              $total++
+              $candidate = [regex]::IsMatch($entry,$namePattern)
+              $classification = if ($candidate) { 'BENCHMARK_CANDIDATE' } else { 'UNCLASSIFIED_KEEP' }
+              $hashStatus = 'NOT_REQUIRED_FOR_NAME_SCAN'
+              $hash = ''
+              if ($candidate) {
+                $candidates++
+                if ([regex]::IsMatch($entry,$sensitivePattern)) {
+                  $hashDeferred++
+                  $hashStatus = 'SENSITIVE_NOT_OPENED'
+                } elseif ($size -gt 134217728 -or ($bytesHashed + $size) -gt 2147483648) {
+                  $hashDeferred++
+                  $hashStatus = 'PENDING_CONTENT_HASH'
+                } else {
+                  try {
+                    $hash = (Get-FileHash -LiteralPath $entry -Algorithm SHA256 -ErrorAction Stop).Hash
+                    $hashed++
+                    $bytesHashed += $size
+                    $hashStatus = 'SHA256_COMPLETE'
+                  } catch {
+                    $hashDeferred++
+                    $hashStatus = 'HASH_READ_ERROR'
+                    RecordIssue $entry $_.Exception.GetType().Name
+                  }
+                }
+              }
+              $row = @(
+                (CsvCell $entry), (CsvCell $size),
+                (CsvCell $f.LastWriteTimeUtc.ToString('o')),
+                (CsvCell $classification), (CsvCell $hash), (CsvCell $hashStatus)
+              ) -join ','
+              $manifest.WriteLine($row)
+              if (($total % 5000) -eq 0) { $manifest.Flush(); $errorsWriter.Flush() }
+            } catch {
+              RecordIssue $entry $_.Exception.GetType().Name
+            }
+          }
+        } catch {
+          RecordIssue $current ('DIRECTORY_' + $_.Exception.GetType().Name)
+        }
+      }
+      if ($timeLimited) { break }
+    }
+  } finally {
+    $manifest.Flush(); $manifest.Dispose()
+    $errorsWriter.Flush(); $errorsWriter.Dispose()
+  }
+  $status = if ($timeLimited -or $counter.Errors -gt 0) { 'PARTIAL_UNKNOWN_AREAS' } else { 'ALL_ENUMERABLE_LOCAL_DRIVES_INDEXED' }
+  $lines = @(
+    'RHODIUM_BOX_REPORT=FULL_BENCHMARK_INVENTORY',
+    ('DATE={0}' -f [DateTime]::Now.ToString('s')),
+    ('STATUS={0}' -f $status),
+    ('SCANNED_DRIVES={0}' -f ($drivesSeen -join ';')),
+    ('FILES_INDEXED={0}' -f $total),
+    ('DIRECTORIES_TRAVERSED={0}' -f $directories),
+    ('BENCHMARK_FILENAME_OR_PATH_CANDIDATES={0}' -f $candidates),
+    ('CANDIDATES_HASHED={0}' -f $hashed),
+    ('CANDIDATE_HASHES_PENDING={0}' -f $hashDeferred),
+    ('INACCESSIBLE_OR_SKIPPED={0}' -f $counter.Errors),
+    ('REPARSE_POINTS_NOT_FOLLOWED={0}' -f $links),
+    ('TIME_LIMIT_REACHED={0}' -f $timeLimited),
+    ('LOCAL_REPORT_DIRECTORY={0}' -f $outDir),
+    ('LOCAL_FILES_MANIFEST={0}' -f (Split-Path $manifestPath -Leaf)),
+    ('LOCAL_ERRORS_MANIFEST={0}' -f (Split-Path $errorPath -Leaf)),
+    'UNCLASSIFIED_FILES_RETAINED_IN_LOCAL_INDEX=true',
+    'ABSENCE_DOES_NOT_PROVE_DELETION=true',
+    'FILE_CONTENTS_TRANSMITTED=false',
+    'NO_DELETION_OR_MOVE=true',
+    'CORE_CHANGED=false',
+    'WEBSITE_PUBLISHED=false'
+  )
+  return ($lines -join [Environment]::NewLine)
+}
+
 function Get-StatusReport {
   return (@(
     'RHODIUM_BOX_REPORT=STATUS',
@@ -193,13 +329,14 @@ try {
     if ($null -ne $issue.pull_request) { continue }
     if ([string]$issue.user.login -ine 'BlackboxLogicCore') { continue }
     $title = [string]$issue.title
-    if ($title -notin @('RHODIUM: FIND-TEST','RHODIUM: STATUS','RHODIUM: BOSS-PREFLIGHT','RHODIUM: BOSS-TEST')) { continue }
+    if ($title -notin @('RHODIUM: FIND-TEST','RHODIUM: STATUS','RHODIUM: BOSS-PREFLIGHT','RHODIUM: BOSS-TEST','RHODIUM: EVIDENCE-SCAN')) { continue }
     $number = [int]$issue.number
     $report = switch ($title) {
       'RHODIUM: FIND-TEST' { Get-Inventory }
       'RHODIUM: STATUS' { Get-StatusReport }
       'RHODIUM: BOSS-PREFLIGHT' { Get-BossInspection }
       'RHODIUM: BOSS-TEST' { Invoke-ExistingBossTest }
+      'RHODIUM: EVIDENCE-SCAN' { Get-FullBenchmarkInventory }
     }
     $null = Run-Gh @('api','-X','POST',("repos/{0}/issues/{1}/comments" -f $Repo,$number),'-f',('body=' + $report))
     $null = Run-Gh @('api','-X','PATCH',("repos/{0}/issues/{1}" -f $Repo,$number),'-f','state=closed')
