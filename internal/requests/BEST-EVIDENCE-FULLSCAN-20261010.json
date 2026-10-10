@@ -1,0 +1,61 @@
+{
+  "schema": "RHODIUM_BEST_EVIDENCE_FULLSCAN_TASK_V1",
+  "created_local_date": "2026-10-10",
+  "target": "OWNER_LAPTOP_AND_LOCAL_RHODIUM_BOX",
+  "authorization": "owner requested inventory and tidy; NO irreversible deletion or credential access",
+  "dispatch_status": "STAGED_IN_PRIVATE_GITHUB_NOT_EXECUTED_ON_LAPTOP",
+  "delivery_mechanism": "GitHub request is a handoff only; current approved bridge cannot execute this new task. Require an authenticated existing owner agent/local Windows execution.",
+  "task_id": "BEST-EVIDENCE-FULLSCAN-20261010",
+  "priority": "complete local evidence and benchmark inventory without regression",
+  "scope": {
+    "roots": [
+      "C:\\",
+      "D:\\"
+    ],
+    "focus": [
+      "Desktop incl. numeric filenames",
+      "Documents",
+      "Downloads",
+      "Rhodium-Germany/BOXEN",
+      "Rhodium-Tests",
+      "competition results",
+      "BEST-EVIDENCE-REGISTER",
+      "accessible local synced folders"
+    ],
+    "skip": [
+      "OS and program installation directories",
+      "secret/credential stores",
+      "tokens/API keys",
+      "browser profiles",
+      "system caches",
+      "reparse points"
+    ]
+  },
+  "protected_items": [
+    "Best Evidence Kabel-Token",
+    "any API-Token",
+    "Kaggle token",
+    "cloud credentials",
+    "passwords",
+    "private keys",
+    "original verified baselines",
+    "core source code",
+    "daughter's private files"
+  ],
+  "stages": [
+    "1. Inventory ALL user-data and Rhodium-related files across C and D; record paths/sizes/timestamps and reasons for exclusions.",
+    "2. Identify evidence from original test outputs, links, SHA256 manifests, restore reports, live-vs-synthetic/Cold-vs-Warm labels; grade proof strength without inventing results.",
+    "3. Group true duplicates by file SHA-256 plus byte length, record first/second/third copies; unreadable and large files stay BLOCKED.",
+    "4. Prepare isolated indices for owner Kai Kuhnert, daughter Leilania Kuhnert, customer-only released results and review-only duplicate/quarantine proposals.",
+    "5. Customer export only after removing identities, credentials, secrets and core methods; require source link, dataset/inputs, original log, date/version, original/restored hashes, gate checks and two independent PASS.",
+    "6. Report counts, skipped/unreadable paths, proposed third-copy removals, unique best evidence by test family, and outstanding blockers.",
+    "7. Never delete/move/overwrite originals until independent archive validation and explicit deletion approval; P=0 means fail closed on uncertainty."
+  ],
+  "bundled_scan_script": "internal/tools/Rhodium-Best-Evidence-Vollinventur-20261010.ps1",
+  "expected_output": "C:\\Rhodium-Germany\\BEST-EVIDENCE-REGISTER\\INVENTUR-20261010",
+  "auto_delete": false,
+  "upload_to_public": false,
+  "contact_third_parties": false,
+  "read_or_use_tokens": false,
+  "completion_rule": "No DONE until actual local scan report exists and customer-proof packet is checked, not on GitHub commit alone."
+}
