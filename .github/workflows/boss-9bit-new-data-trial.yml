@@ -1,0 +1,18 @@
+name: PRIVATE Rhodium 9-bit trial on new synthetic datasets
+on:
+  push:
+    paths:
+      - 'tests/boss_9bit_new_data_trial.py'
+      - '.github/workflows/boss-9bit-new-data-trial.yml'
+  workflow_dispatch:
+jobs:
+  fresh-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check 3 different new data families with isolated receiver-process reconstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tests/boss_9bit_new_data_trial.py
