@@ -286,6 +286,62 @@ function Get-FullBenchmarkInventory {
   return ($lines -join [Environment]::NewLine)
 }
 
+function Get-RhodiumGatekeeperHealth {
+  # Fixed, non-destructive diagnostics. Never interprets an issue body as a command.
+  $lines = [System.Collections.Generic.List[string]]::new()
+  $lines.Add('RHODIUM_BOX_REPORT=RHODIUM_GATEKEEPER_V1')
+  $lines.Add(('DATE={0}' -f ([DateTime]::Now.ToString('s'))))
+  $lines.Add(('DEVICE={0}' -f $env:COMPUTERNAME))
+  $lines.Add('CHANNEL=PRIVATE_GITHUB_ISSUES_OUTBOUND_ONLY')
+  $lines.Add('REMOTE_SHELL=DISABLED')
+  $lines.Add('ARBITRARY_COMMANDS=DISABLED')
+  $lines.Add('ISSUE_AUTHOR_AND_EXACT_TITLE_REQUIRED=true')
+  $lines.Add(('BRIDGE_PRESENT={0}' -f (Test-Path -LiteralPath $PSCommandPath -PathType Leaf)))
+  $lines.Add(('OWNER_AGENT_PRESENT={0}' -f (Test-Path -LiteralPath 'C:\Rhodium-Germany\OWNER-LAPTOP-AGENT\RHODIUM-OWNER-AGENT-V1\Rhodium-Owner-Agent.ps1' -PathType Leaf)))
+  $lines.Add(('PYTHON_PRESENT={0}' -f [bool](Get-Command python -ErrorAction SilentlyContinue)))
+  $lines.Add(('GH_CLI_PRESENT={0}' -f [bool](Get-Command gh -ErrorAction SilentlyContinue)))
+  try {
+    $isPrivate = (Run-Gh @('api',('repos/{0}' -f $Repo),'--jq','.private')).Trim()
+    $lines.Add(('GITHUB_REPOSITORY_PRIVATE={0}' -f ($isPrivate -eq 'true')))
+  } catch {
+    $lines.Add('GITHUB_REPOSITORY_PRIVATE=UNKNOWN')
+  }
+  try {
+    $task = Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+    $lines.Add(('SCHEDULED_TASK_PRESENT=true'))
+    $lines.Add(('SCHEDULED_TASK_STATE={0}' -f $task.State))
+    $info = Get-ScheduledTaskInfo -TaskName $TaskName -ErrorAction Stop
+    $lines.Add(('SCHEDULED_TASK_LAST_RESULT={0}' -f $info.LastTaskResult))
+  } catch {
+    $lines.Add('SCHEDULED_TASK_STATUS=UNKNOWN_OR_MISSING')
+  }
+  try {
+    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
+    $lines.Add(('FREE_RAM_MIB={0:N0}' -f ($os.FreePhysicalMemory / 1024)))
+    $lines.Add(('FREE_VIRTUAL_MEMORY_MIB={0:N0}' -f ($os.FreeVirtualMemory / 1024)))
+  } catch {
+    $lines.Add('MEMORY_STATUS=UNKNOWN')
+  }
+  foreach ($driveLetter in @('C:','D:')) {
+    $ready = Test-Path -LiteralPath ($driveLetter + '\') -PathType Container
+    $lines.Add(('DRIVE_{0}_AVAILABLE={1}' -f $driveLetter.Substring(0,1),$ready))
+  }
+  $lines.Add(('HUTTER_EXISTING_REPORT_PRESENT={0}' -f (Test-Path -LiteralPath 'D:\Rhodium-Tests\HUTTER-REAL-20261007-A1\report.json' -PathType Leaf)))
+  $lines.Add(('HUTTER_LOCAL_RUN_FOLDER_PRESENT={0}' -f (Test-Path -LiteralPath 'D:\Rhodium-Tests\HUTTER-REAL-20261007-A1' -PathType Container)))
+  $enwikCandidate = 'D:\Rhodium-Germany.__MIGRATION__\Runtime\owner-task-engine\RHODIUM-MAMA-NATIVE\runs\HUTTER-20261001-050540\enwik9'
+  $foundEnwik = Test-Path -LiteralPath $enwikCandidate -PathType Leaf
+  $lines.Add(('ENWIK9_KNOWN_OLD_LOCATION_PRESENT={0}' -f $foundEnwik))
+  if ($foundEnwik) {
+    try { $lines.Add(('ENWIK9_KNOWN_OLD_LOCATION_BYTES={0}' -f (Get-Item -LiteralPath $enwikCandidate -ErrorAction Stop).Length)) }
+    catch { $lines.Add('ENWIK9_KNOWN_OLD_LOCATION_BYTES=UNKNOWN') }
+  }
+  $lines.Add('DIAGNOSTIC_ONLY=true')
+  $lines.Add('NO_CORE_OR_FILES_MODIFIED=true')
+  $lines.Add('NO_SOURCE_CODE_OR_CREDENTIALS_TRANSMITTED=true')
+  $lines.Add('NO_NEW_HUTTER_TEST_EXECUTED=true')
+  return ($lines -join [Environment]::NewLine)
+}
+
 function Get-StatusReport {
   return (@(
     'RHODIUM_BOX_REPORT=STATUS',
@@ -329,7 +385,7 @@ try {
     if ($null -ne $issue.pull_request) { continue }
     if ([string]$issue.user.login -ine 'BlackboxLogicCore') { continue }
     $title = [string]$issue.title
-    if ($title -notin @('RHODIUM: FIND-TEST','RHODIUM: STATUS','RHODIUM: BOSS-PREFLIGHT','RHODIUM: BOSS-TEST','RHODIUM: EVIDENCE-SCAN')) { continue }
+    if ($title -notin @('RHODIUM: FIND-TEST','RHODIUM: STATUS','RHODIUM: BOSS-PREFLIGHT','RHODIUM: BOSS-TEST','RHODIUM: EVIDENCE-SCAN','RHODIUM: GATEKEEPER')) { continue }
     $number = [int]$issue.number
     $report = switch ($title) {
       'RHODIUM: FIND-TEST' { Get-Inventory }
@@ -337,6 +393,7 @@ try {
       'RHODIUM: BOSS-PREFLIGHT' { Get-BossInspection }
       'RHODIUM: BOSS-TEST' { Invoke-ExistingBossTest }
       'RHODIUM: EVIDENCE-SCAN' { Get-FullBenchmarkInventory }
+      'RHODIUM: GATEKEEPER' { Get-RhodiumGatekeeperHealth }
     }
     $null = Run-Gh @('api','-X','POST',("repos/{0}/issues/{1}/comments" -f $Repo,$number),'-f',('body=' + $report))
     $null = Run-Gh @('api','-X','PATCH',("repos/{0}/issues/{1}" -f $Repo,$number),'-f','state=closed')
