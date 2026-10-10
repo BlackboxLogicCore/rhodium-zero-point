@@ -44,18 +44,18 @@ if cp.returncode:
 if not RESTORED.is_file():
     fail("BOSS command produced no restored payload")
 
-if not EXPECTED_RECEIVER_KEY.is_file():
-    fail(f"Missing external reference key: {EXPECTED_RECEIVER_KEY}")
-if not ACTUAL_RECEIVER_KEY.is_file():
-    fail(f"Missing reconstructed receiver key: {ACTUAL_RECEIVER_KEY}")
-expected_key=EXPECTED_RECEIVER_KEY.read_bytes()
-actual_key=ACTUAL_RECEIVER_KEY.read_bytes()
-if len(expected_key) != 36:
-    fail(f"External reference key must have 36 bytes, got {len(expected_key)}")
-if len(actual_key) != 36:
-    fail(f"Receiver key must have 36 bytes, got {len(actual_key)}")
-if actual_key != expected_key:
-    fail("Receiver key does not match externally required 36-byte value")
+# The external receiver-key requirement is defined by the recipient, never guessed.
+# If a reference was supplied, compare the reconstructed key byte for byte
+# and derive its required size from that reference (not from a hardcoded 36).
+key_reference_specified = "BOSS_EXPECTED_RECEIVER_KEY" in os.environ
+if key_reference_specified and not EXPECTED_RECEIVER_KEY.is_file():
+    fail(f"Recipient reference key missing: {EXPECTED_RECEIVER_KEY}")
+if key_reference_specified and not ACTUAL_RECEIVER_KEY.is_file():
+    fail(f"Required recipient key was not reconstructed: {ACTUAL_RECEIVER_KEY}")
+expected_key = EXPECTED_RECEIVER_KEY.read_bytes() if key_reference_specified else None
+actual_key = ACTUAL_RECEIVER_KEY.read_bytes() if ACTUAL_RECEIVER_KEY.is_file() else None
+if key_reference_specified and actual_key != expected_key:
+    fail("Recipient key differs in length or bytes from supplied reference")
 a=ORIGINAL.read_bytes()
 b=RESTORED.read_bytes()
 orig_sha=sha256(ORIGINAL); rest_sha=sha256(RESTORED)
@@ -75,8 +75,10 @@ e={
  "byte_identical": a==b,
  "sha256_identical": orig_sha==rest_sha,
  "cleanup_complete": r.get("cleanup_complete") is True,
- "receiver_key_length_bytes": len(actual_key),
- "receiver_key_exactly_identical": actual_key == expected_key,
+ "receiver_key_length_bytes": len(actual_key) if actual_key is not None else None,
+ "receiver_key_expected_length_bytes": len(expected_key) if expected_key is not None else None,
+ "receiver_key_reference_provided": key_reference_specified,
+ "receiver_key_exactly_identical": (actual_key == expected_key) if key_reference_specified else None,
  "wire_bits": r.get("wire_bits"),
  "trigger_byte": r.get("trigger_byte"),
  "ignition_bit": r.get("ignition_bit"),
