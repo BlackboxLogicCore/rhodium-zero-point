@@ -66,7 +66,8 @@ if ($Mode -eq 'Install') {
   if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
     throw 'GitHub CLI (gh) is not installed or not in PATH. No task installed.'
   }
-  $null = Run-Gh @('auth','status')
+  $private = (Run-Gh @('api',('repos/{0}' -f $Repo),'--jq','.private')).Trim()
+  if ($private -ne 'true') { throw 'Bridge repository must remain private.' }
   $action = 'powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $PSCommandPath + '" -Mode Once'
   $result = & schtasks.exe /Create /F /SC MINUTE /MO 1 /TN $TaskName /TR $action 2>&1
   if ($LASTEXITCODE -ne 0) {
