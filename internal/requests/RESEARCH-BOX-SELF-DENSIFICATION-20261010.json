@@ -1,0 +1,53 @@
+{
+  "schema": "RHODIUM_INTERNAL_RESEARCH_SELF_DENSIFY_TASK_V1",
+  "created_utc": "2026-10-10",
+  "privacy": "PRIVATE_ONLY",
+  "target": "RESEARCH_BOX_ISOLATED",
+  "dispatch_status": "PENDING_REMOTE_BOX_CONNECTION_NOT_STARTED",
+  "delivery_mechanism": "manual authenticated execution by existing owner agent when available; GitHub commit alone is NOT box delivery",
+  "mode": "bounded autonomous non-destructive analysis and research-only optimization",
+  "priority": [
+    "preserve core and internal secrets",
+    "inventory hashes and original test results",
+    "detect missing modules and regressions",
+    "rank improvements by measured benefit",
+    "prototype strictly in disposable experimental copies",
+    "run identical performance and SHA256 roundtrip tests",
+    "require two independent PASS and full manifest",
+    "report blocked items without changing production"
+  ],
+  "customer_fingerprint": {
+    "one_byte_hint": "customer-scoped lookup hint only, not cryptographic fingerprint",
+    "cryptographic_proof": "customer-specific HMAC-SHA-256 (32 bytes) plus secure key storage",
+    "auxiliary_recognition_values": 2,
+    "must_not_claim_one_byte_tag_unique_or_secure": true,
+    "status": "PROTOTYPE_SPEC_NO_DEPLOYMENT"
+  },
+  "frozen": {
+    "reference_path": "tests/boss_9bit_preknowledge_prototype.py",
+    "expected_git_blob_sha1": "168512a6a16d10dfa66b8af56271d64ebd0f2c35",
+    "allow_mutation": false,
+    "nine_bit_logical_signal_not_proof_of_original_boss": true
+  },
+  "p0": {
+    "fail_closed_on_unknown_or_regression": true,
+    "preserve_existing_proven_baselines": true,
+    "delete_files": false,
+    "write_to_production_boxes": false,
+    "deploy_customer_module": false,
+    "require_manifest": true,
+    "two_independent_pass_required": true,
+    "do_not_claim_absolute_zero_defects": true
+  },
+  "report": [
+    "module inventory",
+    "duplicate SHA-256 groups",
+    "potential improvement backlog",
+    "measured effect vs baseline",
+    "SHA-256 restore",
+    "resource regressions",
+    "security separation",
+    "reason for every NO_CHANGE and BLOCKED"
+  ],
+  "status_in_this_conversation": "REPO_SELF_AUDIT_COMPLETED_BUT_NO_LIVE_BOX_REBUILD"
+}
