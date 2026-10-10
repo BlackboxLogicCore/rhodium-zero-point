@@ -1,0 +1,25 @@
+name: PRIVATE three distinct data classes frozen nine-bit benchmark
+on:
+  push:
+    paths:
+      - 'benchmarks/run_frozen_9bit_variants.py'
+      - '.github/workflows/frozen-9bit-three-variants.yml'
+  workflow_dispatch:
+jobs:
+  frozen-protocol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exactly one execution path; three unique dataset families; no source edits
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 benchmarks/run_frozen_9bit_variants.py
+      - name: Save private benchmark JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frozen-9bit-three-distinct-inputs
+          path: artifacts/frozen-9bit/three_distinct_inputs.json
+          if-no-files-found: ignore
