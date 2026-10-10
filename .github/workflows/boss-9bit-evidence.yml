@@ -1,25 +1,90 @@
-name: BOSS 9-bit evidence gate
+name: BOSS 9-bit real restore gate
 on:
   push:
     paths:
       - '.github/workflows/boss-9bit-evidence.yml'
+      - 'boss/**'
+      - 'tests/boss_9bit_real.py'
   workflow_dispatch:
+
 jobs:
-  evidence:
+  real-evidence:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify real BOSS test prerequisites (fail closed)
+
+      - name: Run current BOSS 9-bit restore test
         shell: bash
         run: |
+          set -euo pipefail
+          TEST="tests/boss_9bit_real.py"
+          if [ ! -f "$TEST" ]; then
+            echo "BOSS_9BIT_TEST=NOT_EXECUTED"
+            echo "EXPECTED_WIRE_BITS=9"
+            echo "EXPECTED_TRIGGER_BYTE=0xA7"
+            echo "EXPECTED_IGNITION_BIT=1"
+            echo "PASS=NO"
+            echo "REASON=Missing executable real-test harness: $TEST"
+            exit 1
+          fi
+          python3 "$TEST"
+
+      - name: Enforce measured evidence
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE="artifacts/boss-9bit/evidence.json"
+          test -f "$EVIDENCE" || { echo "PASS=NO"; echo "REASON=Missing $EVIDENCE"; exit 1; }
           python3 - <<'PY'
+          import json, sys
           from pathlib import Path
-          import sys
-          print("BOSS_9BIT_TEST=NOT_EXECUTED")
-          print("EXPECTED_WIRE_BITS=9")
-          print("EXPECTED_TRIGGER_BYTE=0xA7")
-          print("EXPECTED_IGNITION_BIT=1")
-          print("PASS=NO")
-          print("REASON=No verified BOSS executable, original payload and receiver restore evidence available in this checkout")
-          sys.exit(1)
+
+          p = Path("artifacts/boss-9bit/evidence.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+
+          required_true = [
+              "boss_complete",
+              "restore_key_and_knowledge",
+              "ignition_chain",
+              "workers_unpack",
+              "package_restored",
+              "byte_identical",
+              "sha256_identical",
+              "cleanup_complete",
+          ]
+          errors = [k for k in required_true if d.get(k) is not True]
+
+          if d.get("wire_bits") != 9:
+              errors.append("wire_bits!=9")
+          if d.get("trigger_byte") != "0xA7":
+              errors.append("trigger_byte!=0xA7")
+          if d.get("ignition_bit") != 1:
+              errors.append("ignition_bit!=1")
+          if d.get("additional_transmitted_bytes") != 0:
+              errors.append("additional_transmitted_bytes!=0")
+
+          original = d.get("original_sha256")
+          restored = d.get("restored_sha256")
+          if not original or original != restored:
+              errors.append("sha256_mismatch")
+
+          print("BOSS_COMPLETE=", d.get("boss_complete"))
+          print("RESTORE_KEY_AND_KNOWLEDGE=", d.get("restore_key_and_knowledge"))
+          print("IGNITION_CHAIN=", d.get("ignition_chain"))
+          print("WORKERS_UNPACK=", d.get("workers_unpack"))
+          print("PACKAGE_RESTORED=", d.get("package_restored"))
+          print("BYTE_IDENTICAL=", d.get("byte_identical"))
+          print("ORIGINAL_SHA256=", original)
+          print("RESTORED_SHA256=", restored)
+          print("CLEANUP_COMPLETE=", d.get("cleanup_complete"))
+          print("WIRE_BITS=", d.get("wire_bits"))
+          print("ADDITIONAL_TRANSMITTED_BYTES=", d.get("additional_transmitted_bytes"))
+
+          if errors:
+              print("PASS=NO")
+              print("REASON=" + ",".join(errors))
+              sys.exit(1)
+
+          print("PASS=YES")
           PY
