@@ -49,6 +49,107 @@ function Get-Inventory {
   return ($lines -join [Environment]::NewLine)
 }
 
+
+function Get-BossInspection {
+  $lines = New-Object 'System.Collections.Generic.List[string]'
+  $lines.Add('RHODIUM_BOX_REPORT=BOSS_PREFLIGHT')
+  $lines.Add(('DEVICE={0}' -f $env:COMPUTERNAME))
+  $lines.Add(('DATE={0}' -f ([DateTime]::Now.ToString('s')))
+  $paths = @(
+    'D:\Rhodium-Tests\boss_9bit_catalog_full_green.py',
+    'D:\Rhodium-Tests\saa_one_byte_research.py',
+    'D:\Rhodium-Tests\benchmark_epic19_multi.py',
+    'D:\Rhodium-Tests\audit_roundtrips.py',
+    'C:\Rhodium-Germany\BOXEN\03_FORSCHUNGSBOX\INBOX\MAMA\ONE-BYTE-TRIAL-DISPATCH-20261009.py',
+    'D:\Rhodium-Germany\BOXEN\03_FORSCHUNGSBOX\INBOX\MAMA\ONE-BYTE-TRIAL-DISPATCH-20261009.py'
+  )
+  foreach ($p in $paths) {
+    if (-not (Test-Path -LiteralPath $p -PathType Leaf)) {
+      $lines.Add(('FILE_MISSING={0}' -f $p))
+      continue
+    }
+    $item = Get-Item -LiteralPath $p
+    $hash = (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash
+    $raw = [IO.File]::ReadAllText($p)
+    $flags = @()
+    foreach ($term in @('sha256','restore','decompress','unpack','0xA7','0xa7','wire','receiver','original','simulate','mock','catalog','argparse')) {
+      if ($raw.IndexOf($term,[StringComparison]::OrdinalIgnoreCase) -ge 0) { $flags += $term }
+    }
+    $lines.Add(('FILE={0} | BYTES={1} | SHA256={2} | INDICATORS={3}' -f $p, $item.Length, $hash, ($flags -join ',')))
+  }
+  if (Test-Path -LiteralPath 'D:\Rhodium-Tests' -PathType Container) {
+    $matches = @(Get-ChildItem -LiteralPath 'D:\Rhodium-Tests' -File -ErrorAction SilentlyContinue |
+      Where-Object { $_.Name -match '(?i)boss|9bit|saa|restore|epic|roundtrip|hutter' } |
+      Select-Object -First 40 -ExpandProperty Name)
+    $lines.Add(('ROOT_TEST_FILES={0}' -f ($matches -join ';')))
+  }
+  $lines.Add('SOURCE_CODE_SENT=false')
+  $lines.Add('TEST_RUN=false')
+  $lines.Add('CORE_CHANGED=false')
+  return ($lines -join [Environment]::NewLine)
+}
+
+function Invoke-ExistingBossTest {
+  $lines = New-Object 'System.Collections.Generic.List[string]'
+  $lines.Add('RHODIUM_BOX_REPORT=BOSS_TEST')
+  $lines.Add(('DEVICE={0}' -f $env:COMPUTERNAME))
+  $lines.Add(('DATE={0}' -f ([DateTime]::Now.ToString('s')))
+  $target = 'D:\Rhodium-Tests\boss_9bit_catalog_full_green.py'
+  if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
+    $lines.Add('TEST_EXECUTED=false')
+    $lines.Add(('REASON=APPROVED_SCRIPT_NOT_FOUND {0}' -f $target))
+    return ($lines -join [Environment]::NewLine)
+  }
+  $python = Get-Command python -ErrorAction SilentlyContinue
+  if (-not $python) {
+    $lines.Add('TEST_EXECUTED=false')
+    $lines.Add('REASON=PYTHON_NOT_FOUND')
+    return ($lines -join [Environment]::NewLine)
+  }
+  $lines.Add(('SCRIPT_SHA256={0}' -f (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash))
+  $tmpDir = Join-Path $PSScriptRoot 'boss-bridge-reports'
+  New-Item -ItemType Directory -Force -Path $tmpDir | Out-Null
+  $nonce = [guid]::NewGuid().ToString('N')
+  $outPath = Join-Path $tmpDir ('boss-'+$nonce+'.out.txt')
+  $errPath = Join-Path $tmpDir ('boss-'+$nonce+'.err.txt')
+  $oldFlag = $env:PYTHONDONTWRITEBYTECODE
+  $env:PYTHONDONTWRITEBYTECODE = '1'
+  try {
+    $proc = Start-Process -FilePath $python.Source -ArgumentList ('"{0}"' -f $target) -WorkingDirectory 'D:\Rhodium-Tests' -PassThru -WindowStyle Hidden -RedirectStandardOutput $outPath -RedirectStandardError $errPath
+    $done = $proc.WaitForExit(300000)
+    if (-not $done) {
+      Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+      $lines.Add('TEST_EXECUTED=true')
+      $lines.Add('TEST_FINISHED=false')
+      $lines.Add('REASON=TIMEOUT_300_SECONDS')
+    } else {
+      $proc.Refresh()
+      $lines.Add('TEST_EXECUTED=true')
+      $lines.Add('TEST_FINISHED=true')
+      $lines.Add(('PROCESS_EXIT_CODE={0}' -f $proc.ExitCode))
+    }
+  } catch {
+    $lines.Add('TEST_EXECUTED=false')
+    $lines.Add(('REASON=START_FAILED {0}' -f $_.Exception.GetType().Name))
+  } finally {
+    $env:PYTHONDONTWRITEBYTECODE = $oldFlag
+  }
+  foreach ($f in @($outPath,$errPath)) {
+    if (Test-Path -LiteralPath $f) {
+      $raw = Get-Content -LiteralPath $f -ErrorAction SilentlyContinue
+      $selected = @($raw | Where-Object { $_ -match '(?i)PASS|FAIL|ERROR|SHA256|BIT_EQUAL|BITIDENT|WIRE_BITS|WIRE_BYTES|RESTOR|TRANSMITT|ORIGINAL_BYTES|BLOCKED' } | Select-Object -First 45)
+      $lines.Add(('LOG_LINES_RELEVANT={0}' -f $selected.Count))
+      foreach ($line in $selected) {
+        $clean = ([string]$line) -replace '(?i)(token|secret|password|api.key)\s*[=:]\s*\S+','$1=[REDACTED]'
+        $lines.Add(('RESULT={0}' -f $clean.Substring(0,[Math]::Min(230,$clean.Length))))
+      }
+    }
+  }
+  $lines.Add('NOTE=PROCESS_RESULT_ONLY; NOT_AN_INDEPENDENT_9BIT_END_TO_END_PROOF')
+  $lines.Add('NO_SOURCE_CODE_OR_CREDENTIALS_TRANSMITTED=true')
+  return ($lines -join [Environment]::NewLine)
+}
+
 function Get-StatusReport {
   return (@(
     'RHODIUM_BOX_REPORT=STATUS',
@@ -92,9 +193,14 @@ try {
     if ($null -ne $issue.pull_request) { continue }
     if ([string]$issue.user.login -ine 'BlackboxLogicCore') { continue }
     $title = [string]$issue.title
-    if ($title -notin @('RHODIUM: FIND-TEST','RHODIUM: STATUS')) { continue }
+    if ($title -notin @('RHODIUM: FIND-TEST','RHODIUM: STATUS','RHODIUM: BOSS-PREFLIGHT','RHODIUM: BOSS-TEST')) { continue }
     $number = [int]$issue.number
-    $report = if ($title -eq 'RHODIUM: FIND-TEST') { Get-Inventory } else { Get-StatusReport }
+    $report = switch ($title) {
+      'RHODIUM: FIND-TEST' { Get-Inventory }
+      'RHODIUM: STATUS' { Get-StatusReport }
+      'RHODIUM: BOSS-PREFLIGHT' { Get-BossInspection }
+      'RHODIUM: BOSS-TEST' { Invoke-ExistingBossTest }
+    }
     $null = Run-Gh @('api','-X','POST',("repos/{0}/issues/{1}/comments" -f $Repo,$number),'-f',('body=' + $report))
     $null = Run-Gh @('api','-X','PATCH',("repos/{0}/issues/{1}" -f $Repo,$number),'-f','state=closed')
     Write-LocalLog ('ISSUE_COMPLETED={0}; TYPE={1}' -f $number, $title)
