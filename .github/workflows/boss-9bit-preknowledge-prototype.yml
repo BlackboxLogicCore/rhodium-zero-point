@@ -1,0 +1,18 @@
+name: PRIVATE Rhodium gatekeeper preknowledge 9-bit prototype
+on:
+  push:
+    paths:
+      - 'tests/boss_9bit_preknowledge_prototype.py'
+      - '.github/workflows/boss-9bit-preknowledge-prototype.yml'
+  workflow_dispatch:
+jobs:
+  gatekeeper-prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute real subprocess with already-installed knowledge, 9-bit trigger, cascade and cleanup
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tests/boss_9bit_preknowledge_prototype.py
