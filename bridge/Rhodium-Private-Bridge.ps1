@@ -13,8 +13,8 @@ function Write-LocalLog([string]$Message) {
   Write-Output $line
 }
 
-function Run-Gh([string[]]$Args) {
-  $output = & gh @Args 2>&1
+function Run-Gh([string[]]$CliArgs) {
+  $output = & gh @CliArgs 2>&1
   if ($LASTEXITCODE -ne 0) {
     throw ('GitHub CLI failed (exit {0}): {1}' -f $LASTEXITCODE, (($output | Out-String).Trim()))
   }
@@ -80,7 +80,7 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
   exit 2
 }
 
-$mutex = New-Object System.Threading.Mutex($false, 'Local\RhodiumGermanyPrivateBridge')
+$mutex = [System.Threading.Mutex]::new($false, 'Local\RhodiumGermanyPrivateBridge')
 $locked = $false
 try {
   $locked = $mutex.WaitOne(0)
