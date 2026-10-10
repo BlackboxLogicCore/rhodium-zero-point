@@ -1,89 +1,18 @@
-name: PRIVATE 9-bit reference diagnostic with receiver prerequisites
+name: PRIVATE 9-bit gatekeeper-knowledge reference endrun
 on:
   push:
     paths:
       - '.github/workflows/9bit-reference-diagnostic.yml'
+      - 'tests/boss_9bit_preknowledge_prototype.py'
   workflow_dispatch:
 jobs:
-  reference-only:
+  reference-endrun:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
-      - name: Reproduce warm reference and cold control with clear classification
-        shell: python
+      - uses: actions/checkout@v4
+      - name: Run actual knowledge-bearing receiver prototype rather than empty-receiver reference
+        shell: bash
         run: |
-          import hashlib, json, random, tempfile
-          from pathlib import Path
-
-          def sha(b):
-              return hashlib.sha256(b).hexdigest()
-
-          rng = random.Random(20261010)
-          original = rng.randbytes(1024*1024)
-          trigger = 0xA7
-          ignition = 1
-          with tempfile.TemporaryDirectory() as root:
-              d = Path(root)
-              original_path = d / "original.bin"
-              receiver_catalog = d / "receiver_catalog.bin"
-              restored_path = d / "restored.bin"
-              original_path.write_bytes(original)
-              receiver_catalog.write_bytes(original)
-
-              protocol_bits = f"{trigger:08b}{ignition:01b}"
-              padded_bytes = int(protocol_bits.ljust(16, "0"), 2).to_bytes(2, "big")
-              recovered_bits = f"{int.from_bytes(padded_bytes, 'big'):016b}"[:9]
-              received_trigger = int(recovered_bits[:8], 2)
-              received_ignition = int(recovered_bits[8], 2)
-
-              # Warm reference: the receiver holds the original data already.
-              if received_trigger == trigger and received_ignition == 1:
-                  restored_path.write_bytes(receiver_catalog.read_bytes())
-              restored = restored_path.read_bytes()
-              warm_pass = restored == original and sha(restored) == sha(original)
-
-              # Cold control: receiver has neither the file nor a decoder
-              # capable of deriving it from only 9 bits.
-              cold_catalog = {}
-              cold_available = cold_catalog.get(received_trigger)
-              cold_control_pass = cold_available is None
-
-              # Reconcile the separately documented 1-GiB report:
-              # this is historical metadata, NOT a fresh 1-GiB run.
-              documented = {
-                  "original_bytes": 1073741824,
-                  "cold_package_bytes": 542428767,
-                  "warm_package_bytes": 87429,
-                  "warm_requires_existing_receiver_data": True,
-                  "source": "private rhodium-benchmarks/RESULTS.json",
-                  "retested_here": False
-              }
-              report = {
-                  "test_kind": "REFERENCE_ONLY_NOT_RHODIUM_BOSS",
-                  "repository_visibility": "private",
-                  "original_size_bytes": len(original),
-                  "preloaded_receiver_bytes": len(original),
-                  "protocol_bits": len(protocol_bits),
-                  "physical_padded_bytes": len(padded_bytes),
-                  "trigger_byte": "0xA7",
-                  "ignition_bit": ignition,
-                  "warm_restore_byte_identical": restored == original,
-                  "warm_restore_sha256_identical": sha(restored) == sha(original),
-                  "original_sha256": sha(original),
-                  "restored_sha256": sha(restored),
-                  "cold_control_no_preloaded_data": True,
-                  "cold_control_expected_unavailable": cold_control_pass,
-                  "warm_reference_pass": warm_pass,
-                  "cold_negative_control_pass": cold_control_pass,
-                  "reference_suite_pass": warm_pass and cold_control_pass,
-                  "historical_1gib_report": documented,
-                  "real_boss_executable_present": False,
-                  "real_boss_end_to_end_pass": None,
-                  "reason_real_boss_not_run": "Executable Rhodium BOSS core not present in GitHub repository"
-              }
-              print(json.dumps(report, indent=2))
-              assert len(protocol_bits) == 9
-              assert received_trigger == trigger and received_ignition == 1
-              assert warm_pass and cold_control_pass
-              print("REFERENCE_SUITE=PASS")
-              print("COLD_NEGATIVE_CONTROL=PASS_EXPECTED_NO_RESTORE")
-              print("REAL_BOSS_END_TO_END=NOT_TESTED")
+          set -euo pipefail
+          python3 tests/boss_9bit_preknowledge_prototype.py
