@@ -167,7 +167,7 @@ function Get-FullBenchmarkInventory {
   $candidates = [long]0
   $hashed = [long]0
   $hashDeferred = [long]0
-  $errors = [long]0
+  $counter = @{ Errors = [long]0 }
   $links = [long]0
   $directories = [long]0
   $bytesHashed = [long]0
@@ -181,7 +181,7 @@ function Get-FullBenchmarkInventory {
     return ('"' + ([string]$Value).Replace('"','""') + '"')
   }
   function RecordIssue([string]$Path, [string]$Type) {
-    $script:errors++
+    $counter.Errors++
     $errorsWriter.WriteLine((CsvCell $Path) + ',' + (CsvCell $Type))
   }
   try {
@@ -259,7 +259,7 @@ function Get-FullBenchmarkInventory {
     $manifest.Flush(); $manifest.Dispose()
     $errorsWriter.Flush(); $errorsWriter.Dispose()
   }
-  $status = if ($timeLimited -or $errors -gt 0) { 'PARTIAL_UNKNOWN_AREAS' } else { 'ALL_ENUMERABLE_LOCAL_DRIVES_INDEXED' }
+  $status = if ($timeLimited -or $counter.Errors -gt 0) { 'PARTIAL_UNKNOWN_AREAS' } else { 'ALL_ENUMERABLE_LOCAL_DRIVES_INDEXED' }
   $lines = @(
     'RHODIUM_BOX_REPORT=FULL_BENCHMARK_INVENTORY',
     ('DATE={0}' -f [DateTime]::Now.ToString('s')),
@@ -270,7 +270,7 @@ function Get-FullBenchmarkInventory {
     ('BENCHMARK_FILENAME_OR_PATH_CANDIDATES={0}' -f $candidates),
     ('CANDIDATES_HASHED={0}' -f $hashed),
     ('CANDIDATE_HASHES_PENDING={0}' -f $hashDeferred),
-    ('INACCESSIBLE_OR_SKIPPED={0}' -f $errors),
+    ('INACCESSIBLE_OR_SKIPPED={0}' -f $counter.Errors),
     ('REPARSE_POINTS_NOT_FOLLOWED={0}' -f $links),
     ('TIME_LIMIT_REACHED={0}' -f $timeLimited),
     ('LOCAL_REPORT_DIRECTORY={0}' -f $outDir),
