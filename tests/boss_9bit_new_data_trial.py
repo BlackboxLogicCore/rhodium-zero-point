@@ -17,11 +17,11 @@ IGNITION = 1
 CHUNK_BYTES = 65536
 CASES = (
     {"id": "new-entropy-2mib", "mode": "entropy", "size": 2_097_152,
-     "seed": "100aabbccddeeff001122334455667788"},
+     "seed": "0102030405060708090a0b0c0d0e0f10"},
     {"id": "new-text-1mib", "mode": "structured_text", "size": 1_048_576,
-     "seed": "2000c0ffee2233445566778899aabbcc"},
+     "seed": "102030405060708090a0b0c0d0e0f000"},
     {"id": "new-mixed-3mib", "mode": "mixed", "size": 3_145_728,
-     "seed": "3000abcdef00112233445566778899aa"},
+     "seed": "abcdef0123456789abcdef0123456789"},
 )
 
 def digest(data):
