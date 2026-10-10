@@ -1,0 +1,25 @@
+name: BOSS 9-bit evidence gate
+on:
+  push:
+    paths:
+      - '.github/workflows/boss-9bit-evidence.yml'
+  workflow_dispatch:
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify real BOSS test prerequisites (fail closed)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          print("BOSS_9BIT_TEST=NOT_EXECUTED")
+          print("EXPECTED_WIRE_BITS=9")
+          print("EXPECTED_TRIGGER_BYTE=0xA7")
+          print("EXPECTED_IGNITION_BIT=1")
+          print("PASS=NO")
+          print("REASON=No verified BOSS executable, original payload and receiver restore evidence available in this checkout")
+          sys.exit(1)
+          PY
