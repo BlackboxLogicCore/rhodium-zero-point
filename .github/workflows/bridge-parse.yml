@@ -1,0 +1,26 @@
+name: Rhodium private bridge PowerShell syntax check
+on:
+  push:
+    paths:
+      - 'bridge/*.ps1'
+      - '.github/workflows/bridge-parse.yml'
+  workflow_dispatch:
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse both bridge programs
+        shell: pwsh
+        run: |
+          $files = @('bridge/Rhodium-Private-Bridge.ps1', 'bridge/Rhodium-Bridge-Launcher.ps1')
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($file, [ref]$tokens, [ref]$errors) | Out-Null
+            if (@($errors).Count -gt 0) {
+              foreach ($item in $errors) { Write-Output ("SYNTAX_ERROR={0}:{1}" -f $file,$item.Message) }
+              throw "PowerShell syntax check failed: $file"
+            }
+            Write-Output "SYNTAX_PASS=$file"
+          }
