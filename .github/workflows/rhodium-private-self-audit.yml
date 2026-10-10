@@ -1,0 +1,28 @@
+name: PRIVATE Rhodium self-audit P0 frozen baseline (repo only)
+on:
+  push:
+    paths:
+      - 'internal/tools/self_density_audit.py'
+      - '.github/workflows/rhodium-private-self-audit.yml'
+  workflow_dispatch:
+jobs:
+  repository-self-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify frozen path, audit repository, test 1B customer-hint collision and full crypto tags
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 internal/tools/self_density_audit.py
+      - name: Preserve internal self-audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhodium-private-self-audit-20261010
+          path: artifacts/private-self-audit/
+          retention-days: 30
+          if-no-files-found: warn
