@@ -1,0 +1,18 @@
+name: BOSS 9-bit proof
+
+on:
+  push:
+    branches:
+      - boss-9bit-proof
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run two independent deterministic cases
+        run: python tests/boss_9bit_proof.py
