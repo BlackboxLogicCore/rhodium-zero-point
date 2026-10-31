@@ -1,0 +1,60 @@
+{
+  "schema": "RHODIUM_MAMA_EXACT_SOURCE_SNAPSHOT_V1",
+  "scope": "owner native orchestrator, policy, five capability descriptions",
+  "files": [
+    {
+      "path": "policy.json",
+      "sha256": "C0FF8E715D1CFDF0A6EB4640F04CDF3781EBF0D899075657485C482ADF2E8210",
+      "bytes": 2806,
+      "asset": "exact/policy.json.b64"
+    },
+    {
+      "path": "mama-manifest.json",
+      "sha256": "CA24365B77BDFAD8E697E473E8C25539D2FA6A8E6FA835B285D16AA7899AE029",
+      "bytes": 1625,
+      "asset": "exact/mama-manifest.json.b64"
+    },
+    {
+      "path": "mama-seal.sha256",
+      "sha256": "4AE3F379A03F3A13BECEB56E5324E468D982BF685FA12F55271E877205364815",
+      "bytes": 66,
+      "asset": "exact/mama-seal.sha256.b64"
+    },
+    {
+      "path": "original/rhodium_mama_native_agent.py",
+      "sha256": "B19C12D663C8E63EEC26A7581BDC2F6147988A9BD6132D5A1EEA3A7F3E0FD9E8",
+      "bytes": 20243,
+      "asset": "exact/original/rhodium_mama_native_agent.py.b64"
+    },
+    {
+      "path": "capabilities/LOCAL_SELF_INSPECT.json",
+      "sha256": "C2A881E19CB79C2F30544EBAF8FD5051B05ABC65D3FD5A98A6F25D635E820AF0",
+      "bytes": 924,
+      "asset": "exact/capabilities/LOCAL_SELF_INSPECT.json.b64"
+    },
+    {
+      "path": "capabilities/LOCAL_MATRIX_ROUNDTRIP.json",
+      "sha256": "58A5D7EC40B7CFBFDCA9DD8D787205470F80CDB86803FD26D9807CB8F899152A",
+      "bytes": 926,
+      "asset": "exact/capabilities/LOCAL_MATRIX_ROUNDTRIP.json.b64"
+    },
+    {
+      "path": "capabilities/LOCAL_MATRIX_GOLDEN.json",
+      "sha256": "EDB1640386188EABC53B844EB53EC5CE5600FACF37167641B1CA297DF881C4D3",
+      "bytes": 1188,
+      "asset": "exact/capabilities/LOCAL_MATRIX_GOLDEN.json.b64"
+    },
+    {
+      "path": "capabilities/LOCAL_EXACT_DEDUP_AUDIT.json",
+      "sha256": "BD671A1F4B6DB4E502A391AF5E84F58580A62064D5E4A6E8A7C49752C6221ABA",
+      "bytes": 877,
+      "asset": "exact/capabilities/LOCAL_EXACT_DEDUP_AUDIT.json.b64"
+    },
+    {
+      "path": "capabilities/INVENTUR-C-D.json",
+      "sha256": "3A32A4B162AAF3E3B90AD352D06F215E94F6BF30CEFB3D88211B2303D747A113",
+      "bytes": 1151,
+      "asset": "exact/capabilities/INVENTUR-C-D.json.b64"
+    }
+  ]
+}
