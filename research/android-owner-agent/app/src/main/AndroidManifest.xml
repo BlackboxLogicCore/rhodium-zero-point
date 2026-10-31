@@ -12,6 +12,6 @@
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
-    <service android:name=".OwnerService" android:exported="false" android:foregroundServiceType="remoteMessaging" />
+    <service android:name=".HeartbeatService" android:exported="false" android:foregroundServiceType="remoteMessaging" />
   </application>
 </manifest>
