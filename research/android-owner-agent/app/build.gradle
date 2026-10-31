@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+
+android {
+  namespace 'de.rhodiumgermany.owneragent'
+  compileSdk 35
+
+  defaultConfig {
+    applicationId 'de.rhodiumgermany.owneragent'
+    minSdk 26
+    targetSdk 35
+    versionCode 1
+    versionName '1.0-research'
+  }
+  buildTypes { release { minifyEnabled false } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+// Android SDK only: no third-party Android libraries or foreign agents.
