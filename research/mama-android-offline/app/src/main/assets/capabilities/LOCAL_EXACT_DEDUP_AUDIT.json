@@ -1,0 +1,33 @@
+{
+  "version": "RHODIUM_CAPABILITY_V1",
+  "name": "LOCAL_EXACT_DEDUP_AUDIT",
+  "enabled": true,
+  "role": "LOCAL_STORAGE_AUDIT",
+  "external_effect": "LOCAL",
+  "executable": "C:\\Rhodium-Germany\\Runtime\\owner-task-engine\\RHODIUM-MAMA-NATIVE\\capabilities\\bin\\RHODIUM-LOCAL-EXACT-DEDUP-AUDIT.exe",
+  "sha256": "AA083B5904BD1D944CD3C590EFF16C8A6E54D14CAD649F3774A4AAAA196288D1",
+  "timeout_seconds": 7200,
+  "triggers": [
+    "LOCAL_EXACT_DEDUP_AUDIT",
+    "Exact Duplicate",
+    "Exact Duplicates",
+    "Duplikate",
+    "doppelte Dateien",
+    "identische Dateien",
+    "exakte Duplikate",
+    "Storage Audit",
+    "Dedup"
+  ],
+  "args": [
+    "--task",
+    "{task}",
+    "--cycle-dir",
+    "{run_dir}"
+  ],
+  "guarantees": {
+    "internet": false,
+    "external_action": false,
+    "file_modification": false,
+    "foreign_ai": false
+  }
+}
