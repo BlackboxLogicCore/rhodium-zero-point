@@ -120,7 +120,6 @@ public final class HeartbeatService extends Service {
   }
   @Override public void onDestroy(){
     running=false;if(thread!=null)thread.interrupt();
-    getSharedPreferences("agent",0).edit().putBoolean("enabled",false).apply();
     super.onDestroy();
   }
 }
