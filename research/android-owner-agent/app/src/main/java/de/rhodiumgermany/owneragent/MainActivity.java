@@ -52,8 +52,7 @@ public final class MainActivity extends Activity {
     head.setTextColor(Color.rgb(117,234,161));head.setTextSize(24);head.setGravity(Gravity.CENTER_HORIZONTAL);v.addView(head);
     status=new TextView(this);status.setTextColor(Color.WHITE);status.setTextSize(16);
     status.setPadding(0,32,0,32);v.addView(status);
-    File owner=new File(getFilesDir(),"owner.der");
-    boolean enrolled=owner.isFile()&&owner.length()>40&&owner.length()<4096;
+    boolean enrolled=HeartbeatService.hasSecret(this);
     try{
       status.setText("Forschungsagent V1\n"+
        "Geräte-Fingerabdruck (SHA-256):\n"+identity()+"\n\n"+
@@ -67,12 +66,12 @@ public final class MainActivity extends Activity {
       if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
         requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},14);
       }
-      Intent intent=new Intent(this,OwnerService.class);
+      Intent intent=new Intent(this,HeartbeatService.class);
       if(Build.VERSION.SDK_INT>=26)startForegroundService(intent);else startService(intent);
-      status.append("\n\nStart angefordert. Verbindung nur bei aktivem Tailscale.");
+      status.append("\n\nAusgehender Statuskanal gestartet. Tailscale erforderlich.");
     });
     Button stop=new Button(this);stop.setText("Eigentümer-Agent stoppen");v.addView(stop);
-    stop.setOnClickListener(w->{stopService(new Intent(this,OwnerService.class));status.append("\nAgent gestoppt.");});
+    stop.setOnClickListener(w->{stopService(new Intent(this,HeartbeatService.class));status.append("\nAgent gestoppt.");});
     setContentView(sc);
   }
 }
