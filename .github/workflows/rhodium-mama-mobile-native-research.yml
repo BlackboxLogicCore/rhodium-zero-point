@@ -1,0 +1,36 @@
+name: Rhodium Mama Mobile Native - Private Research
+on:
+  push:
+    branches:
+      - research/mama-android-offline-core-20261101
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-mama-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout private research
+        uses: actions/checkout@v4
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build standalone offline Android APK
+        working-directory: research/mama-android-offline
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
+      - name: Store private research APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhodium-mama-mobile-offline-debug
+          path: research/mama-android-offline/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 2
