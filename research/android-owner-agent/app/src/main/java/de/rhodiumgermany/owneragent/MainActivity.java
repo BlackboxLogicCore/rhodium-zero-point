@@ -71,7 +71,7 @@ public final class MainActivity extends Activity {
       status.append("\n\nAusgehender Statuskanal gestartet. Tailscale erforderlich.");
     });
     Button stop=new Button(this);stop.setText("Eigentümer-Agent stoppen");v.addView(stop);
-    stop.setOnClickListener(w->{stopService(new Intent(this,HeartbeatService.class));status.append("\nAgent gestoppt.");});
+    stop.setOnClickListener(w->{getSharedPreferences("agent",0).edit().putBoolean("enabled",false).apply();stopService(new Intent(this,HeartbeatService.class));status.append("\nAgent gestoppt.");});
     setContentView(sc);
   }
 }
