@@ -1,0 +1,33 @@
+{
+  "version": "RHODIUM_CAPABILITY_V1",
+  "name": "LOCAL_SELF_INSPECT",
+  "enabled": true,
+  "role": "LOCAL_INSPECTION",
+  "external_effect": "LOCAL",
+  "executable": "C:\\Rhodium-Germany\\Runtime\\owner-task-engine\\RHODIUM-MAMA-NATIVE\\capabilities\\bin\\RHODIUM-LOCAL-SELF-INSPECT-LAUNCHER.exe",
+  "sha256": "492176C532EAD1E8B0773CED6B827A981D633B5418409830A9242C212DC4331E",
+  "timeout_seconds": 300,
+  "triggers": [
+    "LOCAL_SELF_INSPECT",
+    "STATUS",
+    "Rhodium-Zustand",
+    "Agentenstand",
+    "Capability-Stand",
+    "Pruefe den real vorhandenen Rhodium-Zustand",
+    "tatsaechlichen Stand",
+    "lokalen vorhandenen Rhodium-Bestaende",
+    "Bestandsaufnahme"
+  ],
+  "args": [
+    "--task",
+    "{task}",
+    "--cycle-dir",
+    "{run_dir}"
+  ],
+  "guarantees": {
+    "internet": false,
+    "external_action": false,
+    "file_modification": false,
+    "foreign_ai": false
+  }
+}
