@@ -1,0 +1,25 @@
+﻿{
+    "version":  "RHODIUM_CAPABILITY_V1",
+    "name":  "LOCAL_MATRIX_ROUNDTRIP",
+    "enabled":  true,
+    "role":  "LOCAL_MATRIX_EXTERNAL_ROUNDTRIP",
+    "external_effect":  "LOCAL",
+    "executable":  "C:\\Rhodium-Germany\\Runtime\\owner-task-engine\\RHODIUM-MAMA-NATIVE\\capabilities\\bin\\RHODIUM-LOCAL-MATRIX-ROUNDTRIP.exe",
+    "sha256":  "63AA40D99A293CE09ECC00B1149479F314A49AABEC352083E2521A5CEFDA4AF8",
+    "timeout":  300,
+    "triggers":  [
+                     "LOCAL_MATRIX_ROUNDTRIP"
+                 ],
+    "args":  [
+                 "--task",
+                 "{task}",
+                 "--cycle-dir",
+                 "{run_dir}"
+             ],
+    "guarantees":  {
+                       "internet":  false,
+                       "external_action":  false,
+                       "file_modification":  true,
+                       "foreign_ai":  false
+                   }
+}
