@@ -1,0 +1,30 @@
+﻿{
+    "version":  "RHODIUM_MAMA_NATIVE_V1",
+    "created_utc":  "2026-09-26T07:24:32.9374623Z",
+    "agent_sha256":  "B64C543472CF9AD79B9C2B011E076B786FF7F080FAFA011E2C75216B9CA065D3",
+    "policy_sha256":  "C0FF8E715D1CFDF0A6EB4640F04CDF3781EBF0D899075657485C482ADF2E8210",
+    "owner_wrapper_sha256":  "CA0E1F82224C89B8F7F5A95A96B8DC079272BF2CEDD685B32D46D4034F096B8F",
+    "mama_agent_sha256":  "A345D6F6AB19D5C95640447F6AD46A5E87C59589C4557F1237B25F79D409C8B0",
+    "owner_core_sha256":  "6B2DBE7FC16DF2446C67543AC9BA458C3528E6171B73A79F58872619E1203283",
+    "architecture":  {
+                         "internal_known":  "EXECUTE",
+                         "internal_unknown":  "RESEARCH",
+                         "internal_planning":  "ALLOW",
+                         "internal_parallelism":  "AUTO",
+                         "researchbox_external":  "BLOCK",
+                         "researchbox_missing_data":  "RETURN_TO_MAMA",
+                         "mama_public_read":  "ALLOW",
+                         "external_state_change":  "OWNER_APPROVAL_REQUIRED",
+                         "mama_permanent_change":  "OWNER_APPROVAL_REQUIRED",
+                         "worker_change":  "OWNER_APPROVAL_REQUIRED",
+                         "foreign_ai":  "BLOCK"
+                     },
+    "gates":  [
+                  "CORE_SYNTAX_PASS",
+                  "UNKNOWN_INTERNAL_TO_RESEARCH_PASS",
+                  "OWNER_EXTERNAL_GATE_PASS",
+                  "MAMA_BASELINE_UNCHANGED",
+                  "OWNER_WRAPPER_UNCHANGED",
+                  "P0_FAIL_CLOSED"
+              ]
+}
