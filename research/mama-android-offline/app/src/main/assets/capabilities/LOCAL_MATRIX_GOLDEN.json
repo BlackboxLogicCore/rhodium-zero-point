@@ -1,0 +1,32 @@
+﻿{
+    "version":  "RHODIUM_CAPABILITY_V1",
+    "name":  "LOCAL_MATRIX_GOLDEN",
+    "enabled":  true,
+    "role":  "LOCAL_MATRIX_EXECUTION",
+    "external_effect":  "LOCAL",
+    "executable":  "C:\\Rhodium-Germany\\Runtime\\owner-task-engine\\RHODIUM-MAMA-NATIVE\\capabilities\\bin\\RHODIUM-LOCAL-MATRIX-GOLDEN.exe",
+    "sha256":  "BFAE2DED03D5E509DD2A91E7176AAA98633EBC4B64F17A7343E86BE5E554E418",
+    "timeout_seconds":  7200,
+    "triggers":  [
+                     "LOCAL_MATRIX_GOLDEN",
+                     "Matrix Golden",
+                     "Golden Standard",
+                     "MatrixLiveV1",
+                     "matrix_live.py",
+                     "Rhodium Best State",
+                     "Best State",
+                     "Golden Run"
+                 ],
+    "args":  [
+                 "-Task",
+                 "{task}",
+                 "-CycleDir",
+                 "{run_dir}"
+             ],
+    "guarantees":  {
+                       "internet":  false,
+                       "external_action":  false,
+                       "file_modification":  true,
+                       "foreign_ai":  false
+                   }
+}
