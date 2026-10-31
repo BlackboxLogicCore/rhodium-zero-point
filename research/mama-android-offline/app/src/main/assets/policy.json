@@ -1,0 +1,57 @@
+﻿{
+    "version":  "RHODIUM_MAMA_NATIVE_V1",
+    "internal":  {
+                     "planning":  "ALLOW",
+                     "decomposition":  "ALLOW",
+                     "local_execution":  "ALLOW",
+                     "local_file_read":  "ALLOW",
+                     "local_candidate_development":  "ALLOW_IN_RESEARCH",
+                     "local_testing":  "ALLOW",
+                     "parallel_agents":  "AUTO",
+                     "unknown_internal_capability":  "ROUTE_TO_RESEARCH",
+                     "self_improvement_candidate":  "ROUTE_TO_RESEARCH",
+                     "permanent_mama_change":  "OWNER_APPROVAL_REQUIRED",
+                     "workerbox_change":  "OWNER_APPROVAL_REQUIRED"
+                 },
+    "researchbox":  {
+                        "local_development":  "ALLOW",
+                        "local_testing":  "ALLOW",
+                        "direct_internet":  "BLOCK",
+                        "direct_http":  "BLOCK",
+                        "direct_email":  "BLOCK",
+                        "direct_login":  "BLOCK",
+                        "direct_message":  "BLOCK",
+                        "direct_upload":  "BLOCK",
+                        "direct_contact":  "BLOCK",
+                        "direct_external_action":  "BLOCK",
+                        "missing_information":  "RETURN_TO_MAMA"
+                    },
+    "mama_external":  {
+                          "public_read_only":  "ALLOW",
+                          "public_download_read_only":  "ALLOW",
+                          "login":  "OWNER_APPROVAL_REQUIRED",
+                          "registration":  "OWNER_APPROVAL_REQUIRED",
+                          "email":  "OWNER_APPROVAL_REQUIRED",
+                          "message":  "OWNER_APPROVAL_REQUIRED",
+                          "contact_form":  "OWNER_APPROVAL_REQUIRED",
+                          "upload":  "OWNER_APPROVAL_REQUIRED",
+                          "submission":  "OWNER_APPROVAL_REQUIRED",
+                          "publication":  "OWNER_APPROVAL_REQUIRED",
+                          "contract":  "OWNER_APPROVAL_REQUIRED",
+                          "payment":  "OWNER_APPROVAL_REQUIRED",
+                          "unknown_external_action":  "OWNER_APPROVAL_REQUIRED"
+                      },
+    "ai":  {
+               "foreign_agent":  "BLOCK",
+               "foreign_model":  "BLOCK",
+               "foreign_cloud_model":  "BLOCK",
+               "rhodium_native_orchestration":  "ALLOW"
+           },
+    "p0":  {
+               "fail_closed":  true,
+               "regression":  "BLOCK",
+               "unknown_external":  "BLOCK",
+               "promotion_requires_evidence":  true,
+               "promotion_requires_owner":  true
+           }
+}
