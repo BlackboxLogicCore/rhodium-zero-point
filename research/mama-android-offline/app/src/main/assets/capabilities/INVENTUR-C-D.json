@@ -1,0 +1,31 @@
+﻿{
+    "version":  "RHODIUM_CAPABILITY_V1",
+    "name":  "INVENTUR-C-D",
+    "enabled":  true,
+    "role":  "LOCAL_FULL_INVENTORY",
+    "external_effect":  "LOCAL",
+    "executable":  "C:\\Rhodium-Germany\\Runtime\\owner-task-engine\\RHODIUM-MAMA-NATIVE\\capabilities\\bin\\RHODIUM-INVENTUR-C-D-LAUNCHER.exe",
+    "sha256":  "BA12FA82BE273A5093C360FB334BBB5408A4D407889D4B699E7BD56302459A80",
+    "timeout_seconds":  1800,
+    "triggers":  [
+                     "INVENTUR-C-D",
+                     "INVENTUR",
+                     "Inventur",
+                     "Bestandsaufnahme",
+                     "vollstaendige Inventur",
+                     "alle Dateien C und D",
+                     "Laufwerksinventur"
+                 ],
+    "args":  [
+                 "--task",
+                 "{task}",
+                 "--cycle-dir",
+                 "{run_dir}"
+             ],
+    "guarantees":  {
+                       "internet":  false,
+                       "external_action":  false,
+                       "file_modification":  false,
+                       "foreign_ai":  false
+                   }
+}
