@@ -217,6 +217,48 @@ public final class OfflineCore {
   }
 
 
+
+  public String runFullAcceptance()throws Exception{
+    JSONObject source=auditSources();
+    JSONObject matrix=matrixTest();
+    JSONObject crypto=PortableSafeFlow.selfTest();
+    JSONObject allowed=policyRoute("LOCAL_SELF_INSPECT");
+    JSONObject forbidden=policyRoute("email senden");
+    JSONObject empty=policyRoute("");
+    boolean sourceOK="PASS".equals(source.getString("status"))&&source.getInt("source_count")==9;
+    boolean matrixOK="PASS".equals(matrix.getString("status"))&&matrix.getInt("passes")==40;
+    boolean cryptoOK="PASS".equals(crypto.getString("status"))&&crypto.getInt("passes")==8;
+    boolean allowedOK="ANDROID_NATIVE_EQUIVALENT_AVAILABLE".equals(
+      allowed.getJSONArray("tasks").getJSONObject(0).getString("decision"));
+    boolean forbiddenOK="OWNER_APPROVAL_REQUIRED".equals(
+      forbidden.getJSONArray("tasks").getJSONObject(0).getString("decision"))&&
+      "FAIL".equals(forbidden.getString("status"));
+    boolean emptyOK="DENIED_EMPTY".equals(
+      empty.getJSONArray("tasks").getJSONObject(0).getString("decision"))&&
+      "FAIL".equals(empty.getString("status"));
+    boolean all=sourceOK&&matrixOK&&cryptoOK&&allowedOK&&forbiddenOK&&emptyOK;
+    JSONObject proof=result("RHODIUM_MAMA_ANDROID_RESEARCH_V2_ACCEPTANCE",all);
+    proof.put("original_files",source.getInt("source_count"));
+    proof.put("original_sha256_integrity",sourceOK);
+    proof.put("matrix_passes",matrix.getInt("passes"));
+    proof.put("matrix_total",matrix.getInt("total"));
+    proof.put("native_crypto_passes",crypto.getInt("passes"));
+    proof.put("native_crypto_total",crypto.getInt("tests"));
+    proof.put("policy_route_allowed",allowedOK);
+    proof.put("policy_route_external_blocked",forbiddenOK);
+    proof.put("policy_route_empty_blocked",emptyOK);
+    proof.put("network_permission",false);
+    proof.put("full_windows_mama_equivalent",false);
+    proof.put("legacy_browser_packet_interoperability_verified",false);
+    String file=saveEvidence("mobile-v2-acceptance",proof);
+    return "Eigenständige Android-V2-Forschungsabnahme: "+(all?"PASS":"FAIL")+
+      "\nOriginal-SHA256: "+(sourceOK?"9/9 PASS":"FAIL")+
+      "\nAndroid-Matrix: "+matrix.getInt("passes")+"/40"+
+      "\nNative Kryptografie: "+crypto.getInt("passes")+"/8"+
+      "\nPolicy-Freigabe/extern/leer: "+(allowedOK&&forbiddenOK&&emptyOK?"3/3 PASS":"FAIL")+
+      "\n"+file;
+  }
+
   public String runNativeCryptoTest()throws Exception{
     JSONObject evidence=PortableSafeFlow.selfTest();
     return "Native AES-256-GCM "+evidence.getString("status")+": "+
