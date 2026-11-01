@@ -1,0 +1,44 @@
+name: Rhodium Mama Hutter Native Exact Sandbox
+on:
+  push:
+    branches:
+      - research/mama-native-hutter-acceptance-20261101
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mama-native-isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout private Rhodium research branch
+        uses: actions/checkout@v4
+      - name: Set Python stdlib runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute exact Mama source with Hutter job inside disposable sandbox
+        run: python3 research/mama-native-hutter-acceptance-20261101/mama_hutter_acceptance.py
+      - name: Verify signed report hash and prohibited effects
+        run: |
+          cd research/mama-native-hutter-acceptance-20261101/reports
+          sha256sum -c RHODIUM-MAMA-HUTTER-SANDBOX-ACCEPTANCE.sha256
+          python3 - <<'PY'
+          import json
+          x=json.load(open('RHODIUM-MAMA-HUTTER-SANDBOX-ACCEPTANCE.json',encoding='utf-8'))
+          assert x['tests_total'] >= 20 and x['tests_total'] == x['tests_passed']
+          assert x['mama_original_sandbox_run']['status'] == 'PARTIAL_FAILURE'
+          assert x['production_mama_modified'] is False
+          assert x['workerbox_modified'] is False
+          assert x['live_owner_tresor_dispatched'] is False
+          print("ORIGINAL_MAMA_SNAPSHOT_RESEARCH_CHAIN_DIAGNOSIS_PASS")
+          PY
+      - name: Preserve owner-only acceptance evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhodium-mama-hutter-exact-snapshot-acceptance
+          path: research/mama-native-hutter-acceptance-20261101/reports/
+          if-no-files-found: error
+          retention-days: 14
