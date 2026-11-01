@@ -9,7 +9,7 @@ import java.util.Locale;
  */
 public final class CommandRouter {
   public enum Kind { GREETING, HELP, STATUS, INTEGRITY, MATRIX, INVENTORY,
-    POLICY, RESEARCH_PLAN, INTERNET_UNAVAILABLE, UNSUPPORTED, DENIED_EMPTY, OWNER_APPROVAL }
+    POLICY, RESEARCH_PLAN, INTERNET_UNAVAILABLE, P0_GOVERNANCE, AGENT_IDENTITY, UNSUPPORTED, DENIED_EMPTY, OWNER_APPROVAL }
 
   public static final class Decision {
     public final Kind kind;
@@ -40,6 +40,25 @@ public final class CommandRouter {
         "Die mobile Mama führt ihn nicht automatisch aus. "+
         "Prüfung und ausdrückliche Eigentümerfreigabe über den Tresor sind erforderlich.",true);
     }
+    if(containsAny(s,"p=0","p = 0","p gleich null","p-null","p null",
+      "niemals verschlechtern","fehlerquote null","fehlerquote 0")){
+      return answer(Kind.P0_GOVERNANCE,
+        "Ja: P=0 ist die Rhodium-Freigaberegel, bestehende geprüfte Zustände nicht zu verschlechtern. "+
+        "Die Mama darf daraus aber keine automatische Null-Fehler-Garantie für jede neue Aufgabe ableiten. "+
+        "Ich trenne Originale und Forschungskandidaten, prüfe SHA-256, Inversen und passende Benchmarks, "+
+        "dokumentiere PASS/FAIL und blockiere ungeprüfte Übernahmen. "+
+        "Änderungen an Mama oder Arbeiterbox brauchen zusätzlich deine ausdrückliche Freigabe. "+
+        "Aktuell bin ich die lokale Forschungsoberfläche, keine vollständig autonome Mama-KI.");
+    }
+    if(containsAny(s,"mein agent sein","selber mein agent","mein eigener agent",
+      "eigener agent","mama als agent","mama der agent","bist du mein agent","meine mutterbox als agent")){
+      return answer(Kind.AGENT_IDENTITY,
+        "Die Mama soll dein einziger persönlicher Agent sein. "+
+        "Diese App ist derzeit ihre eigenentwickelte lokale Chat- und Prüfoberfläche; "+
+        "sie steuert die ursprüngliche Windows-Mama noch nicht über eine freigegebene Verbindung "+
+        "und hat noch kein allgemeines lokales Sprachmodell. "+
+        "Ich gebe keine zweite fremde KI als Mama aus und ändere deine Originalboxen nicht automatisch.");
+    }
     if(containsAny(s,"hutter","huts","kaggle","benchmark recherch","internet recherch",
       "aktuelles im internet","neues auf dem markt","marktvergleich","webseite","website","suche online")){
       return answer(Kind.RESEARCH_PLAN,
@@ -62,7 +81,7 @@ public final class CommandRouter {
       return answer(Kind.HELP,
         "Verfügbare Aufträge: 'Prüfe die Originaldaten', 'Teste die Matrix', "+
         "'Wie ist der Status?', 'Prüfe meinen Auftrag: LOCAL_SELF_INSPECT' "+
-        "oder 'Inventarisiere einen Ordner'. "+
+        "oder 'Inventarisiere einen Ordner'. Du kannst mich auch nach P=0 fragen. "+
         "Die Original-Mama auf Windows und die Arbeiterbox bleiben unverändert. "+
         "Eine allgemeine Gesprächs-KI ist hier noch nicht implementiert.");
     }
