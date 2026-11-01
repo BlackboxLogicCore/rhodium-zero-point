@@ -3,6 +3,8 @@ package de.rhodiumgermany.owneragent;
 import android.app.Activity;
 import android.os.Bundle;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.Manifest;
@@ -22,6 +24,14 @@ import java.security.spec.ECGenParameterSpec;
 
 public final class MainActivity extends Activity {
   private TextView status;
+  private TextView connectionStatus;
+  private final Handler refreshHandler=new Handler(Looper.getMainLooper());
+  private final Runnable refreshStatus=new Runnable(){
+    @Override public void run(){
+      if(connectionStatus!=null)connectionStatus.setText(HeartbeatService.currentStatus(MainActivity.this).details());
+      refreshHandler.postDelayed(this,1000);
+    }
+  };
   private static final String ID_ALIAS="RHODIUM_ANDROID_DEVICE_P256_V1";
   static String hex(byte[] b) {
     StringBuilder s=new StringBuilder();
@@ -57,9 +67,11 @@ public final class MainActivity extends Activity {
       status.setText("Forschungsagent V1\n"+
        "Geräte-Fingerabdruck (SHA-256):\n"+identity()+"\n\n"+
        "Eigentümer-Schlüssel: "+(enrolled?"VORHANDEN":"FEHLT")+
-       "\nNur VPN · signierte Statusanfragen · kein Root · keine Shell\n"+
+       "\nNur VPN · signierte Statusmeldungen · kein Root · keine Shell\n"+
        "Keine Freigabe der Mama-Box für fremde Systeme.");
     }catch(Exception ex){status.setText("KEYSTORE FEHLER: "+ex.getClass().getSimpleName());enrolled=false;}
+    connectionStatus=new TextView(this);connectionStatus.setTextColor(Color.WHITE);
+    connectionStatus.setTextSize(16);connectionStatus.setPadding(0,12,0,24);v.addView(connectionStatus);
     Button start=new Button(this);start.setText("Eigentümer-Agent starten");start.setEnabled(enrolled);
     v.addView(start);
     start.setOnClickListener(w->{
@@ -68,10 +80,12 @@ public final class MainActivity extends Activity {
       }
       Intent intent=new Intent(this,HeartbeatService.class);
       if(Build.VERSION.SDK_INT>=26)startForegroundService(intent);else startService(intent);
-      status.append("\n\nAusgehender Statuskanal gestartet. Tailscale erforderlich.");
+      connectionStatus.setText("Start angefordert. Warte auf das Ergebnis des Statusdienstes.");
     });
     Button stop=new Button(this);stop.setText("Eigentümer-Agent stoppen");v.addView(stop);
-    stop.setOnClickListener(w->{getSharedPreferences("agent",0).edit().putBoolean("enabled",false).apply();stopService(new Intent(this,HeartbeatService.class));status.append("\nAgent gestoppt.");});
+    stop.setOnClickListener(w->{getSharedPreferences("agent",0).edit().putBoolean("enabled",false).apply();stopService(new Intent(this,HeartbeatService.class));connectionStatus.setText(HeartbeatService.currentStatus(this).details());});
     setContentView(sc);
   }
+  @Override protected void onResume(){super.onResume();refreshHandler.post(refreshStatus);}
+  @Override protected void onPause(){refreshHandler.removeCallbacks(refreshStatus);super.onPause();}
 }
