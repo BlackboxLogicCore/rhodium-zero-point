@@ -57,6 +57,8 @@ public final class MainActivity extends Activity {
   private SpeechRecognizer recognizer;
   private SpeechRecognizer downloadRecognizer;
   private boolean offlineModelRequestActive=false;
+  private int speechRestartAttempts=0;
+  private Runnable pendingSpeechRestart;
   private TextToSpeech tts;
   private boolean ttsReady=false;
   private String localVoiceName=null;
@@ -102,7 +104,10 @@ public final class MainActivity extends Activity {
     microphone=new Button(this);microphone.setText("🎙");
     microphone.setContentDescription("Nur lokale Spracheingabe");
     bottom.addView(microphone,new LinearLayout.LayoutParams(dp(58),dp(58)));
-    microphone.setOnClickListener(v->startMicrophone());
+    microphone.setOnClickListener(v->{
+      speechRestartAttempts=0;
+      startMicrophone();
+    });
     Button send=new Button(this);send.setText("Senden");send.setAllCaps(false);
     bottom.addView(send,new LinearLayout.LayoutParams(-2,dp(58)));
     send.setOnClickListener(v->{String input=composer.getText().toString();composer.setText("");submit(input);});
@@ -243,9 +248,31 @@ public final class MainActivity extends Activity {
             "Falls Android eine Bestätigung anzeigt, muss diese auf dem Handy bestätigt werden.");
           main.post(()->requestOfflineGermanModel());
         }else if(error==SpeechRecognizer.ERROR_SERVER_DISCONNECTED){
-          addMessage(false,"Der lokale Android-Spracherkennungsdienst wurde getrennt (Android-Fehler 11). "+
-            "Die Mama läuft weiter. Prüfe das Offline-Sprachpaket und starte die App neu. "+
-            "Ich weiche nicht auf einen Online-Sprachdienst aus.");
+          // One bounded recovery attempt after the Android OS recognition service disconnects.
+          // No fallback to network recognition or other providers.
+          if(speechRestartAttempts==0&&!isFinishing()&&!isDestroyed()){
+            speechRestartAttempts=1;
+            if(recognizer!=null){recognizer.destroy();recognizer=null;}
+            state.setText("ANDROID-SPRACHDIENST · EINMALIG NEU VERBINDEN");
+            pendingSpeechRestart=()->{
+              pendingSpeechRestart=null;
+              if(!isFinishing()&&!isDestroyed())startMicrophone();
+            };
+            main.postDelayed(pendingSpeechRestart,900);
+            return;
+          }
+          addMessage(false,"Der lokale Android-Sprachdienst ist auch nach einem sicheren Neustart "+
+            "nicht erreichbar (Fehler 11). Die Mama bleibt funktionsfähig. "+
+            "Tippe ins Textfeld und benutze auf Wunsch die Mikrofontaste deiner Samsung-Tastatur. "+
+            "Beachte: Deren Datenschutz und Offline-Betrieb hängen von deinen Android-Einstellungen ab. "+
+            "Die Rhodium-App selbst hat weiterhin keine Internetberechtigung.");
+          composer.requestFocus();
+          main.postDelayed(()->{
+            if(!isFinishing()&&!isDestroyed()){
+              InputMethodManager keyboard=(InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
+              if(keyboard!=null)keyboard.showSoftInput(composer,InputMethodManager.SHOW_IMPLICIT);
+            }
+          },200);
         }else if(error==SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED){
           microphone.setEnabled(false);
           addMessage(false,"Der lokale Spracherkenner unterstützt die angeforderte Sprache nicht. "+
@@ -344,6 +371,7 @@ public final class MainActivity extends Activity {
     if(requestCode==MIC_PERMISSION&&grants.length>0&&grants[0]==PackageManager.PERMISSION_GRANTED)startMicrophone();
   }
   @Override protected void onDestroy(){
+    if(pendingSpeechRestart!=null)main.removeCallbacks(pendingSpeechRestart);
     if(recognizer!=null){recognizer.cancel();recognizer.destroy();}
     if(downloadRecognizer!=null){downloadRecognizer.cancel();downloadRecognizer.destroy();}
     if(tts!=null){tts.stop();tts.shutdown();}
