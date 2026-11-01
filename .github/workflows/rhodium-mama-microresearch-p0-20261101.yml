@@ -21,13 +21,22 @@ jobs:
           python-version: '3.12'
       - name: Run autonomous bounded algorithm selection and 2x cold restore
         run: python3 research/mama-p0-levers-20261101/mama_p0_microresearch.py
+      - name: Double-run ORIGINAL Mama through its missing internal research executor
+        run: python3 research/mama-p0-levers-20261101/mama_p0_integrated_acceptance.py
       - name: Independently verify sealed results and baseline
         run: |
           cd research/mama-p0-levers-20261101/reports
           sha256sum -c RHODIUM-MAMA-MICRORESEARCH-P0-RESULT.sha256
+          sha256sum -c RHODIUM-MAMA-ORIGINAL-INTERNAL-RESEARCH-DOUBLE-PASS.sha256
           python3 - <<'PY'
           import json
           j=json.load(open('RHODIUM-MAMA-MICRORESEARCH-P0-RESULT.json',encoding='utf-8'))
+          k=json.load(open('RHODIUM-MAMA-ORIGINAL-INTERNAL-RESEARCH-DOUBLE-PASS.json',encoding='utf-8'))
+          assert k['total_checks'] == k['checks_passed'] and k['total_checks'] >= 15
+          assert k['run_1'] == k['run_2']
+          assert k['hutter_guard']['no_false_success'] is True
+          assert k['live_owner_agent_dispatched'] is False
+          assert k['automatic_mama_changes'] is False
           assert j['two_full_passes_identical'] is True
           assert j['cases_tested']>=12 and j['cases_with_size_improvement']>=3
           assert j['all_cases_cold_restore_sha256']=='PASS'
