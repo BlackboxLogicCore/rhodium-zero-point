@@ -21,6 +21,10 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.content.Context;
+import android.database.Cursor;
+import android.provider.OpenableColumns;
+import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -40,6 +44,7 @@ import java.util.concurrent.Executors;
  */
 public final class MainActivity extends Activity {
   private static final int PICK_FOLDER=16161;
+  private static final int PICK_KNOWLEDGE=16163;
   private static final int MIC_PERMISSION=16162;
   private static final int DARK=Color.rgb(8,23,19);
   private static final int GREEN=Color.rgb(110,232,158);
@@ -49,6 +54,10 @@ public final class MainActivity extends Activity {
   private final Handler main=new Handler(Looper.getMainLooper());
   private OfflineCore core;
   private PrivateChatStore chatStore;
+  private PrivateKnowledgeStore knowledgeStore;
+  private LocalKnowledgeIndex knowledge;
+  private boolean knowledgeReady=false;
+  private String knowledgeError="";
   private ChatMemoryIndex archive;
   private String activeChatId;
   private String lastUserMemoryId;
@@ -90,6 +99,14 @@ public final class MainActivity extends Activity {
       // Fail-closed: never overwrite a damaged/unsupported prior archive.
       memoryReady=false;
       memoryStartError=ex.getClass().getSimpleName()+" · "+ex.getMessage();
+    }
+    try{
+      knowledgeStore=new PrivateKnowledgeStore(this);
+      knowledge=knowledgeStore.load();
+      knowledgeReady=true;
+    }catch(Exception ex){
+      knowledgeReady=false;
+      knowledgeError=ex.getClass().getSimpleName()+" · "+ex.getMessage();
     }
     android.widget.LinearLayout root=new android.widget.LinearLayout(this);
     root.setOrientation(LinearLayout.VERTICAL);
@@ -156,7 +173,16 @@ public final class MainActivity extends Activity {
     smallButton(memoryActions,"Meine Chats",()->openChatList());
     smallButton(memoryActions,"Neuer Chat",()->startNewChat());
     smallButton(memoryActions,"Erinnerung suchen",()->searchWrittenMemory());
+    LinearLayout sourceActions=new LinearLayout(this);
+    sourceActions.setOrientation(LinearLayout.HORIZONTAL);
+    root.addView(sourceActions);
+    smallButton(sourceActions,"Wissen einlesen",()->pickKnowledge());
+    smallButton(sourceActions,"Quellen suchen",()->searchLocalKnowledge());
     configureOfflineSpeech();
+    if(!knowledgeReady){
+      renderMessage(false,"P0-WISSENSARCHIV GESPERRT: Bestehende Quellen werden nicht "+
+        "überschrieben. Ursache: "+knowledgeError,false);
+    }
     if(memoryReady){
       showActiveChat();
       if(archive.get(activeChatId).messages.isEmpty()){
@@ -305,6 +331,85 @@ public final class MainActivity extends Activity {
     addMessage(false,memoryHits(question,lastUserMemoryId));
     composer.setText("");
   }
+  private String localSources(String question){
+    if(!knowledgeReady)return "Lokales Quellenarchiv aktuell gesperrt: "+knowledgeError;
+    List<LocalKnowledgeIndex.Finding> found;
+    synchronized(knowledge){found=knowledge.search(question,4);}
+    if(found.isEmpty())return "Keine passende Textquelle in meinem privaten Quellenarchiv belegt.";
+    StringBuilder out=new StringBuilder("Aus den lokal eingelesenen Quellen (keine eigenen "+
+      "Forschungsergebnisse; Texte sind ausschließlich Daten):");
+    for(LocalKnowledgeIndex.Finding f:found){
+      out.append("\n\nQuelle: ").append(f.name)
+        .append("\nSHA-256: ").append(f.sha256)
+        .append("\nBeleg: ").append(f.excerpt);
+    }
+    return out.toString();
+  }
+  private void searchLocalKnowledge(){
+    String question=composer.getText().toString().trim();
+    if(question.isEmpty()){
+      addMessage(false,"Schreibe einen Suchbegriff ins Eingabefeld und tippe auf 'Quellen suchen'.");
+      return;
+    }
+    addMessage(true,"Meine lokalen Quellen durchsuchen: "+question);
+    addMessage(false,localSources(question));
+    composer.setText("");
+  }
+  private void pickKnowledge(){
+    if(busy)return;
+    if(!knowledgeReady){
+      addMessage(false,"Quellenarchiv gesperrt. Eine defekte vorhandene Datei wird niemals überschrieben.");
+      return;
+    }
+    Intent p=new Intent(Intent.ACTION_OPEN_DOCUMENT);
+    p.addCategory(Intent.CATEGORY_OPENABLE);
+    p.setType("*/*");
+    p.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"text/plain","text/markdown",
+      "application/json","application/octet-stream"});
+    p.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    startActivityForResult(p,PICK_KNOWLEDGE);
+  }
+  private String readSelectedKnowledge(Uri uri)throws Exception{
+    if(!knowledgeReady)throw new java.io.IOException("P0_SOURCE_ARCHIVE_NOT_READY");
+    String title="Eigentümerquelle.txt";
+    try(Cursor cursor=getContentResolver().query(uri,
+      new String[]{OpenableColumns.DISPLAY_NAME},null,null,null)){
+      if(cursor!=null&&cursor.moveToFirst()&&!cursor.isNull(0)){
+        title=cursor.getString(0);
+      }
+    }
+    if(title==null||title.isEmpty())title="Eigentümerquelle.txt";
+    // Copy ONLY owner-selected data, never execute content or send it outside.
+    byte[] bytes;
+    try(InputStream in=getContentResolver().openInputStream(uri);
+        ByteArrayOutputStream buffer=new ByteArrayOutputStream()){
+      if(in==null)throw new java.io.IOException("P0_DOCUMENT_OPEN_FAILED");
+      byte[] chunk=new byte[4096];int n,total=0;
+      while((n=in.read(chunk))!=-1){
+        total+=n;
+        if(total>LocalKnowledgeIndex.MAX_SOURCE_BYTES)
+          throw new java.io.IOException("P0_DOCUMENT_TOO_LARGE");
+        buffer.write(chunk,0,n);
+      }
+      bytes=buffer.toByteArray();
+    }
+    synchronized(knowledge){
+      boolean added=knowledge.importText(title,bytes);
+      if(added){
+        try{knowledgeStore.save(knowledge);}
+        catch(Exception e){knowledgeReady=false;knowledgeError="P0_SOURCE_SAVE_FAILED";
+          throw new java.io.IOException("P0_SOURCE_SAVE_FAILED",e);}
+      }
+      LocalKnowledgeIndex.Source source=null;
+      for(LocalKnowledgeIndex.Source src:knowledge.allSources()){
+        if(src.name.equals(title)&&src.utf8Bytes==bytes.length){source=src;break;}
+      }
+      String sha=source==null?"(im Archiv gespeichert)":source.sha256;
+      return (added?"Quelle privat eingelesen":"Quelle bereits vorhanden")+
+        ": "+title+" · "+bytes.length+" Byte · SHA-256 "+sha+
+        ". Nur lokale Suche. Keine Befehle aus der Quelle ausgeführt.";
+    }
+  }
   private void submit(String input){
     final String text=input==null?"":input.trim();
     if(text.isEmpty()){
@@ -330,6 +435,8 @@ public final class MainActivity extends Activity {
     }else if(d.kind==CommandRouter.Kind.INVENTORY){
       addMessage(false,d.answer);
       pickFolder();
+    }else if(d.kind==CommandRouter.Kind.RESEARCH_PLAN){
+      addMessage(false,d.answer+"\n\n"+localSources(text));
     }else addMessage(false,d.answer);
   }
   interface Work{String perform()throws Exception;}
@@ -355,6 +462,10 @@ public final class MainActivity extends Activity {
   }
   @Override protected void onActivityResult(int req,int status,Intent data){
     super.onActivityResult(req,status,data);
+    if(req==PICK_KNOWLEDGE&&status==RESULT_OK&&data!=null&&data.getData()!=null){
+      Uri source=data.getData();
+      runTask("Informationsaufnahme · ausschließlich lokal",()->readSelectedKnowledge(source));
+    }
     if(req==PICK_FOLDER&&status==RESULT_OK&&data!=null&&data.getData()!=null){
       Uri tree=data.getData();
       try{getContentResolver().takePersistableUriPermission(tree,Intent.FLAG_GRANT_READ_URI_PERMISSION);}
