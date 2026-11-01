@@ -4,6 +4,7 @@ on:
     branches:
       - research/mama-android-offline-core-20261101
       - research/mama-chat-native-20261101
+      - research/mama-private-memory-agent-20261101
   workflow_dispatch:
 
 permissions:
@@ -31,6 +32,12 @@ jobs:
           mkdir -p /tmp/rhodium-mama-router
           javac -d /tmp/rhodium-mama-router app/src/main/java/de/rhodiumgermany/mamamobile/CommandRouter.java app/src/test/java/de/rhodiumgermany/mamamobile/CommandRouterSelfTest.java
           java -cp /tmp/rhodium-mama-router de.rhodiumgermany.mamamobile.CommandRouterSelfTest
+      - name: Test isolated native cross-chat memory engine
+        working-directory: research/mama-android-offline
+        run: |
+          mkdir -p /tmp/rhodium-mama-memory
+          javac -d /tmp/rhodium-mama-memory app/src/main/java/de/rhodiumgermany/mamamobile/ChatMemoryIndex.java app/src/test/java/de/rhodiumgermany/mamamobile/ChatMemoryIndexSelfTest.java
+          java -cp /tmp/rhodium-mama-memory de.rhodiumgermany.mamamobile.ChatMemoryIndexSelfTest
       - name: Build standalone offline Android APK
         working-directory: research/mama-android-offline
         run: gradle --no-daemon --stacktrace :app:assembleDebug
