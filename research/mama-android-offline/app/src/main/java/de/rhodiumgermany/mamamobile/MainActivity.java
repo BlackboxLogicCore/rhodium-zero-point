@@ -178,6 +178,7 @@ public final class MainActivity extends Activity {
     root.addView(sourceActions);
     smallButton(sourceActions,"Wissen einlesen",()->pickKnowledge());
     smallButton(sourceActions,"Quellen suchen",()->searchLocalKnowledge());
+    smallButton(sourceActions,"Hebelstatus",()->runTask("Hebel-Audit",()->auditLeverRegistry()));
     configureOfflineSpeech();
     if(!knowledgeReady){
       renderMessage(false,"P0-WISSENSARCHIV GESPERRT: Bestehende Quellen werden nicht "+
@@ -330,6 +331,38 @@ public final class MainActivity extends Activity {
     addMessage(true,"Suche in meinen Mama-Chats: "+question);
     addMessage(false,memoryHits(question,lastUserMemoryId));
     composer.setText("");
+  }
+  private String auditLeverRegistry()throws Exception{
+    byte[] bytes;
+    try(InputStream in=getAssets().open("HEBEL-REGISTER-V1.json");
+        ByteArrayOutputStream out=new ByteArrayOutputStream()){
+      byte[] block=new byte[4096];int n;
+      while((n=in.read(block))!=-1){
+        if(out.size()+n>65536)throw new java.io.IOException("P0_HEBEL_REGISTER_TOO_LARGE");
+        out.write(block,0,n);
+      }
+      bytes=out.toByteArray();
+    }
+    org.json.JSONObject registry=new org.json.JSONObject(new String(bytes,java.nio.charset.StandardCharsets.UTF_8));
+    org.json.JSONObject sets=registry.getJSONObject("claimed_sets");
+    org.json.JSONArray positions=registry.getJSONArray("positions");
+    org.json.JSONArray families=registry.getJSONArray("known_capability_families");
+    int verified=0,unknown=0;
+    for(int i=0;i<positions.length();i++){
+      org.json.JSONObject lever=positions.getJSONObject(i);
+      if("VERIFIED".equals(lever.optString("integration_status")))verified++;
+      else unknown++;
+    }
+    if(positions.length()!=sets.getInt("total_reported_distinct")||positions.length()!=60)
+      throw new java.io.IOException("P0_HEBEL_REGISTRY_INTEGRITY_MISMATCH");
+    return "Hebel-Inventur: 52 Grundpositionen + 5 + 3 Zusatzpositionen = "+
+      positions.length()+" dokumentierte Plätze. Der genaue historische Wortlaut "+
+      "ist in diesem Archiv noch nicht vollständig belegt. "+
+      "Verifizierte aktive Gesamtintegration: "+verified+
+      " · weitere Positionen: "+unknown+
+      " nicht nachgewiesen. Technische Funktionsfamilien im Forschungsregister: "+
+      families.length()+". Das ist ein Inventurstatus, kein Nachweis, dass "+
+      "alle Hebel bereits auf dem Gerät arbeiten. Keine Änderung durchgeführt.";
   }
   private String localSources(String question){
     if(!knowledgeReady)return "Lokales Quellenarchiv aktuell gesperrt: "+knowledgeError;
