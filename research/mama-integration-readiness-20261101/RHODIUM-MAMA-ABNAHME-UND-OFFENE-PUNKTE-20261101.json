@@ -1,0 +1,90 @@
+{
+  "schema": "RHODIUM_MAMA_PRIVATE_READINESS_MANIFEST_20261101",
+  "status": "RESEARCH_CHECKS_PASS_BUT_FULL_MAMA_NOT_READY",
+  "owner_goal": "Geschlossene, selbstständig forschende und sich P=0-konform verbessernde Mama-Box, zuverlässige Android-Sprache, keine fremde KI, Hutter-enwik9 nur Prognose, kein Volltest.",
+  "github_actions": {
+    "run_id": 41274567179,
+    "conclusion": "success",
+    "branch": "research/mama-integration-readiness-20261101",
+    "exact_route_regression_checks": "41/41_PASS",
+    "feasibility_checks": "19/19_PASS",
+    "baselines": "13 synthetic cases, 8 built-in codecs, 7 lower packet bytes, 6 RAW fallbacks",
+    "research_receipt_2_runs": "1 verified microresearch result per isolated run",
+    "selfbootstrap_checks": "17/17_PASS (trusted templates, not open-ended self-coding)",
+    "evidence_file_sha256": {
+      "routing_precision": "DDA8DD5D78084BF83DC82A10DA3333D610E86D9D2AA59D3C513810D8534F1A04",
+      "completion_and_hutter": "A27B2BB6BC4BBE954824DC14DFDB5F54C8456A35E6B786E2B36C555B5B16AFAA",
+      "microresearch": "CA1ED62F62A45D0CA459BD00C8B791BEC76099E67D0B8EF9F2BE931EF9A1BD5F",
+      "mama_integration": "DD694DBCE4649973372C9AA0AF5AB3CB81004ED61A7A6FEE6E3BA8A1602FD573",
+      "trusted_bootstrap": "9186977B561E708790E488CBF837BB63262B4B779286FE0B25A2E46BCA3D18BC"
+    }
+  },
+  "observed_original_mama_host_readonly": {
+    "source_sha256": "B19C12D663C8E63EEC26A7581BDC2F6147988A9BD6132D5A1EEA3A7F3E0FD9E8",
+    "native_research_executor_exists": true,
+    "native_research_executor_sha256": "3BA99EA731F44618DC81353A87A23C0BAEDA341C797A1E616F72BDA69FFE4403",
+    "executor_manifest_general_autonomous_research": "NOT_VERIFIED",
+    "owner_direct_mcp_available_tools": [
+      "rhodium_status",
+      "rhodium_evidence_status"
+    ],
+    "authenticated_mama_job_submit_in_current_gateway": false,
+    "direct_signed_research_reply_in_current_gateway": false,
+    "android_ADB_device_connected": false,
+    "historical_HUTTER_1GB_report_json_found": false,
+    "original_mama_production_modified": false,
+    "workerbox_modified": false,
+    "note": "Read-only Windows inspection. The research executor exists on live Windows; previous missing-executor failure applied to a disposable GitHub sandbox, not to the live installation."
+  },
+  "critical_routing_bug": {
+    "historical_live_task": "Development of mobile companion with outbound status to Mama",
+    "observed_capability": "LOCAL_SELF_INSPECT",
+    "observed_final_status": "PASS (but not completion of the requested development)",
+    "root_cause": "Native capability routing matched the generic substring 'status' in an unrelated complex task",
+    "research_fix": "Exact capability intent or bounded explicit 'trigger: args' required; unknown internal task routes to research",
+    "repeatable_isolated_tests": "41/41_PASS",
+    "fix_deployed_to_original": false
+  },
+  "official_hutter": {
+    "source": "https://prize.hutter1.net/",
+    "corpus_bytes": 1000000000,
+    "current_record_total_bytes": 100424672,
+    "minimum_prize_threshold_exclusive_bytes": 99420425,
+    "max_eligible_whole_byte_total": 99420424,
+    "historic_internal_enwik9_1gb_LZMA_bytes": 230153052,
+    "historic_reference_primary_json_currently_missing": true,
+    "further_savings_from_historic_reference_bytes": 130732628,
+    "tested_enwik9_under_threshold": false,
+    "claim_of_victory": "NOT_SUPPORTED",
+    "full_test_executed_now": false,
+    "accounting": "Include executable compressor/decoder, archive, blueprint and all required reconstruction state per official rules; a 1.1-byte trigger into preexisting data is not a comparable cold restore"
+  },
+  "research_scope": {
+    "synthetic_micro_test": "PASS",
+    "noise_already_random_fixture": "RAW_FALLBACK_NO_IMPROVEMENT",
+    "all_60_original_levers_mapped": false,
+    "reported_lever_groups": "52+5+3=60",
+    "historical_18_steps_verified": false,
+    "independent_general_reasoning_model": false,
+    "live_Rhodium_owner_agent_end_to_end": false,
+    "android_microphone_end_to_end": false,
+    "overall_gates": {
+      "research_only_pass": 4,
+      "blocked": 12,
+      "total": 16
+    }
+  },
+  "must_complete_for_full_release": [
+    "Implement owner-authenticated signed job submission and signed research return; test with the real Owner Agent without Desktop Commander production control.",
+    "Recover and verify canonical 52+5+3 levers plus 18-step definitions; connect verified functionality, not placeholder names.",
+    "Integrate a genuine local reasoning/inference engine; label its limits. No autonomous intelligence from a keyword router.",
+    "Repair Android speech end-to-end on Samsung and validate audio offline, permission handling, German locale and TTS.",
+    "Correct mistaken capability matching, rerun regression and owner P0 adoption gate; current fix is research only.",
+    "Measure full program+archive+blueprint and cold restoration on real enwik9 only after explicit user permission.",
+    "Measure CPU time, peak RAM, disk against actual competition criteria and document two independent passes.",
+    "Promote only after 2x verified P0 proof and Owner-Agent approval; keep Mama and Arbeiterbox originals unchanged until then."
+  ],
+  "no_automatic_release": true,
+  "no_hidden_software_installation": true,
+  "no_unauthorized_owner_changes": true
+}
