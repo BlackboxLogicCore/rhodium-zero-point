@@ -1,0 +1,157 @@
+name: Rhodium Mama Verified Research Freeze SHA256
+
+on:
+  push:
+    branches:
+      - freeze/rhodium-mama-research-verified-20261101
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sealed-research-no-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - name: Read only checkout of frozen research sources
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python standard library
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.10.2 Android builder
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Pin and fetch external research snapshots without changing Mama
+        run: |
+          git fetch origin \
+            research/mama-p0-levers-microresearch-20261101:refs/remotes/origin/freeze-audit-p0 \
+            research/mama-native-hutter-acceptance-20261101:refs/remotes/origin/freeze-audit-hutter
+          test "$(git rev-parse refs/remotes/origin/freeze-audit-p0)" = "7e148c6af75cf00aa70791a4e7983be27804bf85"
+          test "$(git rev-parse refs/remotes/origin/freeze-audit-hutter)" = "e018c2071572c9fe7928f521aa833b372d68ca79"
+          test "$(git rev-parse 10265ecba3ac0245ff4b2b1f1cde0962ca149a3d^{tree})" = "c3e7001ccdeb2a87cb9732329ff67c775196a386"
+          echo "RHODIUM_MAMA_3_PINNED_SOURCE_REVISIONS=PASS"
+
+      - name: Re-run 250 local checks twice against the frozen Android sources
+        working-directory: research/mama-android-offline
+        run: |
+          mkdir -p "$RUNNER_TEMP/rhodium-freeze/java"
+          javac -d "$RUNNER_TEMP/rhodium-freeze/java" \
+            app/src/main/java/de/rhodiumgermany/mamamobile/CommandRouter.java \
+            app/src/main/java/de/rhodiumgermany/mamamobile/ChatMemoryIndex.java \
+            app/src/main/java/de/rhodiumgermany/mamamobile/LocalKnowledgeIndex.java \
+            app/src/main/java/de/rhodiumgermany/mamamobile/P0MicroLab.java \
+            app/src/test/java/de/rhodiumgermany/mamamobile/CommandRouterSelfTest.java \
+            app/src/test/java/de/rhodiumgermany/mamamobile/ChatMemoryIndexSelfTest.java \
+            app/src/test/java/de/rhodiumgermany/mamamobile/LocalKnowledgeIndexSelfTest.java \
+            app/src/test/java/de/rhodiumgermany/mamamobile/P0MicroLabSelfTest.java
+          for trial in 1 2; do
+            echo "FREEZE_LOCAL_PASS=$trial"
+            java -cp "$RUNNER_TEMP/rhodium-freeze/java" de.rhodiumgermany.mamamobile.CommandRouterSelfTest
+            java -cp "$RUNNER_TEMP/rhodium-freeze/java" de.rhodiumgermany.mamamobile.ChatMemoryIndexSelfTest
+            java -cp "$RUNNER_TEMP/rhodium-freeze/java" de.rhodiumgermany.mamamobile.LocalKnowledgeIndexSelfTest
+            java -cp "$RUNNER_TEMP/rhodium-freeze/java" de.rhodiumgermany.mamamobile.P0MicroLabSelfTest
+          done
+          echo "RHODIUM_MAMA_RESEARCH_JAVA_DOUBLE_PASS=PASS"
+
+      - name: Verify Android has no external network permission
+        run: |
+          ! grep -q 'android.permission.INTERNET' research/mama-android-offline/app/src/main/AndroidManifest.xml
+          grep -q "versionCode 5" research/mama-android-offline/app/build.gradle
+          echo "RHODIUM_ANDROID_PRIVATE_NO_OUTBOUND_PERMISSION=PASS"
+
+      - name: Rebuild the pinned research APK without owner installation
+        working-directory: research/mama-android-offline
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Re-run P0 native-original and trusted self-bootstrap research acceptance
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/rhodium-freeze-p0" 7e148c6af75cf00aa70791a4e7983be27804bf85
+          cd "$RUNNER_TEMP/rhodium-freeze-p0"
+          python3 research/mama-p0-levers-20261101/mama_p0_microresearch.py
+          python3 research/mama-p0-levers-20261101/mama_p0_integrated_acceptance.py
+          python3 research/mama-p0-levers-20261101/mama_self_bootstrap_acceptance.py
+          cd research/mama-p0-levers-20261101/reports
+          sha256sum -c RHODIUM-MAMA-MICRORESEARCH-P0-RESULT.sha256
+          sha256sum -c RHODIUM-MAMA-ORIGINAL-INTERNAL-RESEARCH-DOUBLE-PASS.sha256
+          sha256sum -c RHODIUM-MAMA-SELFBOOTSTRAP-DOUBLE-PASS.sha256
+          python3 - <<'PY'
+          import json
+          j=json.load(open('RHODIUM-MAMA-MICRORESEARCH-P0-RESULT.json',encoding='utf-8'))
+          k=json.load(open('RHODIUM-MAMA-ORIGINAL-INTERNAL-RESEARCH-DOUBLE-PASS.json',encoding='utf-8'))
+          sb=json.load(open('RHODIUM-MAMA-SELFBOOTSTRAP-DOUBLE-PASS.json',encoding='utf-8'))
+          assert j['two_full_passes_identical'] is True
+          assert j['all_cases_cold_restore_sha256']=='PASS'
+          assert j['test_protocol']['hutter_prize_comparable'] is False
+          assert j['lever_register']['all_60_live_integrated'] is False
+          assert k['run_1']==k['run_2'] and k['automatic_mama_changes'] is False
+          assert k['live_owner_agent_dispatched'] is False
+          assert sb['two_runs'][0]==sb['two_runs'][1] and sb['original_and_workerbox_modified'] is False
+          print('RHODIUM_MAMA_P0_SOURCE_DOUBLE_PASS=PASS')
+          PY
+
+      - name: Re-run original Mama Hutter diagnosis and non-execution acceptance
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/rhodium-freeze-hutter" e018c2071572c9fe7928f521aa833b372d68ca79
+          cd "$RUNNER_TEMP/rhodium-freeze-hutter"
+          python3 research/mama-native-hutter-acceptance-20261101/mama_hutter_acceptance.py
+          python3 research/mama-native-hutter-acceptance-20261101/mama_analysis_only_acceptance.py
+          cd research/mama-native-hutter-acceptance-20261101/reports
+          sha256sum -c RHODIUM-MAMA-HUTTER-SANDBOX-ACCEPTANCE.sha256
+          sha256sum -c RHODIUM-MAMA-HUTTER-ANALYSIS-ONLY-DOUBLE-PASS.sha256
+          python3 - <<'PY'
+          import json
+          x=json.load(open('RHODIUM-MAMA-HUTTER-SANDBOX-ACCEPTANCE.json',encoding='utf-8'))
+          y=json.load(open('RHODIUM-MAMA-HUTTER-ANALYSIS-ONLY-DOUBLE-PASS.json',encoding='utf-8'))
+          assert x['tests_passed']==x['tests_total'] and x['tests_total'] >= 27
+          assert x['mama_original_sandbox_run']['status']=='PARTIAL_FAILURE'
+          assert y['tests_passed']==y['tests_total'] and y['tests_total'] >= 21
+          assert y['live_owner_tresor_called'] is False
+          assert y['hutter_benchmark_executed'] is False
+          print('RHODIUM_MAMA_HUTTER_RESEARCH_DIAGNOSTIC=PASS_NOT_A_PRIZE')
+          PY
+
+      - name: Seal frozen source, output ZIP, and per-file SHA256 manifest
+        run: |
+          python3 research/mama-freeze-20261101/seal_research_snapshot.py \
+            --android-debug-apk research/mama-android-offline/app/build/outputs/apk/debug/app-debug.apk \
+            --p0-evidence "$RUNNER_TEMP/rhodium-freeze-p0/research/mama-p0-levers-20261101/reports" \
+            --hutter-evidence "$RUNNER_TEMP/rhodium-freeze-hutter/research/mama-native-hutter-acceptance-20261101/reports"
+          cd research/mama-freeze-20261101/sealed-output
+          sha256sum -c RHODIUM-MAMA-FORSCHUNG-SHA256SUMS.txt
+          python3 - <<'PY'
+          import json,zipfile,hashlib
+          m=json.load(open('RHODIUM-MAMA-FORSCHUNG-SHA256-MANIFEST.json',encoding='utf-8'))
+          assert m['included_entries'] > 35
+          assert m['promotion'].startswith('BLOCKED')
+          assert m['owner_signed'] is False
+          assert m['original_windows_mama_modified'] is False
+          assert m['workerbox_modified'] is False
+          with zipfile.ZipFile('RHODIUM-MAMA-FORSCHUNG-EINGEFROREN-20261101.zip') as z:
+            assert len(z.namelist())==m['included_entries']+1
+            for f in m['all_file_sha256']:
+              assert hashlib.sha256(z.read(f['path'])).hexdigest().upper()==f['sha256']
+          print("RHODIUM_MAMA_SHA256_RESEARCH_FREEZE=PASS")
+          print("RHODIUM_LIVE_OWNER_MAMA_PROMOTION=NOT_EXECUTED")
+          PY
+
+      - name: Retain frozen private research, hash manifest, and sealed archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhodium-mama-research-frozen-sha256-20261101
+          path: research/mama-freeze-20261101/sealed-output/
+          if-no-files-found: error
+          retention-days: 90
