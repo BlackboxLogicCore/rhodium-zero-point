@@ -119,6 +119,7 @@ public final class MainActivity extends Activity {
     addQuick(quick,"Matrix",()->sendMessage("Starte den Matrix-Test"));
     addQuick(quick,"Forschung",()->sendMessage("Plane einen Hutter-Test"));
     addQuick(quick,"Ordner",this::inspectFolder);
+    addQuick(quick,"SafeFlow",()->startActivity(new Intent(this,SafeFlowActivity.class)));
     root.addView(quick);
 
     LinearLayout footer=new LinearLayout(this);
