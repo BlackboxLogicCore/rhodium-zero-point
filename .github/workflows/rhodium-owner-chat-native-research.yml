@@ -1,0 +1,48 @@
+name: Rhodium Owner Chat Native (Offline Research)
+on:
+  push:
+    branches:
+      - research/owner-conversation-native-20261101
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile-own-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout isolated private source
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare native Android build tools
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Verify no Internet permission or third-party Java dependencies
+        working-directory: research/mama-android-offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -q 'android.permission.INTERNET' app/src/main/AndroidManifest.xml; then
+            echo "DENY: OWNER CHAT MUST REMAIN OFFLINE"
+            exit 1
+          fi
+          if grep -Eq 'implementation |api |kapt |annotationProcessor |com.google.android.gms|com\.openai|retrofit|okhttp|firebase' app/build.gradle; then
+            echo "DENY: THIRD-PARTY ANDROID RUNTIME"
+            exit 1
+          fi
+          echo "PASS: NO INTERNET PERMISSION, NO EXTERNAL RUNTIME DEPS"
+      - name: Build own native owner chat APK
+        working-directory: research/mama-android-offline
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
+      - name: Upload private research build
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhodium-native-owner-chat-research-debug
+          path: research/mama-android-offline/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 1
