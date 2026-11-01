@@ -21,15 +21,22 @@ jobs:
           python-version: '3.12'
       - name: Execute exact Mama source with Hutter job inside disposable sandbox
         run: python3 research/mama-native-hutter-acceptance-20261101/mama_hutter_acceptance.py
+      - name: Double-test non-executing Mama candidate for owner research
+        run: python3 research/mama-native-hutter-acceptance-20261101/mama_analysis_only_acceptance.py
       - name: Verify signed report hash and prohibited effects
         run: |
           cd research/mama-native-hutter-acceptance-20261101/reports
           sha256sum -c RHODIUM-MAMA-HUTTER-SANDBOX-ACCEPTANCE.sha256
+          sha256sum -c RHODIUM-MAMA-HUTTER-ANALYSIS-ONLY-DOUBLE-PASS.sha256
           python3 - <<'PY'
           import json
           x=json.load(open('RHODIUM-MAMA-HUTTER-SANDBOX-ACCEPTANCE.json',encoding='utf-8'))
           assert x['tests_total'] >= 20 and x['tests_total'] == x['tests_passed']
           assert x['mama_original_sandbox_run']['status'] == 'PARTIAL_FAILURE'
+          y=json.load(open('RHODIUM-MAMA-HUTTER-ANALYSIS-ONLY-DOUBLE-PASS.json',encoding='utf-8'))
+          assert y['tests_total'] >= 20 and y['tests_total'] == y['tests_passed']
+          assert y['candidate_response']['status'] == 'ANALYSIS_PLAN_ONLY'
+          assert y['original_mama_changed'] is False
           assert x['production_mama_modified'] is False
           assert x['workerbox_modified'] is False
           assert x['live_owner_tresor_dispatched'] is False
