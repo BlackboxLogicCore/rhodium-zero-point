@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - research/owner-android-agent-20261101
+      - research/owner-status-observable-20261101
   workflow_dispatch:
 
 permissions:
@@ -25,12 +26,23 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - name: Build research APK
-        run: gradle --no-daemon --stacktrace :app:assembleDebug
+        shell: bash
+        run: |
+          mkdir -p build/status-selftest
+          javac -encoding UTF-8 -d build/status-selftest app/src/main/java/de/rhodiumgermany/owneragent/HeartbeatStatus.java app/src/main/java/de/rhodiumgermany/owneragent/HeartbeatSession.java app/src/test/java/de/rhodiumgermany/owneragent/HeartbeatStatusSelfTest.java
+          java -cp build/status-selftest de.rhodiumgermany.owneragent.HeartbeatStatusSelfTest | tee build/status-selftest.txt
+          gradle --no-daemon --stacktrace :app:assembleDebug
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk > build/owner-apk-signing.txt
+          sha256sum app/build/outputs/apk/debug/app-debug.apk > build/owner-apk-sha256.txt
         working-directory: research/android-owner-agent
       - name: Upload research APK (private build artifact)
         uses: actions/upload-artifact@v4
         with:
           name: rhodium-owner-agent-debug
-          path: research/android-owner-agent/app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            research/android-owner-agent/app/build/outputs/apk/debug/app-debug.apk
+            research/android-owner-agent/build/owner-apk-signing.txt
+            research/android-owner-agent/build/owner-apk-sha256.txt
+            research/android-owner-agent/build/status-selftest.txt
           if-no-files-found: error
           retention-days: 1
