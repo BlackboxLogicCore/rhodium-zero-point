@@ -92,6 +92,8 @@ public final class P0MicroLab {
         try{n=decoder.inflate(buffer);}
         catch(DataFormatException ex){throw new IOException("P0_ZLIB_INVALID",ex);}
         if(n==0){
+          // Empty original input can legitimately finish with zero output.
+          if(decoder.finished())break;
           if(decoder.needsInput()||decoder.needsDictionary())
             throw new IOException("P0_ZLIB_TRUNCATED_OR_DICTIONARY");
           throw new IOException("P0_ZLIB_STALLED");
