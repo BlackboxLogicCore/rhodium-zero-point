@@ -67,6 +67,24 @@
     "owner_agent_received": false,
     "mama_research_answer_received": false,
     "execution_started": false,
-    "blocker": "Der existierende RhodiumOwnerDirect MCP Gateway bietet nur rhodium_status und rhodium_evidence_status (read-only). Kein unterstützter authenticated submit/plan tool call in dieser Sitzung. Nicht über Desktop Commander an Mama vorbeigehen."
+    "blocker": "Research acceptance verified in isolated GitHub runner. Live Owner-Agent submit/read interface is not available among connected tools. Do not route around Owner-Agent via Desktop Commander."
+  },
+  "research_test_20261101": {
+    "status": "TESTED_WITH_EXACT_SOURCE_IN_SEPARATE_ISOLATED_RESEARCH_RUNNER",
+    "original_mama_source_sha256": "B19C12D663C8E63EEC26A7581BDC2F6147988A9BD6132D5A1EEA3A7F3E0FD9E8",
+    "workflow_run_id": 41272347105,
+    "original_source_diagnostic_tests": "27/27 PASS",
+    "observed_original_mama_response": "PARTIAL_FAILURE_IN_SANDBOX_BECAUSE_RESEARCH_EXECUTOR_NOT_INSTALLED_THERE",
+    "observed_original_mama_research_verified": 0,
+    "analysis_only_research_patch": "CANDIDATE_DID_NOT_MODIFY_ORIGINAL",
+    "analysis_only_candidate_tests": "21/21 PASS TWO_IDENTICAL_RUNS",
+    "no_compression_benchmark_executed": true,
+    "no_downloads_from_hutter": true,
+    "original_windows_mama_modified": false,
+    "workerbox_modified": false,
+    "owner_agent_received_live": false,
+    "independent_mama_research_answer_received_live": false,
+    "next_live_dependency": "Authenticated Rhodium Tresor Owner-Agent job submission and signed research reply channel not exposed as callable tool in this session",
+    "reporting": "Do not label this status live Mama completion; it is an exact source isolated proof."
   }
 }
