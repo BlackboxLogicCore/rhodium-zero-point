@@ -28,6 +28,12 @@ jobs:
       - name: Verify exact owner source and offline boundaries
         working-directory: research/mama-android-offline
         run: python3 verify_exact_sources.py
+      - name: Verify native AES-GCM implementation on JDK
+        working-directory: research/mama-android-offline
+        run: |
+          mkdir -p ci/classes
+          javac -encoding UTF-8 -d ci/classes ci/org/json/JSONObject.java app/src/main/java/de/rhodiumgermany/mamamobile/PortableSafeFlow.java ci/VerifyNativeCrypto.java
+          java -cp ci/classes de.rhodiumgermany.mamamobile.VerifyNativeCrypto
       - name: Build standalone offline Android APK
         working-directory: research/mama-android-offline
         run: gradle --no-daemon --stacktrace :app:assembleDebug
