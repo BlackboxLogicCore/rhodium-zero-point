@@ -1,0 +1,16 @@
+name: Rhodium Private Bridge Repair (Windows)
+on:
+  push:
+    branches:
+      - research/repair-private-bridge-20261101
+permissions:
+  contents: read
+jobs:
+  native-windows-repair:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native scheduled-task regression
+        shell: powershell
+        run: ./tests/BridgeRepair.Native.Tests.ps1 -ExpectUnrepaired
