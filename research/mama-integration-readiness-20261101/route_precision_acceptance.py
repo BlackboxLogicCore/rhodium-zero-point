@@ -54,15 +54,10 @@ OLD_FN = """def capability_score(cap, task):
     return score
 """
 NEW_FN = """def capability_score(cap, task):
-    \\"\\"\\"Fail-closed exact intent routing, not substring matching.
-
-    A long free-form design goal is not a request to run a capability just
-    because it contains the word 'status', 'agent' or 'matrix'.
-    Supported:
-      - exact explicit command ("LOCAL_SELF_INSPECT", "STATUS", ...)
-      - the exact trigger plus ': argument' (bounded input)
-    Unknown tasks continue to Mama's isolated research path.
-    \\"\\"\\"
+    # Fail-closed exact intent routing, not substring matching.
+    # A long free-form design goal must not trigger a capability only
+    # because it contains the word 'status', 'agent' or 'matrix'.
+    # Exact command or bounded 'trigger: args' syntax only.
     triggers = cap.get("triggers") or []
     task_text = normalize(task).lower()
     if not task_text or len(task_text) > 512:
