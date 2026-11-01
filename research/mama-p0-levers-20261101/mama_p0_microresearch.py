@@ -222,7 +222,7 @@ def reject_corrupt_packet(packet: bytes) -> bool:
     tampered[9] ^= 1
     try:
         unpack(bytes(tampered))
-    except (ValueError,EOFError,lzma.LZMAError, OSError):
+    except (ValueError,EOFError,lzma.LZMAError,zlib.error,OSError):
         return True
     return False
 
