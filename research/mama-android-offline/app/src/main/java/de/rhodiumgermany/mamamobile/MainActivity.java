@@ -29,6 +29,7 @@ import android.widget.TextView;
 import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Set;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -47,6 +48,13 @@ public final class MainActivity extends Activity {
   private final ExecutorService executor=Executors.newSingleThreadExecutor();
   private final Handler main=new Handler(Looper.getMainLooper());
   private OfflineCore core;
+  private PrivateChatStore chatStore;
+  private ChatMemoryIndex archive;
+  private String activeChatId;
+  private String lastUserMemoryId;
+  private boolean memoryReady=false;
+  private boolean memoryWarningShown=false;
+  private String memoryStartError="";
   private ScrollView chatScroll;
   private LinearLayout messages;
   private EditText composer;
@@ -68,6 +76,21 @@ public final class MainActivity extends Activity {
   @Override public void onCreate(Bundle saved){
     super.onCreate(saved);
     core=new OfflineCore(this);
+    try{
+      chatStore=new PrivateChatStore(this);
+      archive=chatStore.load();
+      ChatMemoryIndex.Conversation c=archive.latest();
+      if(c==null){
+        c=archive.createThread();
+        chatStore.save(archive);
+      }
+      activeChatId=c.id;
+      memoryReady=true;
+    }catch(Exception ex){
+      // Fail-closed: never overwrite a damaged/unsupported prior archive.
+      memoryReady=false;
+      memoryStartError=ex.getClass().getSimpleName()+" · "+ex.getMessage();
+    }
     android.widget.LinearLayout root=new android.widget.LinearLayout(this);
     root.setOrientation(LinearLayout.VERTICAL);
     root.setBackgroundColor(DARK);
@@ -127,11 +150,27 @@ public final class MainActivity extends Activity {
       else addMessage(false,"Gesprochene Ausgabe ist auf diesem Android nicht als nachweislich lokale Stimme verfügbar.");
     });
     voiceButtonPlaceholder=voice;
+    LinearLayout memoryActions=new LinearLayout(this);
+    memoryActions.setOrientation(LinearLayout.HORIZONTAL);
+    root.addView(memoryActions);
+    smallButton(memoryActions,"Meine Chats",()->openChatList());
+    smallButton(memoryActions,"Neuer Chat",()->startNewChat());
+    smallButton(memoryActions,"Erinnerung suchen",()->searchWrittenMemory());
     configureOfflineSpeech();
-    addMessage(false,"Ich bin die eigene lokale Mama-Chatoberfläche.\n"+
-      "Du kannst mir Prüfaufträge schreiben oder die ausdrücklich lokalen Funktionen starten. "+
-      "Ich verwende weder fremde Chatdienste noch ein Cloud-Sprachmodell. "+
-      "Allgemeine KI-Gespräche sind erst nach Integration und Prüfung eines lokalen Modells verfügbar.");
+    if(memoryReady){
+      showActiveChat();
+      if(archive.get(activeChatId).messages.isEmpty()){
+        addMessage(false,"Privater Mama-Chat gestartet. Deine Gespräche werden nur im "+
+          "App-Speicher des Geräts gespeichert und können über 'Meine Chats' "+
+          "wieder geöffnet oder durchsucht werden. "+
+          "Frühere ChatGPT-Gespräche sind hier noch nicht importiert. "+
+          "Freies KI-Denken ist noch nicht integriert.");
+      }
+    }else{
+      renderMessage(false,"P0-GEDÄCHTNIS GESPERRT: Das bestehende Chatarchiv konnte "+
+        "nicht verlässlich geöffnet werden. Ich werde es nicht überschreiben. "+
+        memoryStartError,false);
+    }
   }
   private Button voiceButtonPlaceholder;
   private void voiceToggle(Button b){
@@ -144,7 +183,8 @@ public final class MainActivity extends Activity {
     b.setOnClickListener(v->job.run());
     return b;
   }
-  private void addMessage(boolean user,String text){
+  /** Visual display only: reopening a history never creates new messages. */
+  private void renderMessage(boolean user,String text,boolean speak){
     TextView bubble=new TextView(this);
     bubble.setText((user?"Du":"Mama")+" · "+text);
     bubble.setTextColor(WHITE);bubble.setTextSize(15);
@@ -156,9 +196,114 @@ public final class MainActivity extends Activity {
     messages.addView(bubble,lp);
     while(messages.getChildCount()>70)messages.removeViewAt(0);
     chatScroll.post(()->chatScroll.fullScroll(View.FOCUS_DOWN));
-    if(!user&&speakingEnabled&&ttsReady&&tts!=null){
-      tts.speak(text.length()>700?text.substring(0,700):text,TextToSpeech.QUEUE_FLUSH,null,"rhodium-mama-offline");
+    if(speak&&!user&&speakingEnabled&&ttsReady&&tts!=null){
+      tts.speak(text.length()>700?text.substring(0,700):text,
+        TextToSpeech.QUEUE_FLUSH,null,"rhodium-mama-offline");
     }
+  }
+  private void addMessage(boolean user,String text){
+    if(memoryReady){
+      try{
+        ChatMemoryIndex.Message record=archive.append(activeChatId,user?"user":"mama",text);
+        chatStore.save(archive);
+        if(user)lastUserMemoryId=record.id;
+      }catch(Exception ex){
+        // Preserve previous archive on disk. Do not erase/replace a failure
+        // with empty history or imply that the new message was retained.
+        memoryReady=false;
+        memoryStartError=ex.getClass().getSimpleName()+" · "+ex.getMessage();
+      }
+    }
+    renderMessage(user,text,true);
+    if(!memoryReady&&!memoryWarningShown){
+      memoryWarningShown=true;
+      renderMessage(false,"P0-HINWEIS: Neue Nachrichten werden aktuell nicht "+
+        "nachweisbar gespeichert. Vorhandener Chatbestand bleibt unberührt. "+
+        "Grund: "+memoryStartError,false);
+    }
+  }
+  private void showActiveChat(){
+    messages.removeAllViews();
+    if(!memoryReady)return;
+    ChatMemoryIndex.Conversation c=archive.get(activeChatId);
+    if(c==null)return;
+    int first=Math.max(0,c.messages.size()-70);
+    for(int i=first;i<c.messages.size();i++){
+      ChatMemoryIndex.Message message=c.messages.get(i);
+      renderMessage(message.role.equals("user"),message.body,false);
+    }
+    state.setText("PRIVAT · LOKAL · "+archive.threadCount()+" CHATS · "+
+      archive.messageCount()+" NACHRICHTEN");
+  }
+  private void startNewChat(){
+    if(!memoryReady){
+      renderMessage(false,"Das Chatarchiv ist gesperrt; kein neuer Chat wird "+
+        "über einen beschädigten Bestand geschrieben.",false);
+      return;
+    }
+    try{
+      ChatMemoryIndex.Conversation c=archive.createThread();
+      chatStore.save(archive);
+      activeChatId=c.id;
+      showActiveChat();
+      addMessage(false,"Neues privates Gespräch. Frühere gespeicherte "+
+        "Mama-Chats bleiben über 'Meine Chats' verfügbar.");
+    }catch(Exception e){
+      renderMessage(false,"Neuer Chat wurde nicht gesichert: "+
+        e.getClass().getSimpleName()+". Kein alter Chat wurde gelöscht.",false);
+    }
+  }
+  private void openChatList(){
+    if(!memoryReady){
+      renderMessage(false,"Chatarchiv nicht verfügbar; bestehende Daten "+
+        "werden nicht überschrieben.",false);
+      return;
+    }
+    messages.removeAllViews();
+    TextView heading=new TextView(this);
+    heading.setText("Deine privaten Gespräche · "+archive.threadCount()+
+      " Chats · "+archive.messageCount()+" Nachrichten");
+    heading.setTextColor(GREEN);heading.setTextSize(16);
+    heading.setPadding(dp(8),dp(12),dp(8),dp(12));
+    messages.addView(heading);
+    List<ChatMemoryIndex.Conversation> threads=archive.recentThreads();
+    for(ChatMemoryIndex.Conversation c:threads){
+      Button open=new Button(this);
+      open.setText(c.title+"  ("+c.messages.size()+" Nachrichten)");
+      open.setAllCaps(false);
+      messages.addView(open,new LinearLayout.LayoutParams(-1,-2));
+      open.setOnClickListener(v->{activeChatId=c.id;showActiveChat();});
+    }
+  }
+  private String memoryHits(String question,String exclude){
+    if(!memoryReady)return "Das lokale Chatgedächtnis ist derzeit gesperrt.";
+    List<ChatMemoryIndex.Hit> hits=archive.find(question,5,exclude);
+    if(hits.isEmpty()){
+      return "In den bisher in dieser Mama-App gespeicherten Gesprächen "+
+        "habe ich dazu keine belegbare Aussage gefunden. "+
+        "Die ChatGPT-Unterhaltungen aus anderen Apps stehen mir nicht automatisch zur Verfügung.";
+    }
+    StringBuilder result=new StringBuilder("Gefunden in meinen gespeicherten Gesprächen "+
+      "(Originalwortlaut, keine erfundene Erinnerung):\n");
+    for(ChatMemoryIndex.Hit hit:hits){
+      String excerpt=hit.message.body.replace('\n',' ');
+      if(excerpt.length()>450)excerpt=excerpt.substring(0,450)+"…";
+      result.append("\nChat: ").append(hit.conversationTitle)
+        .append("\n").append(hit.message.role.equals("user")?"Du":"Mama")
+        .append(": ").append(excerpt).append("\n");
+    }
+    return result.toString();
+  }
+  private void searchWrittenMemory(){
+    String question=composer.getText().toString().trim();
+    if(question.isEmpty()){
+      addMessage(false,"Schreibe einen Suchbegriff ins Eingabefeld "+
+        "und tippe dann auf 'Erinnerung suchen'.");
+      return;
+    }
+    addMessage(true,"Suche in meinen Mama-Chats: "+question);
+    addMessage(false,memoryHits(question,lastUserMemoryId));
+    composer.setText("");
   }
   private void submit(String input){
     final String text=input==null?"":input.trim();
@@ -168,6 +313,10 @@ public final class MainActivity extends Activity {
       return;
     }
     addMessage(true,text);
+    if(ChatMemoryIndex.looksLikeRecall(text)){
+      addMessage(false,memoryHits(text,lastUserMemoryId));
+      return;
+    }
     CommandRouter.Decision d=CommandRouter.route(text);
     if(d.kind==CommandRouter.Kind.INTEGRITY){
       runTask("SHA-256",()->core.runAudit());
