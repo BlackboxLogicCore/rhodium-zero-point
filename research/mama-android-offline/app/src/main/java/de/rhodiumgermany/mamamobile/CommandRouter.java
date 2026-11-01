@@ -40,6 +40,25 @@ public final class CommandRouter {
         "Die mobile Mama führt ihn nicht automatisch aus. "+
         "Prüfung und ausdrückliche Eigentümerfreigabe über den Tresor sind erforderlich.",true);
     }
+    // P0 is an invariant for ALL tasks, not an early return that swallows
+    // an owner's actual research request when the words "P=0" occur.
+    boolean researchGoal=containsAny(s,"hutter","enwik9","kaggle",
+      "benchmark recherch","internet recherch","aktuelles im internet",
+      "neues auf dem markt","marktvergleich","webseite","website","suche online",
+      "recherchier","forsch","untersuch","analysier","vergleich",
+      "verbesser","optimier","kleinsten ubertragungsweg","ubertragungsweg",
+      "komprimier","verlustfrei","datenubertragung","entwickle eine");
+    if(researchGoal){
+      return answer(Kind.RESEARCH_PLAN,
+        "Forschungsfrage unverändert angenommen. P=0 schützt den vorhandenen "+
+        "geprüften Zustand; es ist keine garantierte Null-Fehlerquote. "+
+        "Die Mama verwaltet den Originalauftrag im privaten Gespräch und kann "+
+        "lokal gelesene Quellen mit SHA-256 belegen. "+
+        "Ein eigenständiges allgemeines Forschungsmodell und der authentifizierte "+
+        "Owner-Agent-Auftragskanal sind in dieser App noch nicht verfügbar. "+
+        "Daher wird weder ein Forschungserfolg noch eine ausgeführte Internetrecherche "+
+        "vorgetäuscht. Geschützte Originale bleiben unverändert.");
+    }
     if(containsAny(s,"p=0","p = 0","p gleich null","p-null","p null",
       "niemals verschlechtern","fehlerquote null","fehlerquote 0")){
       return answer(Kind.P0_GOVERNANCE,
@@ -58,16 +77,6 @@ public final class CommandRouter {
         "sie steuert die ursprüngliche Windows-Mama noch nicht über eine freigegebene Verbindung "+
         "und hat noch kein allgemeines lokales Sprachmodell. "+
         "Ich gebe keine zweite fremde KI als Mama aus und ändere deine Originalboxen nicht automatisch.");
-    }
-    if(containsAny(s,"hutter","huts","kaggle","benchmark recherch","internet recherch",
-      "aktuelles im internet","neues auf dem markt","marktvergleich","webseite","website","suche online")){
-      return answer(Kind.RESEARCH_PLAN,
-        "Deine Forschungsfrage wurde im lokalen Gespräch unverändert festgehalten. "+
-        "Ich gebe dir weder eine vorgefertigte Lösung noch einen fremdbestimmten Forschungsweg vor. "+
-        "Dieser App-Version fehlen derzeit ein lokal laufendes allgemeines Forschungsmodell "+
-        "und eine authentifizierte Anbindung an den Owner-Agenten. "+
-        "Daher habe ich noch keine eigene technische Lösung entwickelt, keine Internetquellen "+
-        "abgerufen und keinen Benchmark ausgeführt. Ich behaupte keinen Erfolg.");
     }
     if(containsAny(s,"hallo","guten morgen","guten tag","guten abend","servus")){
       return answer(Kind.GREETING,
@@ -115,9 +124,12 @@ public final class CommandRouter {
         "Ich gebe keine unabhängige allgemeine KI-Intelligenz vor. "+
         "Für freie Dialoge wird ein geprüftes lokales Sprachmodell benötigt.");
     }
-    return answer(Kind.UNSUPPORTED,
-      "Diesen freien Auftrag kann mein lokaler Kern noch nicht zuverlässig ausführen. "+
-      "Ich habe nichts verändert. Formuliere einen der unterstützten Prüfaufträge oder nutze später den "+
-      "freigegebenen Mama-Dialog mit lokalem Sprachmodell.");
+    return answer(Kind.RESEARCH_PLAN,
+      "Deine Frage bleibt als Originalauftrag im privaten Chat erhalten. "+
+      "P=0: keine ungeprüften Änderungen, keine erfundenen Ergebnisse. "+
+      "Ohne ein nachweislich vorhandenes lokales Forschungsmodell kann ich sie noch nicht "+
+      "selbstständig wie eine professionelle Gesprächs-KI bearbeiten. "+
+      "Falls du passende lokale Quellen importiert hast, suche ich nach Originalbelegen. "+
+      "Ich habe nichts nach draußen gesendet.");
   }
 }
