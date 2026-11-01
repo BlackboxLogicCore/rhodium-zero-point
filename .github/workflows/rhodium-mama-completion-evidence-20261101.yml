@@ -1,0 +1,64 @@
+name: Rhodium Mama Completion and Routing Precision Research
+on:
+  push:
+    branches:
+      - research/mama-integration-readiness-20261101
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mama-completion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout private research snapshot
+        uses: actions/checkout@v4
+      - name: Python 3.12 stdlib
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Re-run 13-case research double-pass baseline
+        run: python3 research/mama-p0-levers-20261101/mama_p0_microresearch.py
+      - name: Re-run original Mama and sandboxed research integration
+        run: python3 research/mama-p0-levers-20261101/mama_p0_integrated_acceptance.py
+      - name: Re-run SHA-pinned research worker self-bootstrap
+        run: python3 research/mama-p0-levers-20261101/mama_self_bootstrap_acceptance.py
+      - name: Reproduce and correct false successful STATUS routing in isolated native Mama
+        run: python3 research/mama-integration-readiness-20261101/route_precision_acceptance.py
+      - name: Create complete non-executing Hutter feasibility and P0 delivery gate
+        run: python3 research/mama-integration-readiness-20261101/completion_and_hutter_preflight.py
+      - name: Verify report hashes and ensure blocked integrations are never called ready
+        run: |
+          cd research/mama-integration-readiness-20261101/reports
+          sha256sum -c RHODIUM-MAMA-ROUTING-PRECISION.sha256
+          sha256sum -c RHODIUM-MAMA-COMPLETION-AND-HUTTER-GATE.sha256
+          cd ../../mama-p0-levers-20261101/reports
+          sha256sum -c RHODIUM-MAMA-MICRORESEARCH-P0-RESULT.sha256
+          sha256sum -c RHODIUM-MAMA-ORIGINAL-INTERNAL-RESEARCH-DOUBLE-PASS.sha256
+          sha256sum -c RHODIUM-MAMA-SELFBOOTSTRAP-DOUBLE-PASS.sha256
+          cd ../../..
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('research/mama-integration-readiness-20261101/reports')
+          x=json.loads((p/'RHODIUM-MAMA-ROUTING-PRECISION.json').read_text())
+          y=json.loads((p/'RHODIUM-MAMA-COMPLETION-AND-HUTTER-GATE.json').read_text())
+          assert x['checks_total']>=39 and x['checks_total']==x['checks_passed']
+          assert x['production_modified'] is False
+          assert x['live_owner_gateway_called'] is False
+          assert y['verification_checks_total']>=15 and y['verification_checks_total']==y['verification_checks_passed']
+          assert not y['all_ready'] and y['gate_blocked'] >= 10
+          assert y['real_hutter_test_executed'] is False
+          assert y['hutter_will_win'].startswith('NOT_DEMONSTRATED')
+          print('RHODIUM_MAMA_COMPLETION_RESEARCH_ACCEPTANCE=PASS')
+          PY
+      - name: Preserve private detailed research evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhodium-mama-completion-20261101-research-evidence
+          path: |
+            research/mama-integration-readiness-20261101/reports/
+            research/mama-p0-levers-20261101/reports/
+          if-no-files-found: error
+          retention-days: 14
