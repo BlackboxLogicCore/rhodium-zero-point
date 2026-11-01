@@ -3,7 +3,7 @@ android {
   namespace 'de.rhodiumgermany.mamamobile'
   compileSdk 35
   defaultConfig {
-    applicationId 'de.rhodiumgermany.mamachat.research'
+    applicationId 'de.rhodiumgermany.mama.ownerchat'
     minSdk 26
     targetSdk 35
     versionCode 1
