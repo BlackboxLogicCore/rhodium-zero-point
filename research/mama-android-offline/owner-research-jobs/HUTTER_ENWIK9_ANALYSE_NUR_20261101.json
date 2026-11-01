@@ -1,0 +1,72 @@
+{
+  "schema": "RHODIUM_OWNER_RESEARCH_REQUEST_V1",
+  "task_id": "HUTTER_ENWIK9_DEEP_ANALYSIS_ONLY_20261101",
+  "status": "PENDING_TRESOR_OWNER_AGENT_DISPATCH",
+  "owner_intent": "Mama-Box selbst befragen: Kannst du den enwik9-Hutter-Prize möglicherweise lösen? Unabhängige technische Analyse und eigenes Nachdenken; keine Testausführung.",
+  "explicitly_no_execution": true,
+  "no_benchmark_execution": true,
+  "no_data_download": true,
+  "no_windows_or_android_modifications": true,
+  "no_external_submission": true,
+  "scope": "Eigene Mama-Box als Agent, Forschungsbox als intern getrenntes Forschungslabor. Diese Datei ist kein Mama-Ausführungsnachweis.",
+  "official_sources": [
+    "https://prize.hutter1.net/",
+    "https://prize.hutter1.net/hrules.htm"
+  ],
+  "official_measured_goal": {
+    "corpus": "enwik9",
+    "source_bytes": 1000000000,
+    "known_record_total_bytes": 100424672,
+    "minimum_prize_threshold": "S < 99,420,425 Byte",
+    "counting_rule": "Gesamtgröße von Kompressor/Decoder/Archiv einschließlich notwendiger Reproduktionsinformation gemäß offiziellen Regeln; keine externen Daten",
+    "allowed": "Spezialisierung auf enwik9 ist ausdrücklich erlaubt",
+    "caveat": "Die Schwelle sind circa 99,42 Millionen Byte, nicht 99 Byte"
+  },
+  "rhodium_known_evidence_to_consider": [
+    {
+      "type": "reported_transition",
+      "names": [
+        "1,1-Byte-/9-Bit-Türsteher",
+        "BOSS-9BIT-BAUPLAN-LOCAL-20261010"
+      ],
+      "scope": "Lokale Schlüssel-/Blueprint-Aktivierung; Prüfungen beim Empfänger mit bereits vorhandenem Originalbestand; kein nachgewiesener unabhängiger 9-Bit enwik9-Cold-Restore"
+    },
+    {
+      "type": "reported_roundtrip",
+      "name": "RESEARCH-HUTTER-FULL-MATRIX-REPEAT-20261008",
+      "source": "Rhodium-EPIC9-Live-Demotests-2026-10-18.md",
+      "input": "LOCAL_PHYSICAL_SYNTHETIC_BLACKBOX (nicht reales enwik9)",
+      "bytes": 1000000000,
+      "cold_wire_bytes": 339192270,
+      "warm_wire_bytes": 81481,
+      "scope": "Kalte und warme synthetische Restore-PASS getrennt halten; warme Empfängerinformationen und deren Umfang benennen"
+    },
+    {
+      "type": "reported_partial",
+      "name": "HUTTER-9BIT-FULL-CHAIN-V2",
+      "scope": "P0=FAIL im vollständigen Rekonstruktionspfad; Teil-PASS nicht als Wettbewerbssieg werten"
+    },
+    {
+      "type": "research_candidate",
+      "name": "RHODIUM Schleier-Matrix-Kettenverfahren V1",
+      "scope": "64-KiB-Strukturklassen, Null-/Wiederholungsfolgen, reversible Ketten und Rückverweise, RLE, adaptive Raw-Fallbacks, konkrete entropie- und XML/Text-Transformationen, Decoder nur so groß wie nötig. Als Kandidaten prüfen, nicht ungeprüft übernehmen."
+    }
+  ],
+  "assignment_for_mama": [
+    "Lies zuerst die offiziellen Regeln und den aktuellen Rekord selbst, vergleiche Regelstand und Wettbewerbsversion. Wenn kein direkter öffentlicher Lesezugang vorhanden, markiere fehlende Quellen statt Wissen vorzutäuschen.",
+    "Ermittle danach selbst die stärksten veröffentlichten enwik9-Verfahren und die für den Benchmark relevanten technischen Engpässe.",
+    "Überlege unabhängig von den genannten Vorschlägen, welche speziell für enwik9 zugeschnittenen verlustfreien Modelle den Gesamtumfang S reduzieren könnten. Prüfe mindestens zwei miteinander konkurrierende Ansätze und Gegenargumente.",
+    "Untersuche 1,1-Byte-Seed/9-Bit-Türsteher und Bauplan: Wo liegt die gesamte für Rekonstruktion notwendige Information? Zähle Empfängerzustand, Decoder, Wörterbücher, Modellgewichte, Programme und Parameter. Unabhängiger Cold-Restore ohne vorhandene enwik9-Kopie ist erforderlich.",
+    "Untersuche die vorhandenen Rhodium-Nachweise und unterscheide reales enwik9 von synthetischen Nutzdaten und Warm-Restore. Behaupte keinen vollständigen enwik9-PASS ohne gültigen SHA-256 Cold-Nachweis.",
+    "Leite eine überschlägige Größenbilanz S1+S2 mit quantifizierten Hypothesen, Unsicherheiten, Arbeits-/RAM-/Laufzeitgrenzen ab. Zielmarke unter 99.420.425 Byte. Berücksichtige Wettbewerbsfreigabe und eventuelle Quellcodepflicht.",
+    "Wende P=0 als Nicht-Verschlechterungs- und Integritäts-Freigabeprozess an, nicht als vorausgesetzte Null-Fehler-Garantie oder magische Datenkompression.",
+    "Antworte dem Eigentümer in natürlichem Deutsch: 'Kann ich den Hutter Prize schlagen?' mit technischer Begründung, Chancen, Grenzen, eigener Forschungsstrategie, minimalem nächsten möglichen Prüfschritt. Markiere BEWIESEN/HYPOTHESE/OFFEN.",
+    "Keine Ausführung, kein Test, kein Download, keine Installation, keine Veröffentlichung, keine Änderung an Mama/Forschungs-/Arbeiterbox. Nur Forschungsantwort. Genehmigungen ausschließlich über Owner-Agent/Tresor."
+  ],
+  "receipt": {
+    "owner_agent_received": false,
+    "mama_research_answer_received": false,
+    "execution_started": false,
+    "blocker": "Der existierende RhodiumOwnerDirect MCP Gateway bietet nur rhodium_status und rhodium_evidence_status (read-only). Kein unterstützter authenticated submit/plan tool call in dieser Sitzung. Nicht über Desktop Commander an Mama vorbeigehen."
+  }
+}
