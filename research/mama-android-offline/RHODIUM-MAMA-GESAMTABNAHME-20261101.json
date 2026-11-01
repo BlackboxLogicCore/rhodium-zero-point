@@ -1,0 +1,77 @@
+{
+  "schema": "RHODIUM_MAMA_END_TO_END_RESEARCH_ACCEPTANCE_V1",
+  "date": "2026-11-01",
+  "policy": "P=0, owner Tresor exclusive live control, research only until double PASS and explicit Owner approval",
+  "source_repo": "BlackboxLogicCore/rhodium-zero-point",
+  "branch": "research/mama-closed-loop-private-knowledge-20261101",
+  "original_windows_mama_changed": false,
+  "workerbox_changed": false,
+  "desktop_commander_used_to_control_mama": false,
+  "features": {
+    "local_multi_chat_memory": {
+      "status": "IMPLEMENTED_RESEARCH",
+      "evidence": "ChatMemoryIndexSelfTest; Android private app storage; no whole ChatGPT history import"
+    },
+    "local_inbound_source_index": {
+      "status": "IMPLEMENTED_RESEARCH",
+      "evidence": "owner explicit file picker; bounded UTF8, SHA-256, provenance, no network permission; data never executed"
+    },
+    "no_cloud_network_egress": {
+      "status": "IMPLEMENTED_RESEARCH",
+      "evidence": "no INTERNET manifest permission, no model APIs, no explicit uploader"
+    },
+    "p0_intent_routing": {
+      "status": "IMPLEMENTED_RESEARCH",
+      "evidence": "P=0 no longer swallows research goal; protected external mutations blocked"
+    },
+    "local_candidate_compression_research": {
+      "status": "IMPLEMENTED_RESEARCH",
+      "evidence": "RAW/ZLIB fast/normal/max/RLE; in-memory double SHA cold roundtrip; no Hutter claim"
+    },
+    "lever_inventory": {
+      "status": "RESEARCH_REGISTER",
+      "evidence": "60 positions 52+5+3, exact historical definitions unresolved; do not call 60 integrated"
+    },
+    "natural_general_dialogue": {
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No trained local general language model/inference runtime exists in app"
+    },
+    "independent_algorithm_invention": {
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Candidate selection from preexisting codecs is not self-generated new algorithm research"
+    },
+    "cross_chatgpt_history_import": {
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No authenticated export/import permissions or owner-validated ChatGPT corpus"
+    },
+    "automatic_trusted_public_web_read": {
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No app INTERNET permission, no authenticated read-only Mama/Tresor ingress"
+    },
+    "live_tresor_owner_agent_dispatch": {
+      "status": "NOT_IMPLEMENTED",
+      "reason": "No callable authenticated Owner-Agent submit/receive connector available in this session"
+    },
+    "owner_signed_android_apk_installed": {
+      "status": "NOT_VERIFIED",
+      "reason": "Debug research build not the owner-signed installed app"
+    },
+    "android_on_device_speech_hardware_abnahme": {
+      "status": "NOT_VERIFIED",
+      "reason": "No connected Samsung on-device microphone interaction, Android speech service may fail with 7/8/11/13"
+    },
+    "hutter_enwik9_submission_record": {
+      "status": "NOT_PROVEN",
+      "reason": "No independent complete enwik9 full cold restore score and all required decoder/model/blueprint bytes"
+    }
+  },
+  "gates": {
+    "source_document_read_only": true,
+    "no_automatic_overwrite_of_original_data": true,
+    "no_automatic_promotion": true,
+    "double_sha256_required_for_local_microresearch": true,
+    "production_p0_full_gate_verified": false,
+    "all_60_legacy_levers_verified": false
+  },
+  "limitations": "A development branch is not a delivered, installed, independent, self-thinking Mama Box. Research tests are not a prize benchmark."
+}
