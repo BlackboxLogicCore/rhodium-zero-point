@@ -23,15 +23,23 @@ jobs:
         run: python3 research/mama-p0-levers-20261101/mama_p0_microresearch.py
       - name: Double-run ORIGINAL Mama through its missing internal research executor
         run: python3 research/mama-p0-levers-20261101/mama_p0_integrated_acceptance.py
+      - name: Double-test Mama self-restoration of missing verified internal research worker
+        run: python3 research/mama-p0-levers-20261101/mama_self_bootstrap_acceptance.py
       - name: Independently verify sealed results and baseline
         run: |
           cd research/mama-p0-levers-20261101/reports
           sha256sum -c RHODIUM-MAMA-MICRORESEARCH-P0-RESULT.sha256
           sha256sum -c RHODIUM-MAMA-ORIGINAL-INTERNAL-RESEARCH-DOUBLE-PASS.sha256
+          sha256sum -c RHODIUM-MAMA-SELFBOOTSTRAP-DOUBLE-PASS.sha256
           python3 - <<'PY'
           import json
           j=json.load(open('RHODIUM-MAMA-MICRORESEARCH-P0-RESULT.json',encoding='utf-8'))
           k=json.load(open('RHODIUM-MAMA-ORIGINAL-INTERNAL-RESEARCH-DOUBLE-PASS.json',encoding='utf-8'))
+          sb=json.load(open('RHODIUM-MAMA-SELFBOOTSTRAP-DOUBLE-PASS.json',encoding='utf-8'))
+          assert sb['checks_passed'] == sb['checks_total'] and sb['checks_total'] >= 16
+          assert sb['two_runs'][0] == sb['two_runs'][1]
+          assert sb['tamper_negative']['corrupted_template_denied'] is True
+          assert sb['original_and_workerbox_modified'] is False
           assert k['total_checks'] == k['checks_passed'] and k['total_checks'] >= 15
           assert k['run_1'] == k['run_2']
           assert k['hutter_guard']['no_false_success'] is True
