@@ -216,6 +216,57 @@ public final class OfflineCore {
     return r.toString(2)+"\n"+saveEvidence("policy-plan",r);
   }
 
+
+  public String runNativeCryptoTest()throws Exception{
+    JSONObject evidence=PortableSafeFlow.selfTest();
+    return "Native AES-256-GCM "+evidence.getString("status")+": "+
+      evidence.getInt("passes")+"/"+evidence.getInt("tests")+
+      "\n"+saveEvidence("native-cryptography",evidence);
+  }
+  public String recordFileResult(String operation,byte[] source,byte[] finalOutput)throws Exception{
+    JSONObject r=result("NATIVE_SAFE_FLOW_"+operation,true);
+    r.put("source_bytes",source.length);
+    r.put("result_bytes",finalOutput.length);
+    r.put("source_sha256",sha(source));
+    r.put("result_sha256",sha(finalOutput));
+    r.put("network_requests",0);
+    r.put("format","RGMPKT02");
+    r.put("unverified_legacy_format_compatibility",true);
+    return saveEvidence("native-file-"+operation.toLowerCase(Locale.ROOT),r);
+  }
+  public String exportEvidence(Uri target)throws Exception{
+    File folder=new File(app.getFilesDir(),"research-evidence");
+    File[] files=folder.listFiles((dir,name)->name.endsWith(".json"));
+    if(files==null||files.length==0)throw new IllegalStateException("KEINE_NACHWEISE_VORHANDEN");
+    Arrays.sort(files,(a,b)->a.getName().compareTo(b.getName()));
+    java.io.OutputStream opened=app.getContentResolver().openOutputStream(target,"w");
+    if(opened==null)throw new IllegalStateException("EXPORT_ORDNER_GESPERRT");
+    int total=0;
+    try(java.util.zip.ZipOutputStream zip=new java.util.zip.ZipOutputStream(opened)){
+      for(File f:files){
+        if(total>=500)throw new SecurityException("NACHWEIS_LIMIT_500");
+        if(f.length()>1048576)throw new SecurityException("NACHWEIS_ZU_GROSS");
+        java.util.zip.ZipEntry e=new java.util.zip.ZipEntry(f.getName());
+        zip.putNextEntry(e);
+        try(FileInputStream in=new FileInputStream(f)){
+          byte[] buffer=new byte[8192];int n;
+          while((n=in.read(buffer))!=-1)zip.write(buffer,0,n);
+        }
+        zip.closeEntry();total++;
+      }
+      JSONObject manifest=new JSONObject();
+      manifest.put("schema","RHODIUM_ANDROID_EVIDENCE_EXPORT_V1");
+      manifest.put("files",total);
+      manifest.put("created_utc",Instant.now().toString());
+      manifest.put("scope","OWNER_LOCAL_ANDROID_ONLY");
+      manifest.put("windows_mama_equivalence",false);
+      zip.putNextEntry(new java.util.zip.ZipEntry("EXPORT-MANIFEST.json"));
+      zip.write(manifest.toString(2).getBytes(StandardCharsets.UTF_8));
+      zip.closeEntry();
+    }
+    return "Lokaler Export abgeschlossen: "+total+" Nachweisdateien. Kein Netzwerkversand.";
+  }
+
   // Android SAF inventory: user authorizes one folder; *read only*.
   // This is not an inventory of Windows drives C: or D:.
   public String scanFolder(Uri folder)throws Exception{
