@@ -180,10 +180,6 @@ public final class MainActivity extends Activity {
     smallButton(sourceActions,"Quellen suchen",()->searchLocalKnowledge());
     smallButton(sourceActions,"Hebelstatus",()->runTask("Hebel-Audit",()->auditLeverRegistry()));
     configureOfflineSpeech();
-    if(!knowledgeReady){
-      renderMessage(false,"P0-WISSENSARCHIV GESPERRT: Bestehende Quellen werden nicht "+
-        "überschrieben. Ursache: "+knowledgeError,false);
-    }
     if(memoryReady){
       showActiveChat();
       if(archive.get(activeChatId).messages.isEmpty()){
@@ -197,6 +193,11 @@ public final class MainActivity extends Activity {
       renderMessage(false,"P0-GEDÄCHTNIS GESPERRT: Das bestehende Chatarchiv konnte "+
         "nicht verlässlich geöffnet werden. Ich werde es nicht überschreiben. "+
         memoryStartError,false);
+    }
+    // Show this AFTER history rendering, which clears the screen.
+    if(!knowledgeReady){
+      renderMessage(false,"P0-WISSENSARCHIV GESPERRT: Bestehende Quellen werden nicht "+
+        "überschrieben. Ursache: "+knowledgeError,false);
     }
   }
   private Button voiceButtonPlaceholder;
@@ -438,11 +439,8 @@ public final class MainActivity extends Activity {
         catch(Exception e){knowledgeReady=false;knowledgeError="P0_SOURCE_SAVE_FAILED";
           throw new java.io.IOException("P0_SOURCE_SAVE_FAILED",e);}
       }
-      LocalKnowledgeIndex.Source source=null;
-      for(LocalKnowledgeIndex.Source src:knowledge.allSources()){
-        if(src.name.equals(title)&&src.utf8Bytes==bytes.length){source=src;break;}
-      }
-      String sha=source==null?"(im Archiv gespeichert)":source.sha256;
+      // The checksum is over the exact selected bytes, also on duplicate imports.
+      String sha=localProof.inputSha256;
       return (added?"Quelle privat eingelesen":"Quelle bereits vorhanden")+
         ": "+title+" · "+bytes.length+" Byte · SHA-256 "+sha+
         ". Nur lokale Suche. Keine Befehle aus der Quelle ausgeführt.\n"+
