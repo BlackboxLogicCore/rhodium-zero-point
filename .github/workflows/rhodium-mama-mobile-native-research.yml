@@ -45,6 +45,12 @@ jobs:
           mkdir -p /tmp/rhodium-mama-knowledge
           javac -d /tmp/rhodium-mama-knowledge app/src/main/java/de/rhodiumgermany/mamamobile/LocalKnowledgeIndex.java app/src/test/java/de/rhodiumgermany/mamamobile/LocalKnowledgeIndexSelfTest.java
           java -cp /tmp/rhodium-mama-knowledge de.rhodiumgermany.mamamobile.LocalKnowledgeIndexSelfTest
+      - name: P0 standalone research microsandbox double SHA and corruption tests
+        working-directory: research/mama-android-offline
+        run: |
+          mkdir -p /tmp/rhodium-mama-p0
+          javac -d /tmp/rhodium-mama-p0 app/src/main/java/de/rhodiumgermany/mamamobile/P0MicroLab.java app/src/test/java/de/rhodiumgermany/mamamobile/P0MicroLabSelfTest.java
+          java -cp /tmp/rhodium-mama-p0 de.rhodiumgermany.mamamobile.P0MicroLabSelfTest
       - name: Check no outbound Android network access
         working-directory: research/mama-android-offline
         run: |
