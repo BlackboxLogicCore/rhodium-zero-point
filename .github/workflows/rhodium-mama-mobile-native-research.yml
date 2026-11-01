@@ -5,6 +5,7 @@ on:
       - research/mama-android-offline-core-20261101
       - research/mama-chat-native-20261101
       - research/mama-private-memory-agent-20261101
+      - research/mama-closed-loop-private-knowledge-20261101
   workflow_dispatch:
 
 permissions:
@@ -38,6 +39,17 @@ jobs:
           mkdir -p /tmp/rhodium-mama-memory
           javac -d /tmp/rhodium-mama-memory app/src/main/java/de/rhodiumgermany/mamamobile/ChatMemoryIndex.java app/src/test/java/de/rhodiumgermany/mamamobile/ChatMemoryIndexSelfTest.java
           java -cp /tmp/rhodium-mama-memory de.rhodiumgermany.mamamobile.ChatMemoryIndexSelfTest
+      - name: Test private incoming source index and fail-closed provenance
+        working-directory: research/mama-android-offline
+        run: |
+          mkdir -p /tmp/rhodium-mama-knowledge
+          javac -d /tmp/rhodium-mama-knowledge app/src/main/java/de/rhodiumgermany/mamamobile/LocalKnowledgeIndex.java app/src/test/java/de/rhodiumgermany/mamamobile/LocalKnowledgeIndexSelfTest.java
+          java -cp /tmp/rhodium-mama-knowledge de.rhodiumgermany.mamamobile.LocalKnowledgeIndexSelfTest
+      - name: Check no outbound Android network access
+        working-directory: research/mama-android-offline
+        run: |
+          if grep -q 'android.permission.INTERNET' app/src/main/AndroidManifest.xml; then exit 1; fi
+          echo RHODIUM_MAMA_NO_INTERNET_PERMISSION=PASS
       - name: Build standalone offline Android APK
         working-directory: research/mama-android-offline
         run: gradle --no-daemon --stacktrace :app:assembleDebug
