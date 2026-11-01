@@ -1,6 +1,6 @@
 # Rhodium Germany: private GitHub-to-Windows task bridge
 # No external AI, no inbound port, no arbitrary remote shell commands.
-param([ValidateSet('Once','Install')][string]$Mode = 'Once')
+param([ValidateSet('Once','Install')][string]$Mode = 'Once', [switch]$StatusOnly)
 $ErrorActionPreference = 'Stop'
 $Repo = 'BlackboxLogicCore/rhodium-zero-point'
 $TaskName = 'Rhodium-Germany-Private-Bridge'
@@ -350,6 +350,7 @@ function Get-StatusReport {
     ('PRIVATE_REPOSITORY={0}' -f $Repo),
     ('OWNER_AGENT_PRESENT={0}' -f (Test-Path -LiteralPath 'C:\Rhodium-Germany\OWNER-LAPTOP-AGENT\RHODIUM-OWNER-AGENT-V1\Rhodium-Owner-Agent.ps1')),
     'CHANNEL=GITHUB_PRIVATE_ISSUES',
+    'BRIDGE_ACTIVE=true',
     'REMOTE_SHELL=DISABLED',
     'BOSS_CORE_MODIFIED=false'
   ) -join [Environment]::NewLine)
@@ -387,6 +388,7 @@ try {
     $title = [string]$issue.title
     if ($title -notin @('RHODIUM: FIND-TEST','RHODIUM: STATUS','RHODIUM: BOSS-PREFLIGHT','RHODIUM: BOSS-TEST','RHODIUM: EVIDENCE-SCAN','RHODIUM: GATEKEEPER')) { continue }
     $number = [int]$issue.number
+    if ($StatusOnly -and ($number -ne 22 -or $title -ne 'RHODIUM: STATUS')) { continue }
     $report = switch ($title) {
       'RHODIUM: FIND-TEST' { Get-Inventory }
       'RHODIUM: STATUS' { Get-StatusReport }

@@ -27,6 +27,9 @@ try {
   if ($ExpectUnrepaired) { return }
 
   $repair = Join-Path $PSScriptRoot '..\bridge\RHODIUM-BRIDGE-REPARATUR-20261101.ps1'
+  & $repair -ExpectedOwner $owner -StateDirectory $state -NoStart -WhatIf
+  Assert-True ((Export-ScheduledTask -TaskName $name) -eq $beforeXml) 'Preview modified task'
+  Assert-True (-not (Test-Path -LiteralPath $state)) 'Preview wrote state directory'
   & $repair -ExpectedOwner $owner -StateDirectory $state -NoStart
   Assert-True ($LASTEXITCODE -eq 0) 'Repair returned failure'
   $after = Get-ScheduledTask -TaskName $name
@@ -54,7 +57,7 @@ try {
 
   # Real bridge routing, with only the external gh process replaced by a
   # hermetic test function. Never sends a machine report to the real repo.
-  $script:requests = [System.Collections.Generic.List[string]]::new()
+  $global:RHODIUM_CI_BridgeRequests = [System.Collections.Generic.List[string]]::new()
   function global:gh {
     $global:LASTEXITCODE = 0
     $a = @($args)
@@ -62,14 +65,14 @@ try {
     if ($joined -match 'issues\?state=open') {
       return '[{"number":22,"title":"RHODIUM: STATUS","user":{"login":"BlackboxLogicCore"}},{"number":21,"title":"RHODIUM: GATEKEEPER","user":{"login":"BlackboxLogicCore"}},{"number":14,"title":"RHODIUM: FIND-TEST","user":{"login":"BlackboxLogicCore"}}]'
     }
-    if ($joined -match 'repos/BlackboxLogicCore/rhodium-zero-point/issues/(\d+)/comments') { $script:requests.Add('POST:' + $Matches[1]); return '{}' }
-    if ($joined -match 'repos/BlackboxLogicCore/rhodium-zero-point/issues/(\d+)') { $script:requests.Add('PATCH:' + $Matches[1]); return '{}' }
+    if ($joined -match 'repos/BlackboxLogicCore/rhodium-zero-point/issues/(\d+)/comments') { $global:RHODIUM_CI_BridgeRequests.Add('POST:' + $Matches[1]); return '{}' }
+    if ($joined -match 'repos/BlackboxLogicCore/rhodium-zero-point/issues/(\d+)') { $global:RHODIUM_CI_BridgeRequests.Add('PATCH:' + $Matches[1]); return '{}' }
     throw 'UNEXPECTED_GH_REQUEST'
   }
   & $bridge -Mode Once -StatusOnly
   Assert-True ($LASTEXITCODE -eq 0) 'Status-only bridge failed'
-  Assert-True ($script:requests.Count -eq 2) 'Unexpected bridge action count'
-  Assert-True ($script:requests[0] -eq 'POST:22' -and $script:requests[1] -eq 'PATCH:22') 'Unrelated issue executed'
+  Assert-True ($global:RHODIUM_CI_BridgeRequests.Count -eq 2) 'Unexpected bridge action count'
+  Assert-True ($global:RHODIUM_CI_BridgeRequests[0] -eq 'POST:22' -and $global:RHODIUM_CI_BridgeRequests[1] -eq 'PATCH:22') 'Unrelated issue executed'
   Remove-Item Function:\global:gh
 
   # Existing modified executable code is preserved and blocks reconfiguration.

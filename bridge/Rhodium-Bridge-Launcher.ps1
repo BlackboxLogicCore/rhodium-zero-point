@@ -4,6 +4,7 @@ param([ValidateSet('Install','Once')][string]$Mode='Once')
 $ErrorActionPreference = 'Stop'
 $Repo = 'BlackboxLogicCore/rhodium-zero-point'
 $TaskName = 'Rhodium-Germany-Private-Bridge'
+$ExpectedBridgeSha256 = 'C23CB756DFF8FE616A9F75227541B042D20F86504EF5E4246FF4A35C20EF347D'
 $BridgePath = Join-Path $PSScriptRoot 'Rhodium-Private-Bridge.ps1'
 $LogPath = Join-Path $PSScriptRoot 'Rhodium-Bridge-Launcher.log'
 $env:GH_PROMPT_DISABLED = '1'
@@ -21,13 +22,17 @@ function GitHub-Content {
   if ($LASTEXITCODE -ne 0 -or (($isPrivate | Out-String).Trim()) -ne 'true') {
     throw 'GitHub auth failed or repository is not private'
   }
-  $b64 = & gh api ('repos/{0}/contents/bridge/Rhodium-Private-Bridge.ps1' -f $Repo) --jq '.content'
+  $b64 = & gh api ('repos/{0}/git/blobs/3ab0a6d736fec23a4b8c92b23fbac941075cd182' -f $Repo) --jq '.content'
   if ($LASTEXITCODE -ne 0) { throw 'Cannot retrieve approved bridge version' }
   $encoded = ($b64 | Out-String) -replace '\s',''
   if ([string]::IsNullOrWhiteSpace($encoded)) { throw 'Remote bridge is empty' }
   return [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($encoded))
 }
 function Assert-ValidPowerShell([string]$Source) {
+  $hasher = [Security.Cryptography.SHA256]::Create()
+  try { $actual = [BitConverter]::ToString($hasher.ComputeHash([Text.Encoding]::UTF8.GetBytes($Source))).Replace('-','') }
+  finally { $hasher.Dispose() }
+  if ($actual -cne $ExpectedBridgeSha256) { throw 'Approved bridge SHA256 mismatch' }
   $tokens = $null
   $errors = $null
   [System.Management.Automation.Language.Parser]::ParseInput($Source,[ref]$tokens,[ref]$errors) | Out-Null
@@ -68,7 +73,7 @@ try {
   if (-not $locked) { return }
   if ($Mode -eq 'Install') { Install-Task }
   Update-Bridge
-  & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $BridgePath -Mode Once
+  & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $BridgePath -Mode Once -StatusOnly
   if ($LASTEXITCODE -ne 0) { throw ('Bridge task exited with {0}' -f $LASTEXITCODE) }
   if ($Mode -eq 'Install') { Log-Line 'BRIDGE_FIRST_RUN=PASS' }
 } catch {

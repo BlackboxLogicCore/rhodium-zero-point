@@ -13,4 +13,4 @@ jobs:
       - uses: actions/checkout@v4
       - name: Native scheduled-task regression
         shell: powershell
-        run: ./tests/BridgeRepair.Native.Tests.ps1 -ExpectUnrepaired
+        run: ./tests/BridgeRepair.Native.Tests.ps1
