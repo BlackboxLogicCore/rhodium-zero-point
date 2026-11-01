@@ -13,6 +13,7 @@ import android.os.Looper;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
+import android.speech.ModelDownloadListener;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.Voice;
 import android.net.Uri;
@@ -54,6 +55,8 @@ public final class MainActivity extends Activity {
   private boolean busy=false;
   private boolean speakingEnabled=false;
   private SpeechRecognizer recognizer;
+  private SpeechRecognizer downloadRecognizer;
+  private boolean offlineModelRequestActive=false;
   private TextToSpeech tts;
   private boolean ttsReady=false;
   private String localVoiceName=null;
@@ -235,12 +238,10 @@ public final class MainActivity extends Activity {
       @Override public void onError(int error){
         state.setText("PRIVAT · LOKAL · OFFLINE");
         if(error==SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE){
-          microphone.setEnabled(false);
-          microphone.setContentDescription("Deutsches Offline-Sprachpaket fehlt. Bitte in Android-Einstellungen installieren.");
-          addMessage(false,"Das deutsche Offline-Sprachpaket fehlt oder ist noch nicht verfügbar (Android-Fehler 13). "+
-            "Öffne Samsung-Einstellungen → Allgemeine Verwaltung → Samsung-Tastatur-Einstellungen → Spracheingabe → "+
-            "Samsung-Spracheingabe → Offline-Sprachpaket installieren → Deutsch. "+
-            "Öffne Rhodium danach neu. Bis dahin funktioniert Texteingabe; keine Cloud-Weiterleitung.");
+          addMessage(false,"Deutsch fehlt im lokalen Android-Sprachdienst (Fehler 13). "+
+            "Mama fordert jetzt über Android das deutsche Offline-Sprachmodell an. "+
+            "Falls Android eine Bestätigung anzeigt, muss diese auf dem Handy bestätigt werden.");
+          main.post(()->requestOfflineGermanModel());
         }else if(error==SpeechRecognizer.ERROR_SERVER_DISCONNECTED){
           addMessage(false,"Der lokale Android-Spracherkennungsdienst wurde getrennt (Android-Fehler 11). "+
             "Die Mama läuft weiter. Prüfe das Offline-Sprachpaket und starte die App neu. "+
@@ -269,12 +270,82 @@ public final class MainActivity extends Activity {
     i.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
     recognizer.startListening(i);
   }
+  /** On-device-only Android OS language support. Invoked after an explicit microphone tap
+   *  and ERROR_LANGUAGE_UNAVAILABLE. This never falls back to cloud recognizers.
+   *  Downloading an OS language pack may require an Android confirmation.
+   */
+  private void requestOfflineGermanModel(){
+    if(offlineModelRequestActive)return;
+    if(Build.VERSION.SDK_INT<34||!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)){
+      addMessage(false,"Das Android-Offline-Sprachmodell lässt sich auf diesem Gerät "+
+        "nicht über die unterstützte Android-API installieren. Bitte schriftlich fortfahren.");
+      return;
+    }
+    offlineModelRequestActive=true;
+    microphone.setEnabled(false);
+    try{
+      if(downloadRecognizer!=null){downloadRecognizer.destroy();downloadRecognizer=null;}
+      downloadRecognizer=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+      downloadRecognizer.setRecognitionListener(new RecognitionListener(){
+        @Override public void onReadyForSpeech(Bundle b){}
+        @Override public void onBeginningOfSpeech(){}
+        @Override public void onRmsChanged(float r){}
+        @Override public void onBufferReceived(byte[] b){}
+        @Override public void onEndOfSpeech(){}
+        @Override public void onError(int e){}
+        @Override public void onResults(Bundle b){}
+        @Override public void onPartialResults(Bundle b){}
+        @Override public void onEvent(int type,Bundle b){}
+      });
+      Intent german=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+      german.putExtra(RecognizerIntent.EXTRA_LANGUAGE,Locale.GERMAN.toLanguageTag());
+      german.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+      german.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
+      downloadRecognizer.triggerModelDownload(german,getMainExecutor(),new ModelDownloadListener(){
+        @Override public void onProgress(int percent){
+          state.setText("DEUTSCHES OFFLINE-SPRACHMODELL · "+percent+" %");
+        }
+        @Override public void onScheduled(){
+          offlineModelRequestActive=false;
+          state.setText("OFFLINE-SPRACHMODELL · VON ANDROID VORGEMERKT");
+          addMessage(false,"Android hat den Offline-Download vorgemerkt, aber noch nicht abgeschlossen. "+
+            "Die Mikrofontaste wird erst nach dem tatsächlichen Download funktionieren. "+
+            "Für den nächsten Versuch die App später erneut öffnen.");
+          microphone.setEnabled(true);
+        }
+        @Override public void onSuccess(){
+          offlineModelRequestActive=false;
+          state.setText("PRIVAT · LOKAL · SPRACHE DEUTSCH BEREIT");
+          microphone.setEnabled(true);
+          addMessage(false,"Android bestätigt: deutsches Offline-Sprachmodell ist verfügbar. "+
+            "Tippe erneut auf das Mikrofon und sprich. Die erkannte Sprache bleibt zunächst im Eingabefeld, "+
+            "bis du auf Senden tippst.");
+        }
+        @Override public void onError(int e){
+          offlineModelRequestActive=false;
+          microphone.setEnabled(true);
+          state.setText("PRIVAT · LOKAL · OFFLINE");
+          addMessage(false,"Android konnte das deutsche Offline-Sprachmodell nicht bereitstellen "+
+            "(Download-Fehler "+e+"). Es wurde kein Cloud-Sprachdienst benutzt. "+
+            "Die Texteingabe bleibt verfügbar.");
+        }
+      });
+      state.setText("ANDROID · DEUTSCHES OFFLINE-SPRACHMODELL ANFORDERN");
+    }catch(Exception e){
+      offlineModelRequestActive=false;
+      microphone.setEnabled(true);
+      state.setText("PRIVAT · LOKAL · OFFLINE");
+      addMessage(false,"Offline-Sprachpaket konnte nicht angefordert werden: "+
+        e.getClass().getSimpleName()+". Bitte schreiben.");
+    }
+  }
   @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grants){
     super.onRequestPermissionsResult(requestCode,permissions,grants);
     if(requestCode==MIC_PERMISSION&&grants.length>0&&grants[0]==PackageManager.PERMISSION_GRANTED)startMicrophone();
   }
   @Override protected void onDestroy(){
     if(recognizer!=null){recognizer.cancel();recognizer.destroy();}
+    if(downloadRecognizer!=null){downloadRecognizer.cancel();downloadRecognizer.destroy();}
     if(tts!=null){tts.stop();tts.shutdown();}
     executor.shutdownNow();super.onDestroy();
   }
