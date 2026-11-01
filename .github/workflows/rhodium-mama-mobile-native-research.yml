@@ -25,6 +25,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
+      - name: Verify exact owner source and offline boundaries
+        working-directory: research/mama-android-offline
+        run: python3 verify_exact_sources.py
       - name: Build standalone offline Android APK
         working-directory: research/mama-android-offline
         run: gradle --no-daemon --stacktrace :app:assembleDebug
