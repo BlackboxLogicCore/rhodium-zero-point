@@ -1,0 +1,96 @@
+{
+  "schema": "RHODIUM_MAMA_RESEARCH_FREEZE_V1",
+  "date": "2026-11-01",
+  "purpose": "Evidence-only freeze of verified Rhodium Forschungsbox research candidates. No production deployment, no new research task and no Hutter run.",
+  "p0": "NEVER_DEGRADE; RETAIN ORIGINALS; NO_UNVERIFIED_PROMOTION",
+  "frozen_source_refs": [
+    {
+      "component": "ANDROID_PRIVATE_MEMORY_KNOWLEDGE_P0",
+      "commit": "10265ecba3ac0245ff4b2b1f1cde0962ca149a3d",
+      "tree": "c3e7001ccdeb2a87cb9732329ff67c775196a386",
+      "reference": "freeze/mama-android-v05-20261101",
+      "source_prefix": "research/mama-android-offline/",
+      "workflow_run_id": 41278561979,
+      "workflow_conclusion": "success",
+      "checks": {
+        "intent_router": "33/33",
+        "cross_chat_memory": "42/42",
+        "private_knowledge": "37/37",
+        "microresearch": "138/138",
+        "android_build": "PASS",
+        "no_INTERNET_permission": "PASS"
+      },
+      "research_only": true
+    },
+    {
+      "component": "MAMA_P0_MICRORESEARCH_AND_TRUSTED_REPAIR",
+      "commit": "7e148c6af75cf00aa70791a4e7983be27804bf85",
+      "tree": "6c58736af380957a4f4b7164330e137dff1624da",
+      "reference": "freeze/mama-p0-microresearch-20261101",
+      "source_prefix": "research/mama-p0-levers-20261101/",
+      "workflow_run_id": 41273562571,
+      "workflow_conclusion": "success",
+      "checks": {
+        "small_data_cases": 13,
+        "alternative_codecs": 8,
+        "improved_cases": 7,
+        "unmodified_fallback_cases": 6,
+        "negative_checks": "11/11",
+        "original_mama_sandbox_double_pass": "PASS",
+        "trusted_worker_self_bootstrap": "17/17"
+      },
+      "research_only": true
+    },
+    {
+      "component": "NATIVE_MAMA_HUTTER_ANALYSIS_ONLY_DIAGNOSTIC",
+      "commit": "e018c2071572c9fe7928f521aa833b372d68ca79",
+      "tree": "f304720d2613a7da456936178c6de1f1976efebe",
+      "reference": "freeze/mama-native-hutter-diagnostic-20261101",
+      "source_prefix": "research/mama-native-hutter-acceptance-20261101/",
+      "workflow_run_id": 41272413962,
+      "workflow_conclusion": "success",
+      "checks": {
+        "native_original_isolated": "27/27",
+        "analysis_only_candidate": "21/21",
+        "double_pass": "PASS",
+        "actual_mama_research_answer": "NOT_RECEIVED"
+      },
+      "research_only": true
+    }
+  ],
+  "original_native_mama_source_sha256": "B19C12D663C8E63EEC26A7581BDC2F6147988A9BD6132D5A1EEA3A7F3E0FD9E8",
+  "readiness": {
+    "freeze_baseline": "READY_FOR_SHA256_SEAL_IN_PRIVATE_CI",
+    "verified_research_code": "ELIGIBLE_FOR_STAGING_ONLY",
+    "production_windows_mama_integration": "BLOCKED_NO_OWNER_AGENT_CHANNEL_OR_PLATFORM_SPECIFIC_DOUBLE_PASS",
+    "android_user_phone_delivery": "BLOCKED_OWNER_SIGNING_AND_ON_DEVICE_VERIFICATION_MISSING",
+    "self_thinking_local_llm": "NOT_IMPLEMENTED",
+    "local_speech_hardware": "NOT_VERIFIED",
+    "past_chatgpt_import": "NOT_IMPLEMENTED",
+    "all_60_historical_levers": "NOT_VERIFIED",
+    "hutter_enwik9_cold_restore": "NOT_PROVEN",
+    "workerbox_production": "DO_NOT_TOUCH"
+  },
+  "policy": {
+    "source_snapshots_only": true,
+    "freeze_refs_are_labels_not_branch_protection": true,
+    "trust_pin": "FULL_GIT_COMMIT_AND_TREE_SHA_PLUS_INDEPENDENT_SHA256_FILE_MANIFEST",
+    "sha256_is_checksum_not_owner_signature": true,
+    "no_external_data_export_from_mama": true,
+    "incoming_data_read_only": true,
+    "no_desktop_commander_for_mama": true,
+    "owner_agent_tresor_exclusive": true,
+    "backup_and_rollback_required_before_any_live_change": true,
+    "double_pass_in_target_environment_required": true,
+    "no_automatic_live_install": true,
+    "test_results_must_never_be_misreported_as_full_ai_or_prize_success": true
+  },
+  "transfer": {
+    "phase_1": "Verify owner-agent channel, capture native Mama backup and digest, stage selected research files without modifying originals.",
+    "phase_2": "Implement/adapt and test Android/Windows separate interfaces; run twice with cold integrity, negative cases, rollback.",
+    "phase_3": "Promote only components that pass environment-specific checks through authenticated Tresor Owner-Agent; record new seal and owner authorization.",
+    "currently_executable": "SOURCE_FREEZE_AND_REPRODUCIBLE_SHA256_SEAL_ONLY",
+    "production_state": "UNCHANGED"
+  },
+  "source_provenance": "Private GitHub research branches. No local laptop access or Windows Mama modification."
+}
