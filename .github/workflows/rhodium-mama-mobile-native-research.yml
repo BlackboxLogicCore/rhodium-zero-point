@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - research/mama-android-offline-core-20261101
+      - research/mama-android-native-v2-20261101
   workflow_dispatch:
 
 permissions:
@@ -30,7 +31,7 @@ jobs:
       - name: Store private research APK
         uses: actions/upload-artifact@v4
         with:
-          name: rhodium-mama-mobile-offline-debug
+          name: rhodium-mama-mobile-native-v2-debug
           path: research/mama-android-offline/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 2
