@@ -235,6 +235,14 @@ def examine_case(name: str, data: bytes) -> dict:
     all_candidates=[]
     for codec,code in CODECS:
         candidate=pack(data,code)
+        if len(candidate)>MAX_PACKET:
+            # Candidate exceeds the allowed packet envelope; reject it without
+            # incorrectly labeling an unsafe or unreconstructable packet PASS.
+            all_candidates.append({
+                "codec":codec,"code":code,"bytes":len(candidate),
+                "double_pass":False,"status":"REJECTED_OVERSIZE"
+            })
+            continue
         proof=validate_candidate(codec,code,data,candidate)
         all_candidates.append(proof)
         winners.append(Candidate(codec,code,candidate,len(candidate)))
