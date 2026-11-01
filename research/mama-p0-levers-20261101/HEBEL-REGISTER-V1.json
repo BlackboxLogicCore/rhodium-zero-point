@@ -1,0 +1,459 @@
+{
+  "schema": "RHODIUM_MAMA_LEVER_REGISTER_EVIDENCE_V1",
+  "classification": "RESEARCH_REGISTER_ONLY_NOT_CANONICAL_OWNER_LEVER_LIST",
+  "date": "2026-11-01",
+  "claimed_sets": {
+    "base": 52,
+    "additional_group_five": 5,
+    "additional_group_three": 3,
+    "additional_eight": "5+3 per previous project status; do not count twice",
+    "total_reported_distinct": 60,
+    "historical_pipeline_steps_reported": 18
+  },
+  "source_limitations": [
+    "The 52 canonical numbered original descriptions are not available in the reviewed source material.",
+    "The exact five, three and historical eighteen steps are not fully source-verified.",
+    "Do not assign invented numbers to familiar capabilities or claim all 60 are installed.",
+    "Historical PASS reports do not prove current active integration in original Mama or Android."
+  ],
+  "positions": [
+    {
+      "slot": "BASE_01",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_02",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_03",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_04",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_05",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_06",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_07",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_08",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_09",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_10",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_11",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_12",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_13",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_14",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_15",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_16",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_17",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_18",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_19",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_20",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_21",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_22",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_23",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_24",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_25",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_26",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_27",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_28",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_29",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_30",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_31",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_32",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_33",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_34",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_35",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_36",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_37",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_38",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_39",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_40",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_41",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_42",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_43",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_44",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_45",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_46",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_47",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_48",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_49",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_50",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_51",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "BASE_52",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "ADD_FIVE_1",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "ADD_FIVE_2",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "ADD_FIVE_3",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "ADD_FIVE_4",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "ADD_FIVE_5",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "ADD_THREE_1",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "ADD_THREE_2",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    },
+    {
+      "slot": "ADD_THREE_3",
+      "original_name": null,
+      "canonical_source_status": "UNRESOLVED",
+      "integration_status": "NOT_VERIFIED"
+    }
+  ],
+  "known_capability_families": [
+    {
+      "name": "MATRIX_RECOGNITION",
+      "source_status": "DOCUMENTED_RESEARCH",
+      "original_agent": "NOT_FULLY_VERIFIED"
+    },
+    {
+      "name": "REFERENCE_TRANSIT",
+      "source_status": "DOCUMENTED_RESEARCH",
+      "original_agent": "NOT_FULLY_VERIFIED"
+    },
+    {
+      "name": "DELTA",
+      "source_status": "DOCUMENTED_RESEARCH",
+      "original_agent": "NOT_FULLY_VERIFIED"
+    },
+    {
+      "name": "CACHE_CAS",
+      "source_status": "DOCUMENTED_LOCAL_RESEARCH",
+      "original_agent": "NOT_FULLY_VERIFIED"
+    },
+    {
+      "name": "BITIDENTICAL_RESTORE",
+      "source_status": "DOCUMENTED_DATASET_SCOPED_PASS",
+      "original_agent": "NOT_FULLY_VERIFIED"
+    },
+    {
+      "name": "SHA256_INTEGRITY",
+      "source_status": "DOCUMENTED_TESTED",
+      "original_agent": "PARTIAL_CAPABILITY"
+    },
+    {
+      "name": "DETERMINISTIC_REPLAY",
+      "source_status": "DOCUMENTED_SEPARATE_TESTS",
+      "original_agent": "NOT_FULLY_VERIFIED"
+    },
+    {
+      "name": "ACTION_ACCESS_CONTROL",
+      "source_status": "DOCUMENTED_POLICY",
+      "original_agent": "REQUIRES_END_TO_END_TEST"
+    },
+    {
+      "name": "PARALLEL_EXECUTION",
+      "source_status": "DOCUMENTED_EXECUTION",
+      "original_agent": "DOES_NOT_IMPLY_AUTONOMOUS_REASONING"
+    },
+    {
+      "name": "STREAM_PROCESSING",
+      "source_status": "DOCUMENTED_SELECTED_WORKLOADS",
+      "original_agent": "NOT_FULLY_VERIFIED"
+    },
+    {
+      "name": "TELEMETRY_SENSOR_DATA",
+      "source_status": "DOCUMENTED_SELECTED_WORKLOADS",
+      "original_agent": "NOT_FULLY_VERIFIED"
+    },
+    {
+      "name": "RECOVERY_FAIL_CLOSED",
+      "source_status": "DOCUMENTED_PLANNED_AND_SELECTED_TESTS",
+      "original_agent": "NOT_FULLY_VERIFIED"
+    }
+  ],
+  "acceptance_policy": {
+    "priority": "P=0 NEVER REGRESS VERIFIED BASELINE WITHIN EXPLICIT SCOPE",
+    "baseline_immutability": true,
+    "evidence": "exact byte roundtrip plus SHA256, including cold and warm conditions separately",
+    "two_independent_passes": true,
+    "promotion": "owner approval required; no auto-promotion",
+    "local_research": "allowed on isolated workspace",
+    "external_internet": "Mama-only public read after owner authenticated gateway; not in this prototype",
+    "unknown_lever": "no claim of support without canonical definition, implementation and integration test",
+    "no_noise_magic": "entropy/information can never be discarded unless exactly reconstructable"
+  },
+  "provenance": [
+    "User project context: 52 base plus 5 and 3 extensions, reported as 60; 18-step framework",
+    "Rhodium-Germany-Gesamtbestandsaufnahme-2026-10-16.md, sections 4-10",
+    "Rhodium-Gesamtinventur-2026-10-22.md, A05-A18 / R01-R11"
+  ]
+}
