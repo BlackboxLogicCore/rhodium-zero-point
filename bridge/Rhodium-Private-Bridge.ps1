@@ -381,7 +381,9 @@ try {
   $locked = $mutex.WaitOne(0)
   if (-not $locked) { exit 0 }
   $json = Run-Gh @('api',("repos/{0}/issues?state=open&labels=rhodium-bridge&per_page=10" -f $Repo))
-  $issues = @(ConvertFrom-Json -InputObject $json)
+  # Windows PowerShell 5 returns a JSON array as one object in pipeline
+  # output. An outer @() would wrap the complete issue list a second time.
+  $issues = ConvertFrom-Json -InputObject $json
   foreach ($issue in $issues) {
     if ($null -ne $issue.pull_request) { continue }
     if ([string]$issue.user.login -ine 'BlackboxLogicCore') { continue }

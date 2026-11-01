@@ -84,11 +84,27 @@ try {
   Remove-Item Function:\global:gh
 
   # Existing modified executable code is preserved and blocks reconfiguration.
+  $global:RHODIUM_CI_ApprovedBridgeBase64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($bridge))
   Add-Content -LiteralPath $bridge -Value '# unexpected local modification'
+  $changedHash = (Get-FileHash -LiteralPath $bridge).Hash
   $taskBeforeBad = Export-ScheduledTask -TaskName $name
   & $repair -ExpectedOwner $owner -StateDirectory $state -NoStart
   Assert-True ($LASTEXITCODE -ne 0) 'Changed existing source was silently overwritten'
   Assert-True ((Export-ScheduledTask -TaskName $name) -eq $taskBeforeBad) 'Blocked repair modified task'
+  function global:gh {
+    $global:LASTEXITCODE = 0
+    $joined = $args -join ' '
+    if ($joined -match '\.private') { return 'true' }
+    if ($joined -match '/git/blobs/') { return $global:RHODIUM_CI_ApprovedBridgeBase64 }
+    throw 'UNEXPECTED_LAUNCHER_GH_REQUEST'
+  }
+  & $launcher -Mode Once
+  Assert-True ($LASTEXITCODE -ne 0) 'Launcher overwrote changed cached source'
+  Assert-True ((Get-FileHash -LiteralPath $bridge).Hash -eq $changedHash) 'Launcher did not preserve changed source'
+  Remove-Item Function:\global:gh
+  & $repair -ExpectedOwner ($owner + '.unexpected') -StateDirectory $state -NoStart
+  Assert-True ($LASTEXITCODE -ne 0) 'Wrong owner was accepted'
+  Assert-True ((Export-ScheduledTask -TaskName $name) -eq $taskBeforeBad) 'Wrong owner modified task'
   Write-Output ('RHODIUM_BRIDGE_NATIVE_REPAIR={0}/{0} PASS' -f $checks)
 } finally {
   Unregister-ScheduledTask -TaskName $name -Confirm:$false -ErrorAction SilentlyContinue

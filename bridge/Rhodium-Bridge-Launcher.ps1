@@ -4,7 +4,7 @@ param([ValidateSet('Install','Once')][string]$Mode='Once')
 $ErrorActionPreference = 'Stop'
 $Repo = 'BlackboxLogicCore/rhodium-zero-point'
 $TaskName = 'Rhodium-Germany-Private-Bridge'
-$ExpectedBridgeSha256 = 'C23CB756DFF8FE616A9F75227541B042D20F86504EF5E4246FF4A35C20EF347D'
+$ExpectedBridgeSha256 = '23AF848244EBDD221916585DF71CA949CCE2D69488A607CF0AD6873B575380DA'
 $BridgePath = Join-Path $PSScriptRoot 'Rhodium-Private-Bridge.ps1'
 $LogPath = Join-Path $PSScriptRoot 'Rhodium-Bridge-Launcher.log'
 $env:GH_PROMPT_DISABLED = '1'
@@ -22,7 +22,7 @@ function GitHub-Content {
   if ($LASTEXITCODE -ne 0 -or (($isPrivate | Out-String).Trim()) -ne 'true') {
     throw 'GitHub auth failed or repository is not private'
   }
-  $b64 = & gh api ('repos/{0}/git/blobs/3ab0a6d736fec23a4b8c92b23fbac941075cd182' -f $Repo) --jq '.content'
+  $b64 = & gh api ('repos/{0}/git/blobs/f6830e358726fc43718eced8af60f7e79dadfdef' -f $Repo) --jq '.content'
   if ($LASTEXITCODE -ne 0) { throw 'Cannot retrieve approved bridge version' }
   $encoded = ($b64 | Out-String) -replace '\s',''
   if ([string]::IsNullOrWhiteSpace($encoded)) { throw 'Remote bridge is empty' }
