@@ -59,6 +59,8 @@ public final class MainActivity extends Activity {
   private boolean offlineModelRequestActive=false;
   private int speechRestartAttempts=0;
   private Runnable pendingSpeechRestart;
+  private boolean speechRecognitionActive=false;
+  private int speechSessionSerial=0;
   private TextToSpeech tts;
   private boolean ttsReady=false;
   private String localVoiceName=null;
@@ -105,6 +107,11 @@ public final class MainActivity extends Activity {
     microphone.setContentDescription("Nur lokale Spracheingabe");
     bottom.addView(microphone,new LinearLayout.LayoutParams(dp(58),dp(58)));
     microphone.setOnClickListener(v->{
+      if(speechRecognitionActive||pendingSpeechRestart!=null||offlineModelRequestActive){
+        addMessage(false,"Der lokale Spracherkenner wird bereits verwendet oder vorbereitet. "+
+          "Bitte den laufenden Vorgang beenden lassen, bevor du erneut auf das Mikrofon tippst.");
+        return;
+      }
       speechRestartAttempts=0;
       startMicrophone();
     });
@@ -224,78 +231,121 @@ public final class MainActivity extends Activity {
       }
     });
   }
+  /** Only one local speech-recognition session is allowed at a time.
+   *  Every callback is bound to a generation; old asynchronous callbacks
+   *  cannot accidentally close a later session.
+   */
+  private void closeSpeechSession(int session){
+    if(session!=speechSessionSerial)return;
+    speechSessionSerial++;
+    speechRecognitionActive=false;
+    microphone.setEnabled(true);
+    SpeechRecognizer old=recognizer;
+    recognizer=null;
+    if(old!=null)old.destroy();
+  }
+  private void retrySpeechServiceOnce(int code){
+    if(speechRestartAttempts>0 || isFinishing() || isDestroyed()){
+      if(code==SpeechRecognizer.ERROR_RECOGNIZER_BUSY){
+        addMessage(false,"Android-Fehler 8: Der lokale Spracherkennungsdienst ist auch nach der "+
+          "einmaligen Entlastung noch beschäftigt. Es erfolgen keine weiteren automatischen "+
+          "Versuche. Du kannst in das Textfeld tippen und die Samsung-Tastatur verwenden. "+
+          "Die Spracheingabe der Tastatur hat eigene Datenschutz- und Offline-Einstellungen.");
+      }else{
+        addMessage(false,"Android-Fehler 11: Der lokale Spracherkennungsdienst ist auch "+
+          "nach einem Neustart getrennt. Bitte vorerst schreiben. Keine Cloud-Weiterleitung.");
+      }
+      return;
+    }
+    speechRestartAttempts++;
+    long pause=code==SpeechRecognizer.ERROR_RECOGNIZER_BUSY?2200L:1300L;
+    state.setText(code==SpeechRecognizer.ERROR_RECOGNIZER_BUSY
+      ?"ANDROID-SPRACHDIENST BESCHÄFTIGT · KURZE PAUSE"
+      :"ANDROID-SPRACHDIENST GETRENNT · EINMALIG NEU VERBINDEN");
+    microphone.setEnabled(false);
+    pendingSpeechRestart=()->{
+      pendingSpeechRestart=null;
+      microphone.setEnabled(true);
+      if(!isFinishing()&&!isDestroyed())startMicrophone();
+    };
+    main.postDelayed(pendingSpeechRestart,pause);
+  }
   private void startMicrophone(){
+    if(speechRecognitionActive||pendingSpeechRestart!=null||offlineModelRequestActive)return;
     if(Build.VERSION.SDK_INT<31||!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)){
-      addMessage(false,"Offline-Spracherkennung ist auf diesem Gerät nicht nachgewiesen. Bitte schreiben.");
+      addMessage(false,"Eine lokale Spracherkennung ist auf diesem Gerät nicht verfügbar. "+
+        "Du kannst weiterhin schriftlich mit Mama arbeiten.");
       return;
     }
     if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
-      requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},MIC_PERMISSION);return;
+      requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},MIC_PERMISSION);
+      return;
     }
-    if(recognizer!=null)recognizer.destroy();
-    recognizer=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
-    recognizer.setRecognitionListener(new RecognitionListener(){
-      @Override public void onReadyForSpeech(Bundle params){state.setText("LOKALE SPRACHEINGABE · JETZT SPRECHEN");}
-      @Override public void onBeginningOfSpeech(){}
-      @Override public void onRmsChanged(float rmsdB){}
-      @Override public void onBufferReceived(byte[] buffer){}
-      @Override public void onEndOfSpeech(){state.setText("SPRACHE WIRD LOKAL ERKANNT");}
-      @Override public void onError(int error){
-        state.setText("PRIVAT · LOKAL · OFFLINE");
-        if(error==SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE){
-          addMessage(false,"Deutsch fehlt im lokalen Android-Sprachdienst (Fehler 13). "+
-            "Mama fordert jetzt über Android das deutsche Offline-Sprachmodell an. "+
-            "Falls Android eine Bestätigung anzeigt, muss diese auf dem Handy bestätigt werden.");
-          main.post(()->requestOfflineGermanModel());
-        }else if(error==SpeechRecognizer.ERROR_SERVER_DISCONNECTED){
-          // One bounded recovery attempt after the Android OS recognition service disconnects.
-          // No fallback to network recognition or other providers.
-          if(speechRestartAttempts==0&&!isFinishing()&&!isDestroyed()){
-            speechRestartAttempts=1;
-            if(recognizer!=null){recognizer.destroy();recognizer=null;}
-            state.setText("ANDROID-SPRACHDIENST · EINMALIG NEU VERBINDEN");
-            pendingSpeechRestart=()->{
-              pendingSpeechRestart=null;
-              if(!isFinishing()&&!isDestroyed())startMicrophone();
-            };
-            main.postDelayed(pendingSpeechRestart,900);
-            return;
-          }
-          addMessage(false,"Der lokale Android-Sprachdienst ist auch nach einem sicheren Neustart "+
-            "nicht erreichbar (Fehler 11). Die Mama bleibt funktionsfähig. "+
-            "Tippe ins Textfeld und benutze auf Wunsch die Mikrofontaste deiner Samsung-Tastatur. "+
-            "Beachte: Deren Datenschutz und Offline-Betrieb hängen von deinen Android-Einstellungen ab. "+
-            "Die Rhodium-App selbst hat weiterhin keine Internetberechtigung.");
-          composer.requestFocus();
-          main.postDelayed(()->{
-            if(!isFinishing()&&!isDestroyed()){
-              InputMethodManager keyboard=(InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
-              if(keyboard!=null)keyboard.showSoftInput(composer,InputMethodManager.SHOW_IMPLICIT);
-            }
-          },200);
-        }else if(error==SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED){
-          microphone.setEnabled(false);
-          addMessage(false,"Der lokale Spracherkenner unterstützt die angeforderte Sprache nicht. "+
-            "Bitte schreiben; keine Verbindung zu einem externen Erkennungsdienst.");
-        }else{
-          addMessage(false,"Lokale Spracheingabe momentan nicht verfügbar (Android-Fehler "+error+"). Bitte schreiben.");
+    final int session=++speechSessionSerial;
+    try{
+      if(recognizer!=null){recognizer.destroy();recognizer=null;}
+      final SpeechRecognizer current=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+      recognizer=current;
+      speechRecognitionActive=true;
+      microphone.setEnabled(false);
+      state.setText("LOKALES MIKROFON · SPRECHDIENST STARTET");
+      current.setRecognitionListener(new RecognitionListener(){
+        @Override public void onReadyForSpeech(Bundle params){
+          if(session==speechSessionSerial)state.setText("LOKALE SPRACHEINGABE · JETZT SPRECHEN");
         }
-        if(recognizer!=null){recognizer.destroy();recognizer=null;}
-      }
-      @Override public void onResults(Bundle results){
-        state.setText("PRIVAT · LOKAL · OFFLINE");
-        ArrayList<String> items=results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-        if(items==null||items.isEmpty())addMessage(false,"Keine Wörter erkannt.");
-        else{composer.setText(items.get(0));composer.setSelection(composer.length());}
-      }
-      @Override public void onPartialResults(Bundle partialResults){}
-      @Override public void onEvent(int eventType,Bundle params){}
-    });
-    Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-    i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,Locale.GERMAN.toLanguageTag());
-    i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-    i.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
-    recognizer.startListening(i);
+        @Override public void onBeginningOfSpeech(){}
+        @Override public void onRmsChanged(float rmsdB){}
+        @Override public void onBufferReceived(byte[] buffer){}
+        @Override public void onEndOfSpeech(){
+          if(session==speechSessionSerial)state.setText("SPRACHE WIRD LOKAL ERKANNT");
+        }
+        @Override public void onError(int error){
+          if(session!=speechSessionSerial)return;
+          closeSpeechSession(session);
+          state.setText("PRIVAT · LOKAL · OFFLINE");
+          if(error==SpeechRecognizer.ERROR_RECOGNIZER_BUSY ||
+             error==SpeechRecognizer.ERROR_SERVER_DISCONNECTED){
+            retrySpeechServiceOnce(error);
+          }else if(error==SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE){
+            addMessage(false,"Das deutsche Offline-Sprachmodell ist nicht verfügbar (Android-Fehler 13). "+
+              "Mama fordert es über Android an; eine Bestätigung auf dem Handy kann erforderlich sein.");
+            main.postDelayed(()->{
+              if(!isFinishing()&&!isDestroyed())requestOfflineGermanModel();
+            },800L);
+          }else if(error==SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED){
+            microphone.setEnabled(false);
+            addMessage(false,"Der lokale Spracherkenner unterstützt die angeforderte "+
+              "deutsche Sprache nicht. Bitte schreibe; kein externer Sprachdienst.");
+          }else{
+            addMessage(false,"Die lokale Spracheingabe konnte nicht abgeschlossen werden "+
+              "(Android-Fehler "+error+"). Mama bleibt per Texteingabe nutzbar.");
+          }
+        }
+        @Override public void onResults(Bundle results){
+          if(session!=speechSessionSerial)return;
+          ArrayList<String> items=results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+          closeSpeechSession(session);
+          state.setText("PRIVAT · LOKAL · OFFLINE");
+          if(items==null||items.isEmpty())addMessage(false,"Keine Wörter erkannt.");
+          else{
+            composer.setText(items.get(0));
+            composer.setSelection(composer.length());
+          }
+        }
+        @Override public void onPartialResults(Bundle partialResults){}
+        @Override public void onEvent(int eventType,Bundle params){}
+      });
+      Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+      i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,Locale.GERMAN.toLanguageTag());
+      i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+      i.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
+      current.startListening(i);
+    }catch(Exception ex){
+      closeSpeechSession(session);
+      state.setText("PRIVAT · LOKAL · OFFLINE");
+      addMessage(false,"Der lokale Sprachdienst konnte nicht gestartet werden: "+
+        ex.getClass().getSimpleName()+". Bitte schreibe.");
+    }
   }
   /** On-device-only Android OS language support. Invoked after an explicit microphone tap
    *  and ERROR_LANGUAGE_UNAVAILABLE. This never falls back to cloud recognizers.
@@ -371,7 +421,9 @@ public final class MainActivity extends Activity {
     if(requestCode==MIC_PERMISSION&&grants.length>0&&grants[0]==PackageManager.PERMISSION_GRANTED)startMicrophone();
   }
   @Override protected void onDestroy(){
-    if(pendingSpeechRestart!=null)main.removeCallbacks(pendingSpeechRestart);
+    speechSessionSerial++;
+    speechRecognitionActive=false;
+    if(pendingSpeechRestart!=null){main.removeCallbacks(pendingSpeechRestart);pendingSpeechRestart=null;}
     if(recognizer!=null){recognizer.cancel();recognizer.destroy();}
     if(downloadRecognizer!=null){downloadRecognizer.cancel();downloadRecognizer.destroy();}
     if(tts!=null){tts.stop();tts.shutdown();}
