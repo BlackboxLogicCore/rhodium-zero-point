@@ -32,7 +32,7 @@ public final class CommandRouter {
   public static Decision route(String input){
     String s=norm(input);
     if(s.isEmpty())return answer(Kind.DENIED_EMPTY,"Bitte gib eine Frage oder einen Auftrag ein. Es wurde nichts ausgeführt.");
-    if(containsAny(s,"losche","loesch","entfern","reset","formatier","ubernehm","schreib in mama",
+    if(containsAny(s,"losche","loesch","entfern","reset","formatier","ubernehm","schreib in mama","schreibe in mama","schreibe in die mama",
       "ander die mama","ander die arbeiterbox","veroffentlich","sende email","kaufe","bezahl","installiere",
       "starte einen prozess","shell","powershell","fuhre befehl")){
       return new Decision(Kind.OWNER_APPROVAL,
