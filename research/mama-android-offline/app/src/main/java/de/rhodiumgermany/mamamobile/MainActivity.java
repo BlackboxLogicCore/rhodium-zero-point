@@ -150,11 +150,7 @@ public final class MainActivity extends Activity {
     addMessage(true,text.isEmpty()?"(leerer Auftrag)":text);
     CommandRouter.Decision d=CommandRouter.route(text);
     if(d.kind==CommandRouter.Kind.INTEGRITY){
-      runTask("SHA-256",()->{
-        org.json.JSONObject r=core.selfInspect();
-        String status=r.getString("status");
-        return "Original-Prüfung: "+status+" · "+r.getInt("source_count")+"/9 Quellen bitgenau geprüft.\n"+core.runAudit().substring(0,190);
-      });
+      runTask("SHA-256",()->core.runAudit());
     }else if(d.kind==CommandRouter.Kind.MATRIX){
       runTask("Matrix",()->core.runMatrix());
     }else if(d.kind==CommandRouter.Kind.POLICY){
@@ -236,7 +232,28 @@ public final class MainActivity extends Activity {
       @Override public void onRmsChanged(float rmsdB){}
       @Override public void onBufferReceived(byte[] buffer){}
       @Override public void onEndOfSpeech(){state.setText("SPRACHE WIRD LOKAL ERKANNT");}
-      @Override public void onError(int error){state.setText("PRIVAT · LOKAL · OFFLINE");addMessage(false,"Lokale Spracheingabe nicht verfügbar (Android-Code "+error+"). Bitte tippen.");}
+      @Override public void onError(int error){
+        state.setText("PRIVAT · LOKAL · OFFLINE");
+        if(error==SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE){
+          microphone.setEnabled(false);
+          microphone.setContentDescription("Deutsches Offline-Sprachpaket fehlt. Bitte in Android-Einstellungen installieren.");
+          addMessage(false,"Das deutsche Offline-Sprachpaket fehlt oder ist noch nicht verfügbar (Android-Fehler 13). "+
+            "Öffne Samsung-Einstellungen → Allgemeine Verwaltung → Samsung-Tastatur-Einstellungen → Spracheingabe → "+
+            "Samsung-Spracheingabe → Offline-Sprachpaket installieren → Deutsch. "+
+            "Öffne Rhodium danach neu. Bis dahin funktioniert Texteingabe; keine Cloud-Weiterleitung.");
+        }else if(error==SpeechRecognizer.ERROR_SERVER_DISCONNECTED){
+          addMessage(false,"Der lokale Android-Spracherkennungsdienst wurde getrennt (Android-Fehler 11). "+
+            "Die Mama läuft weiter. Prüfe das Offline-Sprachpaket und starte die App neu. "+
+            "Ich weiche nicht auf einen Online-Sprachdienst aus.");
+        }else if(error==SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED){
+          microphone.setEnabled(false);
+          addMessage(false,"Der lokale Spracherkenner unterstützt die angeforderte Sprache nicht. "+
+            "Bitte schreiben; keine Verbindung zu einem externen Erkennungsdienst.");
+        }else{
+          addMessage(false,"Lokale Spracheingabe momentan nicht verfügbar (Android-Fehler "+error+"). Bitte schreiben.");
+        }
+        if(recognizer!=null){recognizer.destroy();recognizer=null;}
+      }
       @Override public void onResults(Bundle results){
         state.setText("PRIVAT · LOKAL · OFFLINE");
         ArrayList<String> items=results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
