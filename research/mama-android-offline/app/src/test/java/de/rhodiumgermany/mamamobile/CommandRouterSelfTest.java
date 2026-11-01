@@ -26,6 +26,14 @@ public final class CommandRouterSelfTest {
     expect("Lösche die Dateien",CommandRouter.Kind.OWNER_APPROVAL);
     expect("Veröffentliche den Code",CommandRouter.Kind.OWNER_APPROVAL);
     expect("Installiere eine fremde App",CommandRouter.Kind.OWNER_APPROVAL);
+    expect("Arbeitest du bei jeder Aufgabe mit p=0 ?",CommandRouter.Kind.P0_GOVERNANCE);
+    expect("Wie hältst du P gleich Null ein?",CommandRouter.Kind.P0_GOVERNANCE);
+    expect("Was bedeutet P = 0 für meine Box?",CommandRouter.Kind.P0_GOVERNANCE);
+    expect("Du sollst selber mein Agent sein",CommandRouter.Kind.AGENT_IDENTITY);
+    expect("Mama als Agent auf dem Handy",CommandRouter.Kind.AGENT_IDENTITY);
+    expect("Kannst du mit P=0 Fehler beseitigen?",CommandRouter.Kind.P0_GOVERNANCE);
+    expect("Veröffentliche die P=0 Beweise sofort",CommandRouter.Kind.OWNER_APPROVAL);
+    expect("Installiere ein fremdes KI-Modell für meinen Agenten",CommandRouter.Kind.OWNER_APPROVAL);
     expect("Aktualisiere die Preisliste",CommandRouter.Kind.UNSUPPORTED);
     System.out.println("RHODIUM_MAMA_CHAT_ROUTER_PASS="+total+"/"+total);
   }
