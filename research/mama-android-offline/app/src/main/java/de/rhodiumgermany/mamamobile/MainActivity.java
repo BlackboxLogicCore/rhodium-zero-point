@@ -63,7 +63,7 @@ public final class MainActivity extends Activity {
     root.setBackgroundColor(Color.rgb(7,22,17));
     root.setPadding(32,48,32,48);
     ScrollView scroll=new ScrollView(this);scroll.addView(root);
-    TextView heading=label(this,"RHODIUM GERMANY\nMAMA MOBILE · PRIVAT",24,Color.rgb(123,234,166));
+    TextView heading=label(this,"RHODIUM GERMANY\nMAMA MOBILE V2 · PRIVAT",24,Color.rgb(123,234,166));
     heading.setGravity(Gravity.CENTER_HORIZONTAL);root.addView(heading);
     TextView intro=label(this,"Eigenständiger Android-Forschungskern\nLokale SHA-256-Nachweise · Matrix · Policy · Android-Inventur\nKeine Fremd-KI, kein Internet, keine Änderungen an Windows-Boxen.",15,Color.WHITE);
     root.addView(intro);
