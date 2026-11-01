@@ -48,7 +48,8 @@ public final class P0MicroLabSelfTest {
     }
     byte[] valid=P0MicroLab.pack("ABCABCABCABCABCABC".getBytes(StandardCharsets.UTF_8),2);
     byte[] invalid=valid.clone();invalid[0]='Z';
-    deny("wrong_magic",()->P0MicroLab.unpack(invalid));
+    byte[] invalidMagic=invalid;
+    deny("wrong_magic",()->P0MicroLab.unpack(invalidMagic));
     invalid=valid.clone();invalid[4]=(byte)255;
     byte[] invalidCodec=invalid;
     deny("unknown_codec",()->P0MicroLab.unpack(invalidCodec));
