@@ -1,0 +1,49 @@
+name: Rhodium Mama P0 Microresearch Levers
+on:
+  push:
+    branches:
+      - research/mama-p0-levers-microresearch-20261101
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  research-mama-micro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout private read-only research branch
+        uses: actions/checkout@v4
+      - name: Python stdlib
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run autonomous bounded algorithm selection and 2x cold restore
+        run: python3 research/mama-p0-levers-20261101/mama_p0_microresearch.py
+      - name: Independently verify sealed results and baseline
+        run: |
+          cd research/mama-p0-levers-20261101/reports
+          sha256sum -c RHODIUM-MAMA-MICRORESEARCH-P0-RESULT.sha256
+          python3 - <<'PY'
+          import json
+          j=json.load(open('RHODIUM-MAMA-MICRORESEARCH-P0-RESULT.json',encoding='utf-8'))
+          assert j['two_full_passes_identical'] is True
+          assert j['cases_tested']>=12 and j['cases_with_size_improvement']>=3
+          assert j['all_cases_cold_restore_sha256']=='PASS'
+          assert j['all_cases_p0_size_scope']=='PASS'
+          assert j['negative_tests_passed']>=10
+          assert len(j['lever_register']['prototype_18_stages'])==18
+          assert j['lever_register']['reported_slots']==60
+          assert j['lever_register']['all_60_live_integrated'] is False
+          assert j['test_protocol']['hutter_prize_comparable'] is False
+          assert j['test_protocol']['original_mama_modified'] is False
+          print("RHODIUM_MAMA_P0_MICRORESEARCH_ACCEPTANCE=PASS")
+          PY
+      - name: Preserve private research evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhodium-mama-p0-microresearch-evidence
+          path: research/mama-p0-levers-20261101/reports
+          if-no-files-found: error
+          retention-days: 14
