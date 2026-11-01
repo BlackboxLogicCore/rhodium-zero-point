@@ -62,13 +62,12 @@ public final class CommandRouter {
     if(containsAny(s,"hutter","huts","kaggle","benchmark recherch","internet recherch",
       "aktuelles im internet","neues auf dem markt","marktvergleich","webseite","website","suche online")){
       return answer(Kind.RESEARCH_PLAN,
-        "Forschungsauftrag erkannt. Ich bin derzeit im Offline-Modus und kann keine aktuellen Webseiten abrufen. "+
-        "Mein sicherer Prüfplan: 1. Offizielle Aufgabenstellung und Teilnahmebedingungen ermitteln. "+
-        "2. Datensatz, Metrik, Baseline und Reproduzierbarkeit dokumentieren. "+
-        "3. Einen getrennten Kandidaten im Forschungsbereich entwickeln. "+
-        "4. Bitidentische Wiederherstellung und Geschwindigkeit mit SHA-256 und Vergleichsverfahren prüfen. "+
-        "5. Nur belegte Verbesserungen der Mama zur Freigabe vorlegen. "+
-        "Dies ist ein Plan, keine durchgeführte Internetrecherche.");
+        "Deine Forschungsfrage wurde im lokalen Gespräch unverändert festgehalten. "+
+        "Ich gebe dir weder eine vorgefertigte Lösung noch einen fremdbestimmten Forschungsweg vor. "+
+        "Dieser App-Version fehlen derzeit ein lokal laufendes allgemeines Forschungsmodell "+
+        "und eine authentifizierte Anbindung an den Owner-Agenten. "+
+        "Daher habe ich noch keine eigene technische Lösung entwickelt, keine Internetquellen "+
+        "abgerufen und keinen Benchmark ausgeführt. Ich behaupte keinen Erfolg.");
     }
     if(containsAny(s,"hallo","guten morgen","guten tag","guten abend","servus")){
       return answer(Kind.GREETING,
