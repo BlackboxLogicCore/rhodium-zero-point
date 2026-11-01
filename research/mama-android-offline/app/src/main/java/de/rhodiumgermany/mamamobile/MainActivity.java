@@ -162,7 +162,12 @@ public final class MainActivity extends Activity {
   }
   private void submit(String input){
     final String text=input==null?"":input.trim();
-    addMessage(true,text.isEmpty()?"(leerer Auftrag)":text);
+    if(text.isEmpty()){
+      addMessage(false,"Das Eingabefeld ist leer. Bitte sprich oder schreibe einen Auftrag. "+
+        "Ich habe nichts ausgeführt.");
+      return;
+    }
+    addMessage(true,text);
     CommandRouter.Decision d=CommandRouter.route(text);
     if(d.kind==CommandRouter.Kind.INTEGRITY){
       runTask("SHA-256",()->core.runAudit());
@@ -290,6 +295,7 @@ public final class MainActivity extends Activity {
       microphone.setEnabled(false);
       state.setText("LOKALES MIKROFON · SPRECHDIENST STARTET");
       current.setRecognitionListener(new RecognitionListener(){
+        private String unconfirmedPartial="";
         @Override public void onReadyForSpeech(Bundle params){
           if(session==speechSessionSerial)state.setText("LOKALE SPRACHEINGABE · JETZT SPRECHEN");
         }
@@ -306,6 +312,29 @@ public final class MainActivity extends Activity {
           if(error==SpeechRecognizer.ERROR_RECOGNIZER_BUSY ||
              error==SpeechRecognizer.ERROR_SERVER_DISCONNECTED){
             retrySpeechServiceOnce(error);
+          }else if(error==SpeechRecognizer.ERROR_NO_MATCH ||
+                   error==SpeechRecognizer.ERROR_SPEECH_TIMEOUT){
+            if(error==SpeechRecognizer.ERROR_NO_MATCH && !unconfirmedPartial.isEmpty()){
+              // Partial Android results are not confirmed speech: show for user correction,
+              // never execute as an order without the user's explicit Send action.
+              if(composer.getText().length()==0){
+                composer.setText(unconfirmedPartial);
+                composer.setSelection(composer.length());
+              }
+              addMessage(false,"Android hat kein endgültiges Sprachergebnis geliefert "+
+                "(Fehler 7). Ein vorläufig erkannter Text steht zur Kontrolle im Eingabefeld. "+
+                "Bitte korrigieren und erst dann auf Senden tippen.");
+            }else{
+              addMessage(false,
+                error==SpeechRecognizer.ERROR_NO_MATCH
+                ? "Android-Fehler 7: Der lokale Sprachdienst hat keinen passenden Text "+
+                  "erkannt. Das Mikrofon muss nicht defekt sein. Bitte nach Anzeige "+
+                  "'JETZT SPRECHEN' deutlich sprechen. Alternativ die Texteingabe "+
+                  "oder die Mikrofontaste deiner Samsung-Tastatur nutzen. "+
+                  "Ob die Tastatur offline arbeitet, hängt von ihren Einstellungen ab."
+                : "Android-Fehler 6: Kein Sprachsignal erkannt. Bitte erst bei "+
+                  "'JETZT SPRECHEN' sprechen oder den Text direkt eingeben.");
+            }
           }else if(error==SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE){
             addMessage(false,"Das deutsche Offline-Sprachmodell ist nicht verfügbar (Android-Fehler 13). "+
               "Mama fordert es über Android an; eine Bestätigung auf dem Handy kann erforderlich sein.");
@@ -332,13 +361,24 @@ public final class MainActivity extends Activity {
             composer.setSelection(composer.length());
           }
         }
-        @Override public void onPartialResults(Bundle partialResults){}
+        @Override public void onPartialResults(Bundle partialResults){
+          if(session!=speechSessionSerial || partialResults==null)return;
+          ArrayList<String> partial=partialResults.getStringArrayList(
+            SpeechRecognizer.RESULTS_RECOGNITION);
+          if(partial!=null&&!partial.isEmpty()&&partial.get(0)!=null){
+            String candidate=partial.get(0).trim();
+            if(candidate.length()>0&&candidate.length()<2000){
+              unconfirmedPartial=candidate;
+            }
+          }
+        }
         @Override public void onEvent(int eventType,Bundle params){}
       });
       Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
       i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,Locale.GERMAN.toLanguageTag());
       i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
       i.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
+      i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true);
       current.startListening(i);
     }catch(Exception ex){
       closeSpeechSession(session);
