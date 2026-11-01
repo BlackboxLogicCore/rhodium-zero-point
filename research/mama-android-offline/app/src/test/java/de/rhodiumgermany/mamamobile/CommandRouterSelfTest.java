@@ -34,7 +34,16 @@ public final class CommandRouterSelfTest {
     expect("Kannst du mit P=0 Fehler beseitigen?",CommandRouter.Kind.P0_GOVERNANCE);
     expect("Veröffentliche die P=0 Beweise sofort",CommandRouter.Kind.OWNER_APPROVAL);
     expect("Installiere ein fremdes KI-Modell für meinen Agenten",CommandRouter.Kind.OWNER_APPROVAL);
-    expect("Aktualisiere die Preisliste",CommandRouter.Kind.UNSUPPORTED);
+    expect("Aktualisiere die Preisliste",CommandRouter.Kind.RESEARCH_PLAN);
+    expect("Wie können wir mit P gleich null den kleinsten Übertragungsweg erforschen?",CommandRouter.Kind.RESEARCH_PLAN);
+    expect("Hutter-Test mit P=0 eigenständig lesen und lösen",CommandRouter.Kind.RESEARCH_PLAN);
+    expect("Entwickle eine bessere reversible Rekonstruktion mit P=0",CommandRouter.Kind.RESEARCH_PLAN);
+    expect("Analysiere mit P=0 die neue Datei",CommandRouter.Kind.RESEARCH_PLAN);
+    expect("Wie kann Mama selber forschen?",CommandRouter.Kind.RESEARCH_PLAN);
+    expect("Was ist der kleinste Übertragungsweg?",CommandRouter.Kind.RESEARCH_PLAN);
+    expect("Prüfe bitte P=0 und veröffentliche die Beweise",CommandRouter.Kind.OWNER_APPROVAL);
+    expect("Ich habe eine neue Idee für die Forschung",CommandRouter.Kind.RESEARCH_PLAN);
+    expect("Kann ich mit Mama reden?",CommandRouter.Kind.RESEARCH_PLAN);
     System.out.println("RHODIUM_MAMA_CHAT_ROUTER_PASS="+total+"/"+total);
   }
 }
