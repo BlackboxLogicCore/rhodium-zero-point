@@ -119,7 +119,7 @@ public final class OfflineCore {
       String norm=normalize(task);
       JSONObject step=new JSONObject();step.put("task",task.trim());
       String decision, match=null;int score=0;
-      if(norm.isEmpty()){decision="DENIED_EMPTY";}
+      if(norm.isEmpty()){decision="DENIED_EMPTY";complete=false;}
       else if(externalChange(norm)){decision="OWNER_APPROVAL_REQUIRED";complete=false;}
       else if(publicRead(norm)){decision="MAMA_ONLINE_NOT_AVAILABLE_OFFLINE";complete=false;}
       else {
@@ -149,6 +149,8 @@ public final class OfflineCore {
     out.put("policy_version",policy.optString("version"));out.put("execution","NONE_AUTOMATIC");
     out.put("foreign_ai","BLOCK");out.put("external_actions","BLOCK");
     out.put("tasks",plans);
+    out.put("policy_evaluation_only",true);
+    out.put("task_executed",false);
     return out;
   }
   private static byte[] source(int length,int kind){
