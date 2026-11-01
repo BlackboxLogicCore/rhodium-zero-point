@@ -112,3 +112,5 @@ try {
   # Only the unique disposable CI fixture created above is removed.
   if (Test-Path -LiteralPath $state) { Remove-Item -LiteralPath $state -Recurse -Force }
 }
+# Expected negative child-script exit codes must not become the suite exit code.
+exit 0
