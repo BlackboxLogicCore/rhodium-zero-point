@@ -132,7 +132,7 @@ def main():
           ("LOCAL_SELF_INSPECT: check hashes",True),
           ("Status of an entirely different tool",False),
           ("Update status to Mama",False),
-          ("Status: "\u002b"X"*200,False),
+          ("Status: "+"X"*200,False),
           ("Rhodium-Zustand und gib selbständig neue Forschungsideen",False),
           (development_goal,False),
           (hutter_goal,False),
