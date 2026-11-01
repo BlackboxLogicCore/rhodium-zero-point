@@ -1,0 +1,69 @@
+{
+  "schema": "RHODIUM_MAMA_P0_MICRORESEARCH_AND_SELFBOOTSTRAP_ACCEPTANCE_V1",
+  "date_utc": "2026-11-01",
+  "scope": "PRIVATE_RESEARCH_ONLY",
+  "github_actions_run_id": 41273509569,
+  "source_branch": "research/mama-p0-levers-microresearch-20261101",
+  "original_mama_sha256": "B19C12D663C8E63EEC26A7581BDC2F6147988A9BD6132D5A1EEA3A7F3E0FD9E8",
+  "original_mama_production_modified": false,
+  "workerbox_modified": false,
+  "mobile_installed_updated": false,
+  "owner_tresor_live_submission": false,
+  "artifacts": {
+    "pure_microresearch": {
+      "status": "PASS",
+      "evidence_sha256": "CA1ED62F62A45D0CA459BD00C8B791BEC76099E67D0B8EF9F2BE931EF9A1BD5F",
+      "cases": 13,
+      "algorithms": 8,
+      "improved_cases": 7,
+      "unchanged_fallback_cases": 6,
+      "negative_tests": "11/11 PASS",
+      "independent_runs": 2
+    },
+    "original_mama_integration": {
+      "status": "PASS",
+      "evidence_sha256": "DD694DBCE4649973372C9AA0AF5AB3CB81004ED61A7A6FEE6E3BA8A1602FD573",
+      "mama_verified_research_results_per_run": 1,
+      "independent_runs": 2,
+      "actual_final_mama_status": "IN_PROGRESS_RESEARCH_VERIFIED_NOT_PROMOTED"
+    },
+    "selfbootstrap": {
+      "status": "PASS",
+      "evidence_sha256": "9186977B561E708790E488CBF837BB63262B4B779286FE0B25A2E46BCA3D18BC",
+      "checks": "17/17 PASS",
+      "research_worker_recreated_when_missing": "YES_FROM_SHA256_VERIFIED_OWNER_LOCAL_TEMPLATES",
+      "independent_runs": 2,
+      "altered_template_rejected": true,
+      "promotion_blocked_until_owner_approval": true
+    }
+  },
+  "evidence_link": "https://github.com/BlackboxLogicCore/rhodium-zero-point/actions/runs/41273509569",
+  "lever_register": {
+    "base": 52,
+    "extra_five": 5,
+    "extra_three": 3,
+    "total_reported": 60,
+    "original_canonical_names_verified": 0,
+    "known_technical_capability_families": 12,
+    "historical_18_step_definitions_verified": false,
+    "engineering_candidate_18_steps_created": true,
+    "all_60_installed_claim": false
+  },
+  "limitations": [
+    "The prototype chooses from 8 pre-coded compressors. It does not autonomously invent completely new algorithms or possess full general reasoning.",
+    "Python standard-library decoder/runtime excluded from packet byte metric; not a Hutter-Prize size measurement.",
+    "Synthetic small-data tests are not enwik9 and do not prove any Hutter-Prize record.",
+    "P=0 measured here for packet size versus a raw packet with equal header, cold byte-identity, SHA and rejection of bad data, not universal zero errors or lower runtime.",
+    "Self-repair creates a missing trusted worker from a preprovided SHA256-pinned local template, not arbitrary self-writing executable code.",
+    "A cryptographic hash detects changes relative to a trusted known manifest; it is not a complete secure-supply-chain proof.",
+    "This is private GitHub CI sandbox research. No direct execution or code promotion through live Rhodium Tresor Owner-Agent occurred.",
+    "No true own conversational AI language model was built or tested by this study."
+  ],
+  "policy": {
+    "existing_originals": "NEVER_MODIFY_WITHOUT_SEPARATE_OWNER_GATE",
+    "research": "MAY_CREATE_LOCAL_CANDIDATES",
+    "promotion": "TWO_PASSES_AND_OWNER_APPROVAL",
+    "external_services": "NONE",
+    "third_party_runtime_packages": "NONE_IN_RESEARCH_TEST"
+  }
+}
