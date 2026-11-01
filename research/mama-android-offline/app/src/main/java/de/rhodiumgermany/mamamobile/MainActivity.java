@@ -146,6 +146,15 @@ public final class MainActivity extends Activity {
       "Windows-EXE/Python-Orchestrator und vollständige Windows-Mama-Funktionen sind nicht portiert. "+
       "P=0 ist eine Nichtverschlechterungsregel, keine pauschal bewiesene Fehlerwahrscheinlichkeit.",12,Color.LTGRAY));
     setContentView(scroll);
+    if(!getPreferences(0).getBoolean("v2_acceptance_pass",false)){
+      job("Automatische Erstabnahme auf diesem Handy",()->{
+        String report=core.runFullAcceptance();
+        if(report.contains("Forschungsabnahme: PASS")){
+          getPreferences(0).edit().putBoolean("v2_acceptance_pass",true).apply();
+        }
+        return report;
+      });
+    }
   }
   private void resetPending(){
     if(pendingInput!=null)Arrays.fill(pendingInput,(byte)0);
