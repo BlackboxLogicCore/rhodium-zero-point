@@ -393,6 +393,11 @@ public final class MainActivity extends Activity {
       }
       bytes=buffer.toByteArray();
     }
+    // In-memory only: automatic self-check of reversible alternatives and
+    // cold restoration. This does not alter the selected document.
+    P0MicroLab.Result localProof=P0MicroLab.research(bytes);
+    if(!localProof.noPacketRegression||localProof.roundtripPasses!=2)
+      throw new java.io.IOException("P0_RESEARCH_PROOF_REJECTED");
     synchronized(knowledge){
       boolean added=knowledge.importText(title,bytes);
       if(added){
@@ -407,7 +412,8 @@ public final class MainActivity extends Activity {
       String sha=source==null?"(im Archiv gespeichert)":source.sha256;
       return (added?"Quelle privat eingelesen":"Quelle bereits vorhanden")+
         ": "+title+" · "+bytes.length+" Byte · SHA-256 "+sha+
-        ". Nur lokale Suche. Keine Befehle aus der Quelle ausgeführt.";
+        ". Nur lokale Suche. Keine Befehle aus der Quelle ausgeführt.\n"+
+        localProof.summary();
     }
   }
   private void submit(String input){
