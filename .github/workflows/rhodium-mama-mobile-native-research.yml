@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - research/mama-android-offline-core-20261101
+      - research/mama-chat-native-20261101
   workflow_dispatch:
 
 permissions:
@@ -24,6 +25,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
+      - name: Test independent local chat intent router
+        working-directory: research/mama-android-offline
+        run: |
+          mkdir -p /tmp/rhodium-mama-router
+          javac -d /tmp/rhodium-mama-router app/src/main/java/de/rhodiumgermany/mamamobile/CommandRouter.java app/src/test/java/de/rhodiumgermany/mamamobile/CommandRouterSelfTest.java
+          java -cp /tmp/rhodium-mama-router de.rhodiumgermany.mamamobile.CommandRouterSelfTest
       - name: Build standalone offline Android APK
         working-directory: research/mama-android-offline
         run: gradle --no-daemon --stacktrace :app:assembleDebug
