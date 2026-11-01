@@ -49,6 +49,7 @@ function Update-Bridge {
   if (Test-Path -LiteralPath $BridgePath -PathType Leaf) {
     $old = [IO.File]::ReadAllText($BridgePath)
     if ($source -ceq $old) { return }
+    throw 'Existing bridge differs from approved source; file preserved'
   }
   $temp = $BridgePath + '.new'
   $backup = $BridgePath + '.previous'

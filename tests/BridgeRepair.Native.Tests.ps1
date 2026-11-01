@@ -38,6 +38,7 @@ try {
   Assert-True ($actualSid -eq $sid) 'Owner was not repaired'
   Assert-True ($after.Principal.LogonType -eq 'Interactive') 'Interactive logon was not preserved'
   Assert-True ($after.Principal.RunLevel -eq 'Limited') 'Task unexpectedly elevated'
+  Assert-True (-not $after.Settings.Enabled) 'NoStart left a recurring task enabled'
   Assert-True (-not $after.Settings.DisallowStartIfOnBatteries) 'Battery start gate not removed'
   Assert-True (-not $after.Settings.StopIfGoingOnBatteries) 'Battery stop gate not removed'
   Assert-True ($after.Settings.MultipleInstances -eq 'IgnoreNew') 'Multiple instance rule changed'
@@ -58,10 +59,15 @@ try {
   # Real bridge routing, with only the external gh process replaced by a
   # hermetic test function. Never sends a machine report to the real repo.
   $global:RHODIUM_CI_BridgeRequests = [System.Collections.Generic.List[string]]::new()
+  $global:RHODIUM_CI_GhCalls = [System.Collections.Generic.List[string]]::new()
+  $probeJson = '[{"number":22,"title":"RHODIUM: STATUS","user":{"login":"BlackboxLogicCore"}},{"number":21,"title":"RHODIUM: GATEKEEPER","user":{"login":"BlackboxLogicCore"}}]'
+  $probe = @(ConvertFrom-Json -InputObject $probeJson)
+  Write-Output ('JSON_PROBE: count={0}; firstType={1}' -f $probe.Count,$probe[0].GetType().FullName)
   function global:gh {
     $global:LASTEXITCODE = 0
     $a = @($args)
     $joined = $a -join ' '
+    $global:RHODIUM_CI_GhCalls.Add($joined)
     if ($joined -match 'issues\?state=open') {
       return '[{"number":22,"title":"RHODIUM: STATUS","user":{"login":"BlackboxLogicCore"}},{"number":21,"title":"RHODIUM: GATEKEEPER","user":{"login":"BlackboxLogicCore"}},{"number":14,"title":"RHODIUM: FIND-TEST","user":{"login":"BlackboxLogicCore"}}]'
     }
@@ -70,6 +76,8 @@ try {
     throw 'UNEXPECTED_GH_REQUEST'
   }
   & $bridge -Mode Once -StatusOnly
+  Write-Output ('GH_CALLS=' + ($global:RHODIUM_CI_GhCalls -join ' || '))
+  Write-Output ('BRIDGE_ACTIONS=' + ($global:RHODIUM_CI_BridgeRequests -join ','))
   Assert-True ($LASTEXITCODE -eq 0) 'Status-only bridge failed'
   Assert-True ($global:RHODIUM_CI_BridgeRequests.Count -eq 2) 'Unexpected bridge action count'
   Assert-True ($global:RHODIUM_CI_BridgeRequests[0] -eq 'POST:22' -and $global:RHODIUM_CI_BridgeRequests[1] -eq 'PATCH:22') 'Unrelated issue executed'
