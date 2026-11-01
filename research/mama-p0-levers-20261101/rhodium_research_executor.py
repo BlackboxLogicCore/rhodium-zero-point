@@ -24,6 +24,7 @@ def sha(p):
 def import_micro(p):
     spec = importlib.util.spec_from_file_location("rhodium_local_microresearch",p)
     engine = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = engine
     spec.loader.exec_module(engine)
     return engine
 
