@@ -281,7 +281,7 @@ def negative_tests():
     def denied(key, p):
         try:
             unpack(p)
-        except (ValueError,EOFError,OSError,lzma.LZMAError):
+        except (ValueError,EOFError,OSError,lzma.LZMAError,zlib.error):
             checks[key]="PASS"
             return
         raise AssertionError("MUST_REJECT_"+key)
