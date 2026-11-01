@@ -23,6 +23,12 @@ def build_candidate(dest):
 
     original_arg = "    parser.add_argument('--expected-goal-sha256')\n"
     revised_arg = original_arg + "    parser.add_argument('--analysis-only', action='store_true')\n"
+    original_goal = "    goal_file = pathlib.Path(\n        args.goal_file\n    )\n"
+    revised_goal = original_goal + """
+    # Fail-closed BEFORE reading any owner-supplied goal path.
+    if args.analysis_only and not inside_rhodium(goal_file):
+        raise RuntimeError("P0_GOAL_FILE_OUTSIDE_OWNER_ROOT")
+"""
 
     original_insertion = """    policy = json.loads(
         POLICY_FILE.read_text(
@@ -77,7 +83,7 @@ def build_candidate(dest):
 
     run_id = ("""
 
-    for a,b in ((original_arg,revised_arg),(original_insertion,candidate_insertion)):
+    for a,b in ((original_arg,revised_arg),(original_goal,revised_goal),(original_insertion,candidate_insertion)):
         assert source.count(a)==1, "PATCH_ANCHOR_MISMATCH"
         source=source.replace(a,b,1)
 
