@@ -37,8 +37,8 @@ def setup_sandbox(temp):
 def verify_micro_pass():
     with tempfile.TemporaryDirectory(prefix="RHODIUM-MAMA-OWNER-P0-") as folder:
         mama,exe=setup_sandbox(folder)
-        goal="P0-MIKROFORSCHUNG: Analysiere und optimiere kleine synthetische Forschungsdaten. "+
-             "Sichere alle Rücktransformationen zweimal. Nichts in Original-Mama übernehmen."
+        goal=("P0-MIKROFORSCHUNG: Analysiere und optimiere kleine synthetische Forschungsdaten. "
+              "Sichere alle Rücktransformationen zweimal. Nichts in Original-Mama übernehmen.")
         report=dry_run_main(mama,goal)
         assert report["version"]=="RHODIUM_MAMA_NATIVE_V1"
         assert report["execution"]["research_verified"]==1
@@ -80,8 +80,8 @@ def verify_micro_pass():
 def verify_large_unsolved():
     with tempfile.TemporaryDirectory(prefix="RHODIUM-MAMA-OWNER-HUTTER-GATE-") as folder:
         mama,exe=setup_sandbox(folder)
-        goal="Bewerte den Hutter Prize enwik9 nur als technische Analyse, ohne Tests, "+
-             "Downloads, Änderungen oder Veröffentlichung."
+        goal=("Bewerte den Hutter Prize enwik9 nur als technische Analyse, ohne Tests, "
+              "Downloads, Änderungen oder Veröffentlichung.")
         report=dry_run_main(mama,goal)
         assert report["version"]=="RHODIUM_MAMA_NATIVE_V1"
         assert report["execution"]["research_verified"]==0
