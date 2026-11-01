@@ -83,7 +83,7 @@ public final class ChatMemoryIndex {
   public Conversation get(String id){return threads.get(id);}
   public Conversation latest(){
     Conversation last=null;
-    for(Conversation c:threads.values())if(last==null||last.updatedUtcMillis<c.updatedUtcMillis)last=c;
+    for(Conversation c:threads.values())if(last==null||last.updatedUtcMillis<=c.updatedUtcMillis)last=c;
     return last;
   }
   public List<Conversation> recentThreads(){
