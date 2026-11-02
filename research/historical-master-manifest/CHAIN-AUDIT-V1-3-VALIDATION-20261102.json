@@ -1,0 +1,68 @@
+{
+  "schema": "RHODIUM_CHAIN_AUDIT_V1_3_VALIDATION",
+  "source_sha256": {
+    "chain_audit": "78a9d269fe5e42717b84352a048918f2c3b9f2d68661e5f5953f7a43faa05351",
+    "tests": "0f7e95f20aead51651f46d2c70fef5e5f2d753e7899df7d5b20daefc464889ef"
+  },
+  "local_fixtures": {
+    "runs_ms": [
+      674,
+      687
+    ],
+    "passed_per_run": 42
+  },
+  "windows_fixtures": {
+    "passed": 42,
+    "elapsed_ms": 1898
+  },
+  "audit": {
+    "runs_ms": [
+      7153,
+      7486
+    ],
+    "root_sha256": "6cbcc467ca97321562eb4eb55e7f4ec083c15b09d5fd7d8043ae914bb27d4c54",
+    "byte_identical_files": 716,
+    "variable_receipt_excluded": true,
+    "parents": {
+      "hash_matched": 708,
+      "invalid_json": 2,
+      "skipped_changed": 1
+    },
+    "phases": {
+      "declared_path_counters_consistent": 1116,
+      "sibling_candidate_counters_consistent": 34,
+      "indexed_candidate_counters_consistent": 6,
+      "store_forward_replay_not_applicable_to_live_tcp": 6,
+      "incomplete": 0
+    },
+    "restore_metadata": {
+      "present": 1008,
+      "missing": 148,
+      "no_reference": 6
+    },
+    "indexed_candidates": {
+      "count": 18,
+      "matching_old_register_sha256": 18,
+      "mapping_sha256": "a247d23ca851e6c65c4f1217e2fcbb2f2e912996c462087c0e7c9a75a05dc0ab",
+      "source_archive_sha256": "55ecdf77a2fd6c07b0944152f3ceebab47b5ccc8d604e376f4e0101d6ebb62f6"
+    },
+    "child_snapshot": {
+      "objects": 3468,
+      "matching_current_audit_pins": 3468,
+      "root_sha256": "bb5a6eb148c09804f29805438cfda972e33ac1949e415ef6ac94be24c1270168",
+      "builder_ms": 23706,
+      "independent_node_ms": 2731,
+      "status": "PASS_HASH_CHAIN_ONLY",
+      "seed_sha256": "dfa42c7a35e07f346f3200e9217c8ae3ccaa065d3bdfe1f615994cc09abcc585"
+    }
+  },
+  "limits": [
+    "Sibling locations are candidates, not a historical byte identity proof without old hashes",
+    "Indexed candidates match preserved historical file hashes",
+    "Replay byte-count comparison is not live TCP or a fresh endrun",
+    "Application counters omit TCP/IP and lower-layer overhead",
+    "No new restore, original repair, mobile acceptance or production release executed"
+  ],
+  "history": "V1.1 and V1.2 outputs retained. Initial chosen archive locations were unavailable; final explicit candidates were selected only from bounded known locations and checked against old hashes."
+}
+

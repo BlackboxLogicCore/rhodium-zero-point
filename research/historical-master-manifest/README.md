@@ -99,3 +99,19 @@ python -B chain_audit.py --root UPSTREAM_ROOT --expected-root UPSTREAM_SHA --out
 python -B master_slice.py --index NEUER_AUDITORDNER/CHAIN-CHILD-SEED.json --output NEUER_CHILD_SNAPSHOT
 node verify_master_slice.js NEUER_CHILD_SNAPSHOT/MASTER-MANIFEST.partial.json CHILD_ROOT_SHA
 ```
+
+V1.3 erhaelt veraltete Verweise und darf daneben genau den benannten Dateinamen
+im `reports/`-Nachbarordner pruefen. Diese Zuordnung bleibt als
+`SIBLING_CANDIDATE_NOT_HISTORICAL_IDENTITY_PROOF` sichtbar. Optionales
+`--relocations INDEX.json` bindet einen expliziten, mit alten Registerhashes
+versehenen Kandidatenindex ein; nur ein aktuell passender Inhaltshash erlaubt
+die Zuordnung. Das ist kein Beweis einer neuen Testausfuehrung. Keine rekursive
+Suche und keine Aenderung alter Berichte erfolgt. Ein geschuetzter deklarierter
+Pfad darf keinen Fallback ausloesen.
+
+Das ausdruecklich gekennzeichnete Format
+`RHODIUM-NATIVE-TWO-RUNNER-STORE-AND-FORWARD-V1` mit
+`not_simultaneous_live_tcp=true` wird separat als historischer Replay gefuehrt.
+Ein Vergleich seiner berichteten Sende-/Lesebytes ist keine Live-TCP-Abnahme.
+Auch `local-test`-Runnernamen bleiben erhalten und werden nicht zu getrennten
+Hosted-Runnern umgedeutet.

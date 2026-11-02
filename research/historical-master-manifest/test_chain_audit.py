@@ -63,6 +63,46 @@ class ChainAuditTests(unittest.TestCase):
         del self.phase['restore_file']
         self.assertEqual(self.run_audit()['phases'][0]['restore_status'],'NO_REFERENCE')
 
+    def test_missing_archived_report_can_link_only_exact_sibling_basename(self):
+        reports=self.base/'reports';reports.mkdir()
+        original=self.base/'sender.json';candidate=reports/'sender.json'
+        original.rename(candidate)
+        result=self.run_audit()['phases'][0]
+        child=result['children'][0]
+        self.assertEqual(child['path'],str(candidate))
+        self.assertEqual(child['declared_path'],str(original))
+        self.assertEqual(child['resolution'],'SIBLING_CANDIDATE_NOT_HISTORICAL_IDENTITY_PROOF')
+        self.assertEqual(result['location_status'],'HAS_SIBLING_CANDIDATES')
+
+    def test_protected_missing_reference_does_not_fall_back_to_sibling(self):
+        reports=self.base/'reports';reports.mkdir()
+        (reports/'token.json').write_text('{}')
+        self.phase['sender_report']=str(self.base/'Security'/'token.json')
+        child=self.run_audit()['phases'][0]['children'][0]
+        self.assertEqual(child['read_status'],'EXCLUDED_SECRET_OR_NONLOCAL')
+        self.assertNotIn('resolution',child)
+
+    def test_declared_store_forward_replay_is_not_live_tcp_missing_evidence(self):
+        self.parent.write_text(json.dumps(dict(schema='RHODIUM-NATIVE-TWO-RUNNER-STORE-AND-FORWARD-V1',
+            not_simultaneous_live_tcp=True,cold=dict(wire_sent_bytes=100,receiver_read_bytes=100))))
+        expected=hashlib.sha256(self.parent.read_bytes()).hexdigest()
+        phase=self.module().audit_parent(self.parent,expected)['phases'][0]
+        self.assertEqual(phase['counter_consistency'],'NOT_APPLICABLE_STORE_FORWARD_REPLAY')
+        self.assertTrue(phase['reported_replay_byte_count_match'])
+        self.assertFalse(phase['new_restore_test'])
+
+    def test_explicit_index_candidate_requires_exact_historical_hash(self):
+        original=self.base/'sender.json';candidate=self.base/'archived-sender.json';original.rename(candidate)
+        self.parent.write_text(json.dumps(dict(cold=self.phase)))
+        expected=hashlib.sha256(self.parent.read_bytes()).hexdigest()
+        mapping={str(original):{'path':str(candidate),'sha256':hashlib.sha256(candidate.read_bytes()).hexdigest()}}
+        phase=self.module().audit_parent(self.parent,expected,mapping)['phases'][0]
+        self.assertEqual(phase['children'][0]['resolution'],'INDEXED_CANDIDATE_HASH_MATCHES_HISTORICAL_REGISTER')
+        mapping[str(original)]['sha256']='0'*64
+        rejected=self.module().audit_parent(self.parent,expected,mapping)['phases'][0]
+        self.assertEqual(rejected['children'][0]['read_status'],'MISSING')
+        self.assertEqual(rejected['children'][0]['indexed_candidate_status'],'HASH_MISMATCH_OR_UNREADABLE')
+
     def test_protected_reference_is_excluded_before_json_read(self):
         protected = self.base/'Security'/'token.json'
         protected.parent.mkdir(); protected.write_bytes(b'not-json-secret')
