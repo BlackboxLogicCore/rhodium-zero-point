@@ -65,3 +65,7 @@ Diese Positionen stammen aus der vorhandenen internen Gesamtinventur. **PASS** b
 
 **Quellenverweis:** `Rhodium-Gesamtinventur-2026-10-22.md`, Katalogpositionen K01–K25. Die zugrunde liegenden Rohberichte verbleiben in den geschützten Archiven. Externe Zertifizierung oder Herstellerendorsement wird nicht behauptet. Die Katalogpositionen sind nicht mit der Anzahl eindeutig verifizierter Benchmark-Läufe gleichzusetzen.
 
+
+## Ergänzende historische Prüffamilien
+
+Weitere dokumentierte Roundtrip-, Runner-, Matrix- und Pipeline-Ergebnisse mit ihren jeweiligen Aussagegrenzen sind in [Ergänzende Nachweise](EVIDENCE-SCOPE.md) aufgeführt. Die Einträge sind historische interne Prüfberichte, keine neu ausgeführten oder extern zertifizierten Tests.
