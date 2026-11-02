@@ -23,3 +23,13 @@ Rhodium Germany bietet auf Anfrage individuell vereinbarte, isolierte technische
 ## Datenschutz und Architektur
 
 Testdaten werden nach vereinbarter Zweckbindung behandelt. Private Originale, Implementierungsdetails, interne Boxen und Schlüssel werden nicht veröffentlicht. Der vorgesehene Datenpfad ist Streaming; dauerhafte Zwischenspeicherung ist kein Standardmerkmal. Eine Speicherung von Prüfbelegen wird separat geregelt.
+
+## Kostenfreier Ablauf ohne neues Abonnement
+
+**Weg A – Testpaket des Kunden:** Der Kunde erhält zunächst die Prüfspezifikation und ein vereinbartes Limit. Eine autorisierte Kontaktperson stellt nur freigegebene, nicht vertrauliche Testdaten über einen zuvor verifizierten Übertragungsweg bereit. Rhodium prüft Eingangs-Hash, Datenumfang, Wiederherstellung, Ausgangs-Hash und vollständige Übertragungsbilanz. Ein öffentlicher Upload-Endpunkt ist derzeit **nicht** nachgewiesen und wird nicht vorgetäuscht.
+
+**Weg B – Prüfung beim Kunden:** Nach schriftlicher technischer Freigabe wird ein isolierter Arbeiterbox-Prüfpfad in der vom Kunden kontrollierten Umgebung getestet. Es gibt keinen Fernzugriff auf die private Mama- oder Forschungsbox. Die Daten bleiben nach Vereinbarung beim Kunden; Rhodium erhält nur den freigegebenen Prüfbericht.
+
+**Kostenregel:** Kein neues kostenpflichtiges Hosting, keine bezahlte Testplattform und keine automatische Fremddienstbuchung. Kostenlos nutzbare vorhandene Infrastruktur ist zulässig, soweit technisch und vertraglich geeignet. Etwaige Netz-, Geräte- und Personalkosten werden vor dem Pilot individuell geklärt; eine kostenlose Durchführung kann erst nach bestätigter Kapazität zugesagt werden.
+
+**Versandfertige Unterlagen:** Für jeden Interessenten kann dieser öffentliche Link gemeinsam mit [EVIDENCE.md](EVIDENCE.md) und [EVIDENCE-SCOPE.md](EVIDENCE-SCOPE.md) geteilt werden. Er ist eine Prüfspezifikation, **kein Zugangstoken**. Kundenspezifische Zugangsdaten werden erst nach erfolgreichem Authentifizierungs-, Isolations- und Netztest ausgestellt.
