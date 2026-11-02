@@ -69,3 +69,7 @@ Diese Positionen stammen aus der vorhandenen internen Gesamtinventur. **PASS** b
 ## Ergänzende historische Prüffamilien
 
 Weitere dokumentierte Roundtrip-, Runner-, Matrix- und Pipeline-Ergebnisse mit ihren jeweiligen Aussagegrenzen sind in [Ergänzende Nachweise](EVIDENCE-SCOPE.md) aufgeführt. Die Einträge sind historische interne Prüfberichte, keine neu ausgeführten oder extern zertifizierten Tests.
+
+## Zuordnung zu externen Verbindungsprüfungen
+
+Im ergänzenden Register sind Z18 (Cross-Runner-Replay), Z21 (externe Runner mit 1 GiB und 256 MiB) und Z22 (1 MiB HTTPS-Echo) ausdrücklich ausgewiesen. Diese historischen PASS-Berichte belegen jeweils den dort beschriebenen Pfad. Ein separater Nachweis **Mobilfunk-Handy → WLAN-Laptop → kundenseitig authentifizierte Arbeiterbox** wurde bisher nicht als Originalprotokoll identifiziert und wird nicht als zusätzlicher bestandener Benchmark gezählt. Die Kundenzugangsabnahme ist unter [CUSTOMER-PILOT-ACCESS.md](CUSTOMER-PILOT-ACCESS.md) dokumentiert.
