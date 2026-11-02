@@ -4,6 +4,10 @@ Rhodium Germany entwickelt eine eigene Technologie, um definierte Daten- und Pro
 
 Die genaue technische Umsetzung, interne Architektur, Skalierungslogik und Verfahrensdetails bleiben geschütztes Know-how.
 
+## Technische Nachweise
+
+Die [Nachweisübersicht](EVIDENCE.md) dokumentiert positiv geprüfte lokale Testfälle mit ihrem jeweiligen Geltungsbereich. Sie enthält keine ungeprüften Erfolgsbehauptungen.
+
 ## Angebot
 
 Die Plattform ist für klar abgegrenzte Unternehmens-Piloten vorgesehen, unter anderem für:
