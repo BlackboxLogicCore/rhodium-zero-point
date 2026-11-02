@@ -24,3 +24,13 @@ Quelle: Rhodium-Gesamtinventur-2026-10-22.md. Historische positive Berichte, nic
 | Z25 | Matrixlauf 1 Milliarde Byte | Cold 323.250.554 Byte, Warm 10.592 Byte; Hashgleichheit berichtet | Warm mit vorbefülltem Empfänger |
 
 Quelle: Rhodium-Gesamtinventur-2026-10-22.md, zusätzliche Ergebnispositionen. Kein allgemeiner Kompressions- oder WAN-Leistungsnachweis.
+
+## Weitere positive lokale Prüfungen
+
+| ID | Test | Berichteter Erfolg | Grenze |
+|---|---|---|---|
+| K28 | Lokaler Vergleich mit MSP360 | 128 MiB Nutzlast; Cold- und Delta-Restore bitidentisch | Unterschiedliche Implementierungs-Messpunkte; keine unabhängige Herstellerzertifizierung |
+| K29 | NASA C-MAPSS FD001 Datenpipeline | 495.144 Werte aus 20.631 Zeilen verarbeitet; kein Verlust gemeldet | Keine extern validierte Prognosegenauigkeit, keine NASA-Zertifizierung |
+| Z26 | Niagara / USGS | Zwei Originalberichte mit Roundtrip- und Hash-PASS | Kein Nachweis von null physikalischem Rauschen |
+
+Die Inventur enthält mehrere überlappende Registeransichten. Eine Registerzeile ist nicht automatisch ein unabhängiger Benchmark. Fehlversuche und laufende Tests sind nicht als positive Resultate aufgeführt.
