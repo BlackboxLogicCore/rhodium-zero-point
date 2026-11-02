@@ -18,3 +18,15 @@ Der lokale Registerstand vom 12.10.2026 enthält 10.083 Berichtseinträge, 8.308
 Weitere positive Prüfungen werden erst mit zugeordnetem Originalbeleg, Prüfumfang, Ergebnis und Integritätswert aufgenommen. Fehlversuche und unbestätigte Aussagen gehören nicht in die Erfolgsübersicht. Interne Rohdaten und geschützte Box-Implementierungen werden nicht veröffentlicht.
 
 Quelle für den hier beschriebenen lokalen Prüfstand: `D:\Rhodium-Germany\BEWEISE-ZENTRAL-20261011\00_BENCHMARKS_ZUSAMMENGEFUEHRT\15_ABSCHLUSS_STATUS_20261012.txt` und `08_ZUSAMMENFUEHRUNG_STATUS.json` (lokale Prüfprotokolle, nicht extern zertifiziert).
+
+## Prüfsummen des lokal dokumentierten Doppel-Replays
+
+Die folgenden SHA-256-Werte sind aus den vorhandenen lokalen Prüfmanifesten vom 12.10.2026 übernommen. Sie ermöglichen den gezielten Abgleich mit den privaten Originalen, ohne Quelldaten oder Implementierungsdetails zu veröffentlichen.
+
+| Prüfobjekt | SHA-256 | Ergebnis |
+|---|---|---|
+| Originaldatensatz (128 MiB) | `17aab1a22a35df5b125d456910a8d5e0345fedd78e0bf32c177c9dcc0eb02d5c` | Referenz |
+| Paket A (34.429.224 B) | `bb0e77a321053be60dfb54abef907fe207ea294f9f28a2d5e1c4f6487cebedbe` | Lokaler Restore PASS in Validator A und B |
+| Vergleichspaket (35.314.196 B) | `572386ce4a8f4c2ae71587c8f2a843c3f8fbab96851ef99c16ae544d552842fa` | Lokaler Restore PASS in Validator A und B |
+
+Für beide Pakete dokumentieren die Prüfmanifeste den identischen SHA-256-Wert von Original und Rekonstruktion. Die Paketdifferenz beträgt **884.972 Byte** zugunsten von Paket A. Das ist ein Vergleich der gespeicherten Pakete, keine Aussage über vollständige Netzwerk- oder Protokollkosten. Der Test ist **lokal dokumentiert**, nicht extern zertifiziert.
