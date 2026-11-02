@@ -1,0 +1,37 @@
+{
+  "boxes_modified": false,
+  "complete_history_proven": false,
+  "node": "v24.22.1",
+  "original_hash_scan_status": "NOT_STARTED_BY_THIS_RUN",
+  "python": "3.12.14",
+  "runs": [
+    {
+      "elapsed_ms": 401,
+      "exit_code": 0,
+      "log_sha256": "98776a5c907198af508a8ba6206dfd85ceb453eb8ba662e9465bc59bb402e744",
+      "run": 1,
+      "status": "PASS",
+      "tests": 17
+    },
+    {
+      "elapsed_ms": 423,
+      "exit_code": 0,
+      "log_sha256": "c3c126c497343a2a2cab60bab9ad55f48a69bd3ade93e099f32dce1a08f232d6",
+      "run": 2,
+      "status": "PASS",
+      "tests": 17
+    }
+  ],
+  "schema": "RHODIUM_MASTER_MANIFEST_MODULE_VALIDATION_V1",
+  "scope": "CONTROLLED_FIXTURES_ONLY_NOT_ORIGINAL_EVIDENCE_REVALIDATION",
+  "signature_status": "UNSIGNED",
+  "source_base_commit": "10265ecba3ac0245ff4b2b1f1cde0962ca149a3d",
+  "source_sha256": {
+    "README.md": "c84c73d546ba63a86e1e62b5fceb7b80abc78f9668d97ab8bb727695ed971214",
+    "master_slice.py": "52b02071212c0cfd73969d2bcd544629648fda723ab0687e94ff32944188ea4d",
+    "test_master_slice.py": "024bf470ae4c955d244a060a75f4b272e66d83c8ed94188b1c9e29a3e5ffd99b",
+    "verify_master_slice.js": "ea4d5aecdc434bba3b45cd8f36b7759cca5a68420125196acd480abd6177370c"
+  },
+  "verified_utc": "2026-11-02T01:06:58.063483+00:00",
+  "windows_test_status": "UNKNOWN_REMOTE_REQUEST_TIMED_OUT"
+}

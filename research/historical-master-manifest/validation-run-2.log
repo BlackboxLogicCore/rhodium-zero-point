@@ -1,0 +1,22 @@
+test_canonical_bytes_have_hand_checked_order_and_unicode (test_master_slice.MasterSliceTests.test_canonical_bytes_have_hand_checked_order_and_unicode) ... ok
+test_duplicate_json_keys_in_seed_are_rejected (test_master_slice.MasterSliceTests.test_duplicate_json_keys_in_seed_are_rejected) ... ok
+test_duplicate_paths_are_referenced_without_deletion (test_master_slice.MasterSliceTests.test_duplicate_paths_are_referenced_without_deletion) ... ok
+test_existing_output_is_not_overwritten (test_master_slice.MasterSliceTests.test_existing_output_is_not_overwritten) ... ok
+test_historical_fail_and_cancelled_are_never_promoted (test_master_slice.MasterSliceTests.test_historical_fail_and_cancelled_are_never_promoted) ... ok
+test_historical_unicode_path_is_preserved (test_master_slice.MasterSliceTests.test_historical_unicode_path_is_preserved) ... ok
+test_independent_node_verifier_accepts_real_chain (test_master_slice.MasterSliceTests.test_independent_node_verifier_accepts_real_chain) ... ok
+test_independent_node_verifier_detects_modified_child (test_master_slice.MasterSliceTests.test_independent_node_verifier_detects_modified_child) ... ok
+test_matching_changed_missing_and_secret_are_distinct (test_master_slice.MasterSliceTests.test_matching_changed_missing_and_secret_are_distinct) ... ok
+test_public_extract_omits_internal_paths_and_secret (test_master_slice.MasterSliceTests.test_public_extract_omits_internal_paths_and_secret) ... ok
+test_relative_original_path_is_rejected (test_master_slice.MasterSliceTests.test_relative_original_path_is_rejected) ... ok
+test_root_checksum_is_of_exact_file_bytes (test_master_slice.MasterSliceTests.test_root_checksum_is_of_exact_file_bytes) ... ok
+test_same_source_snapshot_has_same_root (test_master_slice.MasterSliceTests.test_same_source_snapshot_has_same_root) ... ok
+test_scope_unsigned_and_no_new_test_are_explicit (test_master_slice.MasterSliceTests.test_scope_unsigned_and_no_new_test_are_explicit) ... ok
+test_secret_is_not_opened (test_master_slice.MasterSliceTests.test_secret_is_not_opened) ... ok
+test_unstable_original_is_not_counted_as_match (test_master_slice.MasterSliceTests.test_unstable_original_is_not_counted_as_match) ... ok
+test_verifier_refuses_original_replaced_by_symlink (test_master_slice.MasterSliceTests.test_verifier_refuses_original_replaced_by_symlink) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.378s
+
+OK
