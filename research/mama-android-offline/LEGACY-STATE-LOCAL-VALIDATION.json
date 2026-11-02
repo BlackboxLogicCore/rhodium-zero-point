@@ -1,0 +1,61 @@
+[
+  {
+    "test": "CommandRouter",
+    "ms": 64,
+    "exit": 0,
+    "stdout": "RHODIUM_MAMA_CHAT_ROUTER_PASS=33/33\n",
+    "stderr": ""
+  },
+  {
+    "test": "ChatMemoryIndex",
+    "ms": 91,
+    "exit": 0,
+    "stdout": "RHODIUM_PRIVATE_CROSS_CHAT_MEMORY_PASS=42/42\n",
+    "stderr": ""
+  },
+  {
+    "test": "LocalKnowledgeIndex",
+    "ms": 97,
+    "exit": 0,
+    "stdout": "RHODIUM_MAMA_PRIVATE_KNOWLEDGE_PASS=37/37\n",
+    "stderr": ""
+  },
+  {
+    "test": "P0MicroLab",
+    "ms": 242,
+    "exit": 0,
+    "stdout": "RHODIUM_MAMA_P0_MICROLAB_PASS=138/138\n",
+    "stderr": ""
+  },
+  {
+    "test": "PortableStateArchive",
+    "ms": 1335,
+    "exit": 0,
+    "stdout": "PASS 17/17 CONTROLLED_FIXTURES_ONLY\n",
+    "stderr": ""
+  },
+  {
+    "test": "AtomicUserStateRepository",
+    "ms": 2086,
+    "exit": 0,
+    "stdout": "PASS_FRESH_JVM_PAIR\nPASS_FRESH_JVM_PAIR\nPASS_PROCESS_WRITER\nEXPECTED_STALE_WRITER\nPASS 35/35 REAL_FILESYSTEM_CONTROLLED_FIXTURES_ONLY root=/tmp/rhodium-pair-fixture-13269695409590443646\n",
+    "stderr": ""
+  },
+  {
+    "test": "LegacyStateMigration",
+    "ms": 155,
+    "exit": 0,
+    "stdout": "PASS 20/20 CONTROLLED_LEGACY_FILES_ONLY root=/tmp/rhodium-legacy-bak-11665224624115636477\n",
+    "stderr": ""
+  },
+  {
+    "test": "IndependentLegacyNode",
+    "exit": 0,
+    "stdout": "{\"result\":\"PASS_LEGACY_ORIGINAL_BACKUP_BYTES_AND_SHA256\",\"objects_checked\":4,\"scope\":\"CONTROLLED_PUBLIC_FIXTURE_ONLY\"}\n"
+  },
+  {
+    "test": "SyntaxOnly",
+    "exit": 0,
+    "stdout": "PASS_JAVA_SYNTAX_ONLY_NOT_ANDROID_BUILD\n"
+  }
+]

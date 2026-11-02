@@ -1,0 +1,103 @@
+{
+  "scope": "CONTROLLED_LEGACY_FILES_NOT_ANDROID_BUILD_OR_DEVICE",
+  "jar_sha256": "8d07c08e1bed5f7c545d6129eeb34412fec03f6fc973ce5f5651600e4863c9c3",
+  "logs": [
+    {
+      "command": [
+        "java",
+        "-cp",
+        "D:\\Rhodium-Tests\\RHODIUM-LEGACY-STATE-20261102-R1\\legacy-state-fixture.jar",
+        "de.rhodiumgermany.mamamobile.CommandRouterSelfTest"
+      ],
+      "ms": 1707,
+      "exit": 0,
+      "stdout": "RHODIUM_MAMA_CHAT_ROUTER_PASS=33/33\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "D:\\Rhodium-Tests\\RHODIUM-LEGACY-STATE-20261102-R1\\legacy-state-fixture.jar",
+        "de.rhodiumgermany.mamamobile.ChatMemoryIndexSelfTest"
+      ],
+      "ms": 165,
+      "exit": 0,
+      "stdout": "RHODIUM_PRIVATE_CROSS_CHAT_MEMORY_PASS=42/42\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "D:\\Rhodium-Tests\\RHODIUM-LEGACY-STATE-20261102-R1\\legacy-state-fixture.jar",
+        "de.rhodiumgermany.mamamobile.LocalKnowledgeIndexSelfTest"
+      ],
+      "ms": 136,
+      "exit": 0,
+      "stdout": "RHODIUM_MAMA_PRIVATE_KNOWLEDGE_PASS=37/37\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "D:\\Rhodium-Tests\\RHODIUM-LEGACY-STATE-20261102-R1\\legacy-state-fixture.jar",
+        "de.rhodiumgermany.mamamobile.P0MicroLabSelfTest"
+      ],
+      "ms": 231,
+      "exit": 0,
+      "stdout": "RHODIUM_MAMA_P0_MICROLAB_PASS=138/138\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "D:\\Rhodium-Tests\\RHODIUM-LEGACY-STATE-20261102-R1\\legacy-state-fixture.jar",
+        "de.rhodiumgermany.mamamobile.PortableStateArchiveSelfTest"
+      ],
+      "ms": 1311,
+      "exit": 0,
+      "stdout": "PASS 17/17 CONTROLLED_FIXTURES_ONLY\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "D:\\Rhodium-Tests\\RHODIUM-LEGACY-STATE-20261102-R1\\legacy-state-fixture.jar",
+        "de.rhodiumgermany.mamamobile.AtomicUserStateRepositorySelfTest"
+      ],
+      "ms": 1921,
+      "exit": 0,
+      "stdout": "PASS_FRESH_JVM_PAIR\nPASS_FRESH_JVM_PAIR\nPASS_PROCESS_WRITER\nEXPECTED_STALE_WRITER\nPASS 35/35 REAL_FILESYSTEM_CONTROLLED_FIXTURES_ONLY root=C:\\Users\\kaiku\\AppData\\Local\\Temp\\rhodium-pair-fixture-3826741420335269739\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "D:\\Rhodium-Tests\\RHODIUM-LEGACY-STATE-20261102-R1\\legacy-state-fixture.jar",
+        "de.rhodiumgermany.mamamobile.LegacyStateMigrationSelfTest"
+      ],
+      "ms": 370,
+      "exit": 0,
+      "stdout": "PASS 20/20 CONTROLLED_LEGACY_FILES_ONLY root=C:\\Users\\kaiku\\AppData\\Local\\Temp\\rhodium-legacy-bak-182225250641340796\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "D:\\Rhodium-Tests\\RHODIUM-LEGACY-STATE-20261102-R1\\verify-legacy-state-fixture.js",
+        "C:\\Users\\kaiku\\AppData\\Local\\Temp\\rhodium-legacy-bak-182225250641340796"
+      ],
+      "ms": 100,
+      "exit": 0,
+      "stdout": "{\"result\":\"PASS_LEGACY_ORIGINAL_BACKUP_BYTES_AND_SHA256\",\"objects_checked\":4,\"scope\":\"CONTROLLED_PUBLIC_FIXTURE_ONLY\"}\n",
+      "stderr": ""
+    }
+  ],
+  "android_build": false,
+  "real_owner_migration": false
+}

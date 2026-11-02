@@ -1,0 +1,22 @@
+{
+  "scope": "CONTROLLED_LEGACY_MIGRATION_AND_UNBUILT_ANDROID_SOURCE_WIRING",
+  "parent_remote_commit": "330821449c9c75c0736b8b37435fa218e9e672a1",
+  "source_sha256": {
+    "app/src/main/java/de/rhodiumgermany/mamamobile/LegacyStateMigration.java": "63cccdec6444ce4ca969a90198d7f26bed94af2059c7079609989fa7ebc3edc1",
+    "app/src/main/java/de/rhodiumgermany/mamamobile/MainActivity.java": "a3c5ed5c1b145327b832810f2652cd0485d8de52fc506638c0e55347acdfcb9b",
+    "app/src/test/java/de/rhodiumgermany/mamamobile/LegacyStateMigrationSelfTest.java": "a493ab13ddedcb67f7d8c0980892bed9b64dcfeec4a5db81b2dbffe88e6b1135",
+    "verify-legacy-state-fixture.js": "e011fee23989750436a471068aaafbd3e89a399c47a1980918ac291059b908a5",
+    "run-legacy-state-fixture.py": "90f48b853e3fadcd50d1e53e8f2f759f3068c6406dd16dd80ee6d4d6489f16bf",
+    "parse-android-source.java": "15a980f378f6d9b21422fea7a18063cb11f21bfd03d59eff6dfa7aaa4e3f4087",
+    "LEGACY-STATE-README.md": "e4476ee6c6a702341569f6acb01aae6316eb5a37c70c4ca46ad87ad54ff01331"
+  },
+  "tdd_red_observed": "missing migration class AssertionError before implementation",
+  "local_checks": 20,
+  "windows_checks": 20,
+  "independent_node": "PASS_LEGACY_ORIGINAL_BACKUP_BYTES_AND_SHA256",
+  "main_activity": "JAVA_SYNTAX_ONLY_NOT_ANDROID_BUILD",
+  "real_owner_data_used": false,
+  "apk_built": false,
+  "device_accepted": false,
+  "legacy_originals_modified": false
+}

@@ -53,15 +53,16 @@ public final class MainActivity extends Activity {
   private final ExecutorService executor=Executors.newSingleThreadExecutor();
   private final Handler main=new Handler(Looper.getMainLooper());
   private OfflineCore core;
-  private PrivateChatStore chatStore;
-  private PrivateKnowledgeStore knowledgeStore;
+  private final Object stateLock=new Object();
+  private AtomicUserStateRepository stateRepository;
+  private String stateDigest;
   private LocalKnowledgeIndex knowledge;
-  private boolean knowledgeReady=false;
+  private volatile boolean knowledgeReady=false;
   private String knowledgeError="";
   private ChatMemoryIndex archive;
   private String activeChatId;
   private String lastUserMemoryId;
-  private boolean memoryReady=false;
+  private volatile boolean memoryReady=false;
   private boolean memoryWarningShown=false;
   private String memoryStartError="";
   private ScrollView chatScroll;
@@ -86,27 +87,21 @@ public final class MainActivity extends Activity {
     super.onCreate(saved);
     core=new OfflineCore(this);
     try{
-      chatStore=new PrivateChatStore(this);
-      archive=chatStore.load();
+      stateRepository=LegacyStateMigration.open(getFilesDir().toPath());
+      AtomicUserStateRepository.Snapshot savedState=stateRepository.load();
+      archive=ChatMemoryIndex.deserialize(savedState.chatBytes());
+      knowledge=LocalKnowledgeIndex.deserialize(savedState.knowledgeBytes());
+      stateDigest=savedState.digest();
       ChatMemoryIndex.Conversation c=archive.latest();
       if(c==null){
-        c=archive.createThread();
-        chatStore.save(archive);
+        ChatMemoryIndex candidate=ChatMemoryIndex.deserialize(archive.serialize());
+        c=candidate.createThread();
+        persistPair(candidate,knowledge);
       }
       activeChatId=c.id;
-      memoryReady=true;
+      memoryReady=true;knowledgeReady=true;
     }catch(Exception ex){
-      // Fail-closed: never overwrite a damaged/unsupported prior archive.
-      memoryReady=false;
-      memoryStartError=ex.getClass().getSimpleName()+" · "+ex.getMessage();
-    }
-    try{
-      knowledgeStore=new PrivateKnowledgeStore(this);
-      knowledge=knowledgeStore.load();
-      knowledgeReady=true;
-    }catch(Exception ex){
-      knowledgeReady=false;
-      knowledgeError=ex.getClass().getSimpleName()+" · "+ex.getMessage();
+      blockUserState(ex);
     }
     android.widget.LinearLayout root=new android.widget.LinearLayout(this);
     root.setOrientation(LinearLayout.VERTICAL);
@@ -200,6 +195,18 @@ public final class MainActivity extends Activity {
         "überschrieben. Ursache: "+knowledgeError,false);
     }
   }
+  /** Caller holds stateLock after initialization. Commit both before publishing either in-memory state. */
+  private void persistPair(ChatMemoryIndex nextChat,LocalKnowledgeIndex nextKnowledge)throws java.io.IOException{
+    AtomicUserStateRepository.Snapshot savedState=stateRepository.replace(
+      stateDigest,nextChat.serialize(),nextKnowledge.serialize());
+    stateDigest=savedState.digest();
+    archive=nextChat;knowledge=nextKnowledge;
+  }
+  private void blockUserState(Exception error){
+    memoryStartError=error.getClass().getSimpleName()+" · "+error.getMessage();
+    knowledgeError=memoryStartError;
+    memoryReady=false;knowledgeReady=false;
+  }
   private Button voiceButtonPlaceholder;
   private void voiceToggle(Button b){
     if(b!=null)b.setText(speakingEnabled?"🔊 Vorlesen EIN":"🔊 Vorlesen AUS");
@@ -230,16 +237,14 @@ public final class MainActivity extends Activity {
     }
   }
   private void addMessage(boolean user,String text){
-    if(memoryReady){
-      try{
-        ChatMemoryIndex.Message record=archive.append(activeChatId,user?"user":"mama",text);
-        chatStore.save(archive);
-        if(user)lastUserMemoryId=record.id;
-      }catch(Exception ex){
-        // Preserve previous archive on disk. Do not erase/replace a failure
-        // with empty history or imply that the new message was retained.
-        memoryReady=false;
-        memoryStartError=ex.getClass().getSimpleName()+" · "+ex.getMessage();
+    synchronized(stateLock){
+      if(memoryReady&&knowledgeReady){
+        try{
+          ChatMemoryIndex candidate=ChatMemoryIndex.deserialize(archive.serialize());
+          ChatMemoryIndex.Message record=candidate.append(activeChatId,user?"user":"mama",text);
+          persistPair(candidate,knowledge);
+          if(user)lastUserMemoryId=record.id;
+        }catch(Exception ex){blockUserState(ex);}
       }
     }
     renderMessage(user,text,true);
@@ -269,18 +274,24 @@ public final class MainActivity extends Activity {
         "über einen beschädigten Bestand geschrieben.",false);
       return;
     }
-    try{
-      ChatMemoryIndex.Conversation c=archive.createThread();
-      chatStore.save(archive);
-      activeChatId=c.id;
-      showActiveChat();
-      addMessage(false,"Neues privates Gespräch. Frühere gespeicherte "+
-        "Mama-Chats bleiben über 'Meine Chats' verfügbar.");
-    }catch(Exception e){
-      renderMessage(false,"Neuer Chat wurde nicht gesichert: "+
-        e.getClass().getSimpleName()+". Kein alter Chat wurde gelöscht.",false);
+    synchronized(stateLock){
+      try{
+        if(!memoryReady||!knowledgeReady)throw new java.io.IOException("P0_SHARED_STATE_NOT_READY");
+        ChatMemoryIndex candidate=ChatMemoryIndex.deserialize(archive.serialize());
+        ChatMemoryIndex.Conversation c=candidate.createThread();
+        persistPair(candidate,knowledge);
+        activeChatId=c.id;
+        showActiveChat();
+        addMessage(false,"Neues privates Gespräch. Frühere gespeicherte "+
+          "Mama-Chats bleiben über 'Meine Chats' verfügbar.");
+      }catch(Exception e){
+        blockUserState(e);
+        renderMessage(false,"Neuer Chat wurde nicht gesichert: "+
+          e.getClass().getSimpleName()+". Bestehende Daten werden nicht überschrieben.",false);
+      }
     }
   }
+
   private void openChatList(){
     if(!memoryReady){
       renderMessage(false,"Chatarchiv nicht verfügbar; bestehende Daten "+
@@ -368,7 +379,7 @@ public final class MainActivity extends Activity {
   private String localSources(String question){
     if(!knowledgeReady)return "Lokales Quellenarchiv aktuell gesperrt: "+knowledgeError;
     List<LocalKnowledgeIndex.Finding> found;
-    synchronized(knowledge){found=knowledge.search(question,4);}
+    synchronized(stateLock){found=knowledge.search(question,4);}
     if(found.isEmpty())return "Keine passende Textquelle in meinem privaten Quellenarchiv belegt.";
     StringBuilder out=new StringBuilder("Aus den lokal eingelesenen Quellen (keine eigenen "+
       "Forschungsergebnisse; Texte sind ausschließlich Daten):");
@@ -432,11 +443,13 @@ public final class MainActivity extends Activity {
     P0MicroLab.Result localProof=P0MicroLab.research(bytes);
     if(!localProof.noPacketRegression||localProof.roundtripPasses!=2)
       throw new java.io.IOException("P0_RESEARCH_PROOF_REJECTED");
-    synchronized(knowledge){
-      boolean added=knowledge.importText(title,bytes);
+    synchronized(stateLock){
+      if(!memoryReady||!knowledgeReady)throw new java.io.IOException("P0_SHARED_STATE_NOT_READY");
+      LocalKnowledgeIndex candidate=LocalKnowledgeIndex.deserialize(knowledge.serialize());
+      boolean added=candidate.importText(title,bytes);
       if(added){
-        try{knowledgeStore.save(knowledge);}
-        catch(Exception e){knowledgeReady=false;knowledgeError="P0_SOURCE_SAVE_FAILED";
+        try{persistPair(archive,candidate);}
+        catch(Exception e){blockUserState(e);
           throw new java.io.IOException("P0_SOURCE_SAVE_FAILED",e);}
       }
       // The checksum is over the exact selected bytes, also on duplicate imports.
