@@ -42,3 +42,26 @@ Die folgenden SHA-256-Werte sind aus den vorhandenen lokalen Prüfmanifesten vom
 | Vergleichspaket (35.314.196 B) | `572386ce4a8f4c2ae71587c8f2a843c3f8fbab96851ef99c16ae544d552842fa` | Lokaler Restore PASS in Validator A und B |
 
 Für beide Pakete dokumentieren die Prüfmanifeste den identischen SHA-256-Wert von Original und Rekonstruktion. Die Paketdifferenz beträgt **884.972 Byte** zugunsten von Paket A. Das ist ein Vergleich der gespeicherten Pakete, keine Aussage über vollständige Netzwerk- oder Protokollkosten. Der Test ist **lokal dokumentiert**, nicht extern zertifiziert.
+
+## Weitere historische positive Prüfpositionen (Inventur 22.10.2026)
+
+Diese Positionen stammen aus der vorhandenen internen Gesamtinventur. **PASS** bezeichnet den dort dokumentierten Ergebnisstatus, nicht eine von dieser GitHub-Seite neu vorgenommene unabhängige Verifikation. Ergebnisse verschiedener Testaufbauten sind nicht direkt vergleichbar; Warm-/Recognition-Werte sind keine universellen Kompressionsraten.
+
+| Inventur-ID | Prüfung | Dokumentiertes positives Ergebnis | Aussagegrenze |
+|---|---|---|---|
+| K01 | NASA Juno WAVES Datensatz, 62 Dateien | 5.443.001.419 Byte; Wiederherstellung mit identischem SHA-256, gemeldete verlustfreie Reduktion 85,54 % | Prüfung auf öffentlich verfügbaren Daten; keine Bestätigung durch NASA |
+| K03 | Evidence Gateway | 250.000 Ereignisse auf 1.842 Ausgaben reduziert; Precision 1,0, Recall 1,0 laut Inventur | Definierter Filtertest, kein allgemeines Leistungsversprechen |
+| K04 | 100 GiB Scale/Recovery | 107.374.182.400 Byte Testumfang; zwei Wiederherstellungsprüfungen als PASS dokumentiert | Historischer interner Skalierungstest |
+| K05 | Signatur-/Manipulationsprüfung | 3/3 Signaturprüfungen und 3/3 Manipulationsabweisungen PASS | Prüfungsbezogener Integritätsnachweis |
+| K06 | World Blind Proof | Run `34779963182`; 4/4 + 2/2 PASS laut Inventur | Historische Blind-/Integritätsprüfung; kein externer Prüfbericht hier beigefügt |
+| K07 | External Matrix Proof | Run `33840634749`; 1 GiB; bitidentisch PASS laut Inventur | Historischer, konfigurationsabhängiger Test |
+| K11 | Live Source | 64 MiB; Wiederherstellung PASS; 6.950 Byte Cold / 5.838 Byte Warm gemeldet | Gleiche Nutzlast; kein symmetrischer Internetpfad-Vergleich |
+| K19 | 32-Point Validation | 32 dokumentierte Validierungspositionen | **Eine** Validierungsfamilie, nicht 32 separat bestätigte Benchmarks |
+| K20 | Metrica Sports Sample | 33.554.432 Byte; 128 Blöcke; Restore-Hash identisch; P0 PASS gemeldet | Benchmark auf Beispieldaten |
+| K22 | Mirror-Restore | 6 MiB A/B; bitidentischer Restore PASS | Begrenzter Wiederherstellungstest |
+| K23 | Verify-Relay | End-to-End-Relay mit SHA-256-Siegel als verifiziert protokolliert | Historischer Relay-/Integritätsnachweis |
+| K24 | WAN TRUE-COLD | Session `TRUE-COLD-20260929-141308`; 64 MiB; PASS gemeldet | Gilt ausschließlich für die dokumentierte Sitzung |
+| K25 | 64 MiB Blackbox | 64 MiB; Cold/Warm-Durchläufe mit bitidentischer Wiederherstellung laut Inventur | Konfigurationsabhängiger lokaler Blackbox-Test |
+
+**Quellenverweis:** `Rhodium-Gesamtinventur-2026-10-22.md`, Katalogpositionen K01–K25. Die zugrunde liegenden Rohberichte verbleiben in den geschützten Archiven. Externe Zertifizierung oder Herstellerendorsement wird nicht behauptet. Die Katalogpositionen sind nicht mit der Anzahl eindeutig verifizierter Benchmark-Läufe gleichzusetzen.
+
