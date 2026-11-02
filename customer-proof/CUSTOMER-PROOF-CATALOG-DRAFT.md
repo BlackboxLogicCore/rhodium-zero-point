@@ -26,7 +26,7 @@ Ein Benchmark darf erst nach Abgleich mit dem Originalbericht als belegter Bestw
 ## Familien zur Bestwertzuordnung
 
 - Sagittarius: sämtliche vorhandenen Varianten **intern** gegeneinander abgleichen; je vergleichbarer Daten-/Hardwareklasse nur den besten belegten Lauf hier freigeben.
-- EPIC 9 und enwik9: vollständige Wiederherstellung von vorbereiteter Empfängererkennung und tatsächlichem Wire-Transfer unterscheiden.
+- EPIC 9: STATUS NICHT VOLLSTAENDIG VERIFIZIERT; ein historisch erwaehnter Live-Demo-PASS ist kein Nachweis fuer einen vollstaendigen End-to-End-PASS. Bis zum Abgleich der Originalberichte keine Kunden-PASS-Aussage und keine EPIC-9-Bestwertfreigabe. enwik9 separat pruefen: vollstaendige Wiederherstellung, vorbereitete Empfaengererkennung und tatsaechlichen Wire-Transfer unterscheiden.
 - Matrix / Forward-Inverse: Roundtrip und kryptografische Integrität separat ausweisen.
 - Recovery / Failover: Restore aus vorhandenen unabhängigen Daten und vollständige Rekonstruktion ohne Nutzlast strikt unterscheiden.
 - Weitere Benchmark-Familien: erst nach vollständiger Inventur und Abgleich der als etwa 60 berichteten Benchmarks eintragen; Anzahl nicht als bereits geprüft darstellen.
