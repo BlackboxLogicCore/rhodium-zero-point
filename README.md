@@ -33,6 +33,10 @@ Ein öffentlicher Funktionsnachweis und ein geschützter Verwaltungsbereich sind
 
 Technische Leistungswerte gelten ausschließlich für den jeweils bezeichneten Testaufbau und stellen keine allgemeine Garantie für andere Systeme oder Anwendungsfälle dar.
 
+## Kontrollierte Kundentests
+
+Für individuelle Pilotkunden gilt das [Zugangs- und Abnahmeprotokoll](CUSTOMER-PILOT-ACCESS.md). Historische Nachweise sind öffentlich einsehbar; ein kundenspezifischer Live-Zugang wird erst nach erfolgreicher technischer Abnahme freigegeben. Es gibt keinen ungesicherten öffentlichen Selbsttest.
+
 ## Kontakt
 
 Unternehmensanfragen und Pilotprojekte werden individuell geprüft und schriftlich vereinbart.
