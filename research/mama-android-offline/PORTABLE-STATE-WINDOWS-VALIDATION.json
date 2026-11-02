@@ -1,0 +1,45 @@
+{
+  "schema": "RHODIUM_PORTABLE_STATE_CONTROLLED_FIXTURE_V1",
+  "status": "PASS_DATA_ARCHIVE_CONTROLLED_FIXTURE",
+  "results": [
+    {
+      "kind": "JAVA_BEHAVIOR_FIXTURES",
+      "elapsed_ms": 3062,
+      "exit_code": 0,
+      "output": "PASS 17/17 CONTROLLED_FIXTURES_ONLY"
+    },
+    {
+      "kind": "INDEPENDENT_NODE_FIXTURE",
+      "elapsed_ms": 207,
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS_INDEPENDENT_CONTROLLED_FIXTURE\",\"chat_sha256\":\"aba2aa5e89c68abd2df930516f76f307c75285b7425114286c5d3ed603f8b30f\",\"knowledge_sha256\":\"7dcfcd229c715232241754627f83338e250c52409827e729d283fca75abfad03\",\"archive_sha256\":\"86ca7d135dac16824cd1de87fe48c7971f626a0eb18a699dc1267921c13e330d\",\"android_acceptance\":false}"
+    },
+    {
+      "kind": "FRESH_JAVA_RESTORE_1",
+      "elapsed_ms": 480,
+      "exit_code": 0,
+      "output": "PASS_CONTROLLED_RESTORE chat_sha256=aba2aa5e89c68abd2df930516f76f307c75285b7425114286c5d3ed603f8b30f knowledge_sha256=7dcfcd229c715232241754627f83338e250c52409827e729d283fca75abfad03"
+    },
+    {
+      "kind": "FRESH_JAVA_RESTORE_2",
+      "elapsed_ms": 328,
+      "exit_code": 0,
+      "output": "PASS_CONTROLLED_RESTORE chat_sha256=aba2aa5e89c68abd2df930516f76f307c75285b7425114286c5d3ed603f8b30f knowledge_sha256=7dcfcd229c715232241754627f83338e250c52409827e729d283fca75abfad03"
+    }
+  ],
+  "jar_sha256": "0ba13a6f63e968b8476bd822026fe9fd5ca9d007af50d85015d95fde1b7567ba",
+  "archive_sha256": "86ca7d135dac16824cd1de87fe48c7971f626a0eb18a699dc1267921c13e330d",
+  "restored_sha256": {
+    "chat.bin": "aba2aa5e89c68abd2df930516f76f307c75285b7425114286c5d3ed603f8b30f",
+    "knowledge.bin": "7dcfcd229c715232241754627f83338e250c52409827e729d283fca75abfad03"
+  },
+  "byte_identical_restores": 2,
+  "data_scope": "PUBLIC_CONTROLLED_CHAT_AND_KNOWLEDGE_FIXTURES",
+  "apk_build": false,
+  "android_device_acceptance": false,
+  "real_owner_data_used": false,
+  "current_app_storage_changed": false,
+  "full_mama_restore": false,
+  "dialogue_ai": false
+}
+

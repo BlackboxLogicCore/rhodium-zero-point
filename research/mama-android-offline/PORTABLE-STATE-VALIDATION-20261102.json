@@ -1,0 +1,41 @@
+{
+  "schema": "RHODIUM_PORTABLE_STATE_COMPONENT_V1",
+  "base_commit": "10265ecba3ac0245ff4b2b1f1cde0962ca149a3d",
+  "scope": "CONTROLLED_PUBLIC_USER_STATE_FIXTURES_ONLY",
+  "existing_baseline": {
+    "command_router": 33,
+    "chat_memory": 42,
+    "knowledge": 37,
+    "micro_lab": 138,
+    "all_passed": true
+  },
+  "portable_behavior_checks": {
+    "local_passed": 17,
+    "windows_passed": 17
+  },
+  "local_fresh_process_restores": 2,
+  "windows_fresh_process_restores": 2,
+  "independent_node_validation": {
+    "local": true,
+    "windows": true
+  },
+  "jar_sha256": "0ba13a6f63e968b8476bd822026fe9fd5ca9d007af50d85015d95fde1b7567ba",
+  "fixture_package_sha256": "6b59c353bd0f6bfed8d379ae9dd9dad6c75bfca3f763e3a91e79e0380aa68dc6",
+  "archive_sha256": "86ca7d135dac16824cd1de87fe48c7971f626a0eb18a699dc1267921c13e330d",
+  "restored_sha256": {
+    "chat.bin": "aba2aa5e89c68abd2df930516f76f307c75285b7425114286c5d3ed603f8b30f",
+    "knowledge.bin": "7dcfcd229c715232241754627f83338e250c52409827e729d283fca75abfad03"
+  },
+  "windows_jre": "Eclipse Adoptium 17.0.20.101",
+  "windows_root": "D:\\Rhodium-Tests\\RHODIUM-PORTABLE-STATE-20261102\\verified-fixture",
+  "android_adb": "NO_AUTHORIZED_DEVICE_VISIBLE",
+  "android_sdk_local": "NOT_FOUND_IN_TARGETED_EXISTING_LOCATIONS",
+  "apk_build": false,
+  "app_ui_integration": false,
+  "active_owner_data_changed": false,
+  "full_mama_backup_or_dialogue_ai": false,
+  "workerbox_changed": false,
+  "personal_owner_key_created": false,
+  "signature": "UNSIGNED"
+}
+

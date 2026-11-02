@@ -1,0 +1,65 @@
+[
+  {
+    "command": [
+      "java",
+      "-m"
+    ],
+    "elapsed_ms": 1112
+  },
+  {
+    "command": [
+      "java",
+      "-cp"
+    ],
+    "elapsed_ms": 72
+  },
+  {
+    "command": [
+      "java",
+      "-cp"
+    ],
+    "elapsed_ms": 126
+  },
+  {
+    "command": [
+      "java",
+      "-cp"
+    ],
+    "elapsed_ms": 103
+  },
+  {
+    "command": [
+      "java",
+      "-cp"
+    ],
+    "elapsed_ms": 220
+  },
+  {
+    "command": [
+      "java",
+      "-cp"
+    ],
+    "elapsed_ms": 1302
+  },
+  {
+    "command": [
+      "node",
+      "research/mama-android-offline/verify-portable-state-fixture.js"
+    ],
+    "elapsed_ms": 194
+  },
+  {
+    "command": [
+      "java",
+      "-cp"
+    ],
+    "elapsed_ms": 378
+  },
+  {
+    "command": [
+      "java",
+      "-cp"
+    ],
+    "elapsed_ms": 364
+  }
+]

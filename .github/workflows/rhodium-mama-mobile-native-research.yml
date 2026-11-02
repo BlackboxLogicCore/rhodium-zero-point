@@ -51,6 +51,19 @@ jobs:
           mkdir -p /tmp/rhodium-mama-p0
           javac -d /tmp/rhodium-mama-p0 app/src/main/java/de/rhodiumgermany/mamamobile/P0MicroLab.java app/src/test/java/de/rhodiumgermany/mamamobile/P0MicroLabSelfTest.java
           java -cp /tmp/rhodium-mama-p0 de.rhodiumgermany.mamamobile.P0MicroLabSelfTest
+      - name: Test portable encrypted user-state archive with independent fixture oracle
+        working-directory: research/mama-android-offline
+        run: |
+          mkdir -p /tmp/rhodium-mama-portable
+          javac -d /tmp/rhodium-mama-portable app/src/main/java/de/rhodiumgermany/mamamobile/ChatMemoryIndex.java app/src/main/java/de/rhodiumgermany/mamamobile/LocalKnowledgeIndex.java app/src/main/java/de/rhodiumgermany/mamamobile/PortableStateArchive.java app/src/test/java/de/rhodiumgermany/mamamobile/PortableStateArchiveSelfTest.java
+          java -cp /tmp/rhodium-mama-portable de.rhodiumgermany.mamamobile.PortableStateArchiveSelfTest write /tmp/rhodium-portable-fixture
+          node verify-portable-state-fixture.js /tmp/rhodium-portable-fixture
+          java -cp /tmp/rhodium-mama-portable de.rhodiumgermany.mamamobile.PortableStateArchiveSelfTest restore /tmp/rhodium-portable-fixture /tmp/rhodium-portable-restore-1
+          java -cp /tmp/rhodium-mama-portable de.rhodiumgermany.mamamobile.PortableStateArchiveSelfTest restore /tmp/rhodium-portable-fixture /tmp/rhodium-portable-restore-2
+          cmp /tmp/rhodium-portable-fixture/chat.bin /tmp/rhodium-portable-restore-1/chat.bin
+          cmp /tmp/rhodium-portable-fixture/chat.bin /tmp/rhodium-portable-restore-2/chat.bin
+          cmp /tmp/rhodium-portable-fixture/knowledge.bin /tmp/rhodium-portable-restore-1/knowledge.bin
+          cmp /tmp/rhodium-portable-fixture/knowledge.bin /tmp/rhodium-portable-restore-2/knowledge.bin
       - name: Check no outbound Android network access
         working-directory: research/mama-android-offline
         run: |
@@ -78,3 +91,4 @@ jobs:
           path: ${{ runner.temp }}/rhodium-android-signing/apksigner.jar
           if-no-files-found: error
           retention-days: 2
+
