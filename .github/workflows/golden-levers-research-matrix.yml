@@ -1,0 +1,27 @@
+name: PRIVATE Golden Levers Research Matrix
+on:
+  push:
+    paths:
+      - 'benchmarks/rhodium_golden_levers_matrix.py'
+      - '.github/workflows/golden-levers-research-matrix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run isolated research matrix (not BOSS)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 benchmarks/rhodium_golden_levers_matrix.py | tee golden-levers-output.log
+      - name: Preserve research output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-levers-research-output
+          path: golden-levers-output.log
+          retention-days: 30
