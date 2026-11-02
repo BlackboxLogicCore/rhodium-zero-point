@@ -1,0 +1,56 @@
+{
+  "schema": "RHODIUM_REPORT_PLAN_VALIDATION_V1",
+  "python": "3.12.14",
+  "node": "v24.22.1",
+  "runs": [
+    {
+      "suite": "master_slice_and_report_plan",
+      "tests": 29,
+      "passed": 29,
+      "exit_code": 0,
+      "elapsed_ms": 660,
+      "scope": "CONTROLLED_FIXTURES"
+    },
+    {
+      "suite": "master_slice_and_report_plan",
+      "tests": 29,
+      "passed": 29,
+      "exit_code": 0,
+      "elapsed_ms": 746,
+      "scope": "CONTROLLED_FIXTURES"
+    }
+  ],
+  "source_sha256": {
+    "report_plan.py": "89357a647948e8c88c016d74ba7ddf4c6545e3aa66f65d8f2fb2cd28f1e865a1",
+    "verify_report_plan.js": "7b4a5561d122f71f7eee2975b2c0ef95c6de71dc9429bef3de242bb981bc9835",
+    "test_report_plan.py": "1b0dfcec5f538dd75498e02aded703e8c5add55ea1eb2500aaccb3f202a6abfa",
+    "README.md": "75c4545c3adcb62e1ec478ae93ac1cd9aac16b495b75c2b274b845e833e68add"
+  },
+  "source_archive_sha256": "55ecdf77a2fd6c07b0944152f3ceebab47b5ccc8d604e376f4e0101d6ebb62f6",
+  "real_register_run": {
+    "reports": 711,
+    "cold_rows": 581,
+    "exact_cold_links": 581,
+    "historical_best_claims": 25,
+    "originals_read": 0,
+    "fresh_best_ever": 0,
+    "first_elapsed_ms": 712,
+    "second_elapsed_ms": 691,
+    "root_sha256": "6543f4020727901ed3cea96ad668c7b4f0c711963589d09f80ca52405937675c"
+  },
+  "windows_installation": "NOT_EXECUTED_HOST_OFFLINE",
+  "scope": "READ_PLAN_AND_PLAN_CHAIN_ONLY",
+  "independent_plan_verification": {
+    "implementation": "Node fs/crypto",
+    "runs": 2,
+    "status": "PASS_PLAN_HASH_CHAIN_ONLY",
+    "originals_read": 0
+  },
+  "real_plan_byte_comparison": {
+    "files": 720,
+    "status": "PASS",
+    "excluded": [
+      "PLAN-RECEIPT.json"
+    ]
+  }
+}

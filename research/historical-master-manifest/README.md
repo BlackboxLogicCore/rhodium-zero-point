@@ -40,3 +40,33 @@ Der erwartete Root-Hash ist ein Integritaetsanker, kein geheimer Zugangsschluess
 Weitere nachweisbar zugehoerige Originalregister und die 89 Wurzeln der Inventur vom 22.10. einbeziehen; alte Namen und Archive mit ihren Mitgliedern zuordnen; Hardware-/Daten-/Cold-Warm-/Wire-Kontext pro Messung aus Originalberichten verknuepfen; vergleichbare Best-Ever-Werte ermitteln; unvollstaendige Ketten als Indizien korrelieren; moegliche kombinierte Endruns in isolierter Umgebung ausfuehren. Nichts davon wird durch diesen ersten Baustein als erledigt ausgegeben.
 
 Die Android-Installation, echte Offline-/Ausfalltests auf Handy und Tablet, eine vollstaendige dialogfaehige Mama und die persoenliche Schluesseluebergabe sind separate noch abzunehmende Aufgaben.
+
+## Erweiterung: historischer Bericht-Leseplan
+
+`report_plan.py` liest ausschliesslich drei benannte CSV-Mitglieder und deren
+Pruefsummenliste aus einem per SHA-256 fixierten Inventurpaket. Es extrahiert
+oder startet keine archivierten Programme und oeffnet keine Bericht-Originale.
+Die Registerzeilen bleiben unveraendert in hashgebundenen Untermanifesten erhalten.
+Cold-/Warm-Zeilen werden nur bei identischer ID, Originalpfad und Bericht-SHA
+verknuepft. Konflikte und nicht zugeordnete Zeilen bleiben separat sichtbar.
+Relative, Netzwerk- und geschuetzte Ziele gelangen nicht in den Lese-Seed.
+
+Ausgabe: `TARGETED-REPORT-SEED.json` fuer einen spaeteren echten Originalprueflauf
+mit `master_slice.py`, `links/`, originale CSV-Bytes unter `registers/`,
+historische Bestwert-Angaben ohne neue Rangfolge, kanonische `REPORT-PLAN-ROOT.json`
+und ein privater Public-Safe-Entwurf. Der unabhaengige Node-Pruefer liest nur
+diese Plan-Dateien. Sein PASS ist ausdruecklich **PASS_PLAN_HASH_CHAIN_ONLY**.
+Eine Bytepruefung der Originalberichte sowie Hardware-/Zeit-/vollstaendige
+Wire-Zuordnung bleiben offen. Kein alter Bestwert wird als frisch bestaetigt
+ausgegeben. Die bisherigen Original-Slice-Programme bleiben unveraendert.
+
+```text
+python -B report_plan.py --archive INVENTUR.zip --expected-archive-sha256 ERWARTETER_ARCHIV_SHA256 --output NEUER_PLANORDNER
+node verify_report_plan.js NEUER_PLANORDNER/REPORT-PLAN-ROOT.json ERWARTETER_PLAN_ROOT_SHA256
+python -B -m unittest discover -s . -p "test_*.py" -v
+```
+
+Die echten Windows-Originalprueflaufe des ersten 2369er-Slices sind separat auf
+dem Geraet belegt. Sie werden durch diesen offline erstellten Leseplan weder
+wiederholt noch ersetzt. Bei dessen Erstellung ist kein Windows- oder
+Android-Funktionsnachweis hinzugekommen.

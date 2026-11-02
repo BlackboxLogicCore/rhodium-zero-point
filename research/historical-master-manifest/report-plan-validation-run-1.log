@@ -1,0 +1,34 @@
+test_canonical_bytes_have_hand_checked_order_and_unicode (test_master_slice.MasterSliceTests.test_canonical_bytes_have_hand_checked_order_and_unicode) ... ok
+test_duplicate_json_keys_in_seed_are_rejected (test_master_slice.MasterSliceTests.test_duplicate_json_keys_in_seed_are_rejected) ... ok
+test_duplicate_paths_are_referenced_without_deletion (test_master_slice.MasterSliceTests.test_duplicate_paths_are_referenced_without_deletion) ... ok
+test_existing_output_is_not_overwritten (test_master_slice.MasterSliceTests.test_existing_output_is_not_overwritten) ... ok
+test_historical_fail_and_cancelled_are_never_promoted (test_master_slice.MasterSliceTests.test_historical_fail_and_cancelled_are_never_promoted) ... ok
+test_historical_unicode_path_is_preserved (test_master_slice.MasterSliceTests.test_historical_unicode_path_is_preserved) ... ok
+test_independent_node_verifier_accepts_real_chain (test_master_slice.MasterSliceTests.test_independent_node_verifier_accepts_real_chain) ... ok
+test_independent_node_verifier_detects_modified_child (test_master_slice.MasterSliceTests.test_independent_node_verifier_detects_modified_child) ... ok
+test_matching_changed_missing_and_secret_are_distinct (test_master_slice.MasterSliceTests.test_matching_changed_missing_and_secret_are_distinct) ... ok
+test_public_extract_omits_internal_paths_and_secret (test_master_slice.MasterSliceTests.test_public_extract_omits_internal_paths_and_secret) ... ok
+test_relative_original_path_is_rejected (test_master_slice.MasterSliceTests.test_relative_original_path_is_rejected) ... ok
+test_root_checksum_is_of_exact_file_bytes (test_master_slice.MasterSliceTests.test_root_checksum_is_of_exact_file_bytes) ... ok
+test_same_source_snapshot_has_same_root (test_master_slice.MasterSliceTests.test_same_source_snapshot_has_same_root) ... ok
+test_scope_unsigned_and_no_new_test_are_explicit (test_master_slice.MasterSliceTests.test_scope_unsigned_and_no_new_test_are_explicit) ... ok
+test_secret_is_not_opened (test_master_slice.MasterSliceTests.test_secret_is_not_opened) ... ok
+test_unstable_original_is_not_counted_as_match (test_master_slice.MasterSliceTests.test_unstable_original_is_not_counted_as_match) ... ok
+test_verifier_refuses_original_replaced_by_symlink (test_master_slice.MasterSliceTests.test_verifier_refuses_original_replaced_by_symlink) ... ok
+test_bad_archive_anchor_is_rejected_before_output (test_report_plan.ReportPlanTests.test_bad_archive_anchor_is_rejected_before_output) ... ok
+test_cold_join_requires_hash_and_path_not_only_same_id (test_report_plan.ReportPlanTests.test_cold_join_requires_hash_and_path_not_only_same_id) ... ok
+test_duplicate_report_id_is_rejected (test_report_plan.ReportPlanTests.test_duplicate_report_id_is_rejected) ... ok
+test_existing_output_is_not_changed (test_report_plan.ReportPlanTests.test_existing_output_is_not_changed) ... ok
+test_fail_and_context_are_preserved_without_original_read_claim (test_report_plan.ReportPlanTests.test_fail_and_context_are_preserved_without_original_read_claim) ... ok
+test_independent_node_accepts_plan_without_claiming_original_verification (test_report_plan.ReportPlanTests.test_independent_node_accepts_plan_without_claiming_original_verification) ... ok
+test_independent_node_rejects_modified_context_child (test_report_plan.ReportPlanTests.test_independent_node_rejects_modified_context_child) ... ok
+test_invalid_hash_is_not_silently_unpinned (test_report_plan.ReportPlanTests.test_invalid_hash_is_not_silently_unpinned) ... ok
+test_member_corruption_is_rejected (test_report_plan.ReportPlanTests.test_member_corruption_is_rejected) ... ok
+test_network_and_secret_targets_are_never_in_read_seed (test_report_plan.ReportPlanTests.test_network_and_secret_targets_are_never_in_read_seed) ... ok
+test_same_archive_produces_identical_chain_and_private_public_extract (test_report_plan.ReportPlanTests.test_same_archive_produces_identical_chain_and_private_public_extract) ... ok
+test_unreferenced_cold_row_is_retained_as_unresolved (test_report_plan.ReportPlanTests.test_unreferenced_cold_row_is_retained_as_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.596s
+
+OK
