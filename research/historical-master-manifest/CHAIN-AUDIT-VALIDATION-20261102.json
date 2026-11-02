@@ -1,0 +1,70 @@
+{
+  "schema": "RHODIUM_CHAIN_AUDIT_VALIDATION_V1_1",
+  "local_fixture_runs": [
+    {
+      "passed": 38,
+      "failed": 0,
+      "elapsed_ms": 757,
+      "scope": "CONTROLLED_FIXTURES"
+    },
+    {
+      "passed": 38,
+      "failed": 0,
+      "elapsed_ms": 766,
+      "scope": "CONTROLLED_FIXTURES"
+    }
+  ],
+  "windows_fixture_run": {
+    "passed": 38,
+    "failed": 0,
+    "elapsed_ms": 2128
+  },
+  "source_sha256": {
+    "chain_audit.py": "f67dfef97a9e50ce5d67b19e17646307eaa8535b8f4b49a3bdf98b4067124a05",
+    "test_chain_audit.py": "2eeb0ff85d412b0dfffda242d7caaf8d5224220334e3d4f342e4e0634c82d1f3"
+  },
+  "dependency_master_slice_sha256": "52b02071212c0cfd73969d2bcd544629648fda723ab0687e94ff32944188ea4d",
+  "real_audit": {
+    "runs_ms": [
+      7314,
+      8239
+    ],
+    "root_sha256": "2c039ea8354a268b14e2a8d64fa3108009afda23e6a8b3dc22b8a7a6c0a8617d",
+    "parents": {
+      "PARENT_HASH_MATCHED": 708,
+      "PARENT_INVALID_JSON": 2,
+      "SKIPPED_NONMATCH_UPSTREAM": 1
+    },
+    "phases": {
+      "CONSISTENT_HISTORICAL_COUNTERS": 1116,
+      "INCOMPLETE": 46
+    },
+    "restore_metadata": {
+      "PRESENT_FILE": 1008,
+      "MISSING": 148,
+      "NO_REFERENCE": 6
+    },
+    "byte_identical_output_files": 715,
+    "receipt_excluded": true,
+    "child_snapshot": {
+      "objects": 3348,
+      "counts": {
+        "MATCH": 3348
+      },
+      "builder_ms": 22859,
+      "root_sha256": "81cb8c8edb225d3bf57d4f32b40514f5970b90e1ccd74e22bb06935d67d53da0",
+      "independent_node_status": "PASS_HASH_CHAIN_ONLY",
+      "independent_node_ms": 2735
+    },
+    "snapshot_seed_sha256": "9894ed04a33744487be713628cfae8f66762662b65c8059289e337be65f3e026",
+    "snapshot_pin_scope": "CURRENT_AUDIT_PINS_NOT_HISTORICAL_BASELINE"
+  },
+  "scope_limits": [
+    "Historical counter correlation is not an executed endrun",
+    "Application counters exclude lower-layer wire overhead",
+    "Restore existence is metadata only",
+    "No device acceptance or Worker release"
+  ],
+  "initial_version_note": "V1 retained; its six EXCLUDED_SECRET_OR_NONLOCAL restore entries were null references. V1.1 explicitly labels NO_REFERENCE; counters and child seed unchanged."
+}
+

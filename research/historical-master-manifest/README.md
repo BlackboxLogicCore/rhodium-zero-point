@@ -70,3 +70,32 @@ Die echten Windows-Originalprueflaufe des ersten 2369er-Slices sind separat auf
 dem Geraet belegt. Sie werden durch diesen offline erstellten Leseplan weder
 wiederholt noch ersetzt. Bei dessen Erstellung ist kein Windows- oder
 Android-Funktionsnachweis hinzugekommen.
+
+## Erweiterung: originale Berichtsketten
+
+`chain_audit.py` folgt ausschliesslich den Cold-/Warm-Sender-, Empfaenger- und
+Proxy-Berichtsreferenzen von hashgebundenen, passenden Originalberichten eines
+vorhandenen Teilmanifests. Es prueft Parent- und Untermanifesthashes, liest die
+Bericht-JSONs stabil und erhaelt fehlende, geaenderte oder unlesbare Positionen.
+Quellprogramme und Engines werden nie gestartet. Restore-Dateien werden nur
+auf Existenz und Dateityp geprueft, ihre Nutzdaten werden nicht gelesen.
+
+Bei zueinander passenden Rollen, Sessions und Vorwaerts-/Rueckzaehlern wird die
+Summe beider Richtungen einmal gebildet. Sender-, Receiver- und Proxy-Zaehler
+duerfen nicht dreifach addiert werden. Das Ergebnis heisst
+`CONSISTENT_HISTORICAL_COUNTERS`, niemals frischer Endrun-PASS. Diese
+Anwendungszaehler enthalten keinen Nachweis des TCP/IP- oder sonstigen
+unteren Protokoll-Overheads. Historische Hardware und Best-Ever-Rangfolge
+bleiben separat zuzuordnen. Zeiten werden als berichtete Dezimalstrings erhalten.
+
+`CHAIN-CHILD-SEED.json` fixiert aktuell gelesene Berichte fuer einen zweiten
+Originallesevorgang und den unabhaengigen Node-Pruefer. Die Pins stammen
+aus dem aktuellen lesenden Audit, **nicht aus einem alten Register**; diese
+Herkunft steht ausdruecklich im Seed. Das Audit bindet seinen Quelltext und
+das vorgelagerte Root-Manifest ein. Ein bestehender Ausgabeordner wird abgelehnt.
+
+```text
+python -B chain_audit.py --root UPSTREAM_ROOT --expected-root UPSTREAM_SHA --output NEUER_AUDITORDNER
+python -B master_slice.py --index NEUER_AUDITORDNER/CHAIN-CHILD-SEED.json --output NEUER_CHILD_SNAPSHOT
+node verify_master_slice.js NEUER_CHILD_SNAPSHOT/MASTER-MANIFEST.partial.json CHILD_ROOT_SHA
+```
