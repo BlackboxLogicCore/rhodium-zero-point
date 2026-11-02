@@ -1,0 +1,23 @@
+{
+  "scope": "ISOLATED_USER_STATE_COMPONENT_NOT_DEVICE_ACCEPTANCE",
+  "parent_remote_commit": "ea86dd022c5f3bde916d72658090027ce6391eec",
+  "tdd_red_observed": [
+    "missing shared repository assertion",
+    "missing recoverMissing method"
+  ],
+  "source_sha256": {
+    "app/src/main/java/de/rhodiumgermany/mamamobile/AtomicUserStateRepository.java": "a301ed6d24e595f9178cf3b7c259be2b5f70a76959c624b495cac24fc8c08555",
+    "app/src/test/java/de/rhodiumgermany/mamamobile/AtomicUserStateRepositorySelfTest.java": "ba375067b0bd4166af0a01e6701f18e56bcffebb90df33b20d86f1bb70203b17",
+    "verify-atomic-state-fixture.js": "3236e6f04a558ecd71a8011ceb8f75b3fa7cc76845d96120e36b1216ac3ade39",
+    "run-atomic-state-fixture.py": "278f910129d0f7fe2f954f087ec9e70fc6fa0be77a90ec8dbf4776fabae9a836",
+    "ATOMIC-STATE-README.md": "4f3a37315c0e09ed88027a47035c122199f736acd7891bcc4dbe275cd1a2f6d9"
+  },
+  "local_log": "ATOMIC-STATE-LOCAL-VALIDATION.json",
+  "windows_log": "ATOMIC-STATE-WINDOWS-VALIDATION.json",
+  "tests": 35,
+  "android_integrated": false,
+  "power_loss_tested": false,
+  "owner_data_used": false,
+  "whole_box_restore": false,
+  "next_step": "Integrate all MainActivity saves through shared repository after lossless legacy backup; then document-picker archive UI and real device tests"
+}

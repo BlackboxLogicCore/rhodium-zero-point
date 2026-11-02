@@ -1,0 +1,49 @@
+[
+  {
+    "test": "CommandRouter",
+    "ms": 122,
+    "exit": 0,
+    "stdout": "RHODIUM_MAMA_CHAT_ROUTER_PASS=33/33\n",
+    "stderr": ""
+  },
+  {
+    "test": "ChatMemoryIndex",
+    "ms": 165,
+    "exit": 0,
+    "stdout": "RHODIUM_PRIVATE_CROSS_CHAT_MEMORY_PASS=42/42\n",
+    "stderr": ""
+  },
+  {
+    "test": "LocalKnowledgeIndex",
+    "ms": 139,
+    "exit": 0,
+    "stdout": "RHODIUM_MAMA_PRIVATE_KNOWLEDGE_PASS=37/37\n",
+    "stderr": ""
+  },
+  {
+    "test": "P0MicroLab",
+    "ms": 369,
+    "exit": 0,
+    "stdout": "RHODIUM_MAMA_P0_MICROLAB_PASS=138/138\n",
+    "stderr": ""
+  },
+  {
+    "test": "PortableStateArchive",
+    "ms": 2078,
+    "exit": 0,
+    "stdout": "PASS 17/17 CONTROLLED_FIXTURES_ONLY\n",
+    "stderr": ""
+  },
+  {
+    "test": "AtomicUserStateRepository",
+    "ms": 2319,
+    "exit": 0,
+    "stdout": "PASS_FRESH_JVM_PAIR\nPASS_FRESH_JVM_PAIR\nPASS_PROCESS_WRITER\nEXPECTED_STALE_WRITER\nPASS 35/35 REAL_FILESYSTEM_CONTROLLED_FIXTURES_ONLY root=/tmp/rhodium-pair-fixture-10688131742419321881\n",
+    "stderr": ""
+  },
+  {
+    "test": "IndependentNodePair",
+    "exit": 0,
+    "stdout": "{\"scope\":\"CONTROLLED_FIXTURE_ONLY\",\"result\":\"PASS_PAIR_CHECKSUM_AND_BYTES\",\"chat_sha256\":\"bb6149c60e426460a70ae0a3ad6f474d3e40610d8adab5e6c3dc8eff5d8db16b\",\"knowledge_sha256\":\"11564f2bb6405fe0203a7ff91876ed90b4521a632b828066be5d59f201f8f7a8\",\"pair_sha256\":\"f0f83d27c54273ba803d40c37b4162a1e396a882dca58b0bfebb980599dde8df\"}\n"
+  }
+]

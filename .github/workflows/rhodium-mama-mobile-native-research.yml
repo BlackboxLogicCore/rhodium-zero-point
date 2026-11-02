@@ -64,6 +64,12 @@ jobs:
           cmp /tmp/rhodium-portable-fixture/chat.bin /tmp/rhodium-portable-restore-2/chat.bin
           cmp /tmp/rhodium-portable-fixture/knowledge.bin /tmp/rhodium-portable-restore-1/knowledge.bin
           cmp /tmp/rhodium-portable-fixture/knowledge.bin /tmp/rhodium-portable-restore-2/knowledge.bin
+      - name: Test shared atomic user-state repository on real temporary filesystem
+        working-directory: research/mama-android-offline
+        run: |
+          mkdir -p /tmp/rhodium-mama-pair
+          javac -d /tmp/rhodium-mama-pair app/src/main/java/de/rhodiumgermany/mamamobile/ChatMemoryIndex.java app/src/main/java/de/rhodiumgermany/mamamobile/LocalKnowledgeIndex.java app/src/main/java/de/rhodiumgermany/mamamobile/PortableStateArchive.java app/src/main/java/de/rhodiumgermany/mamamobile/AtomicUserStateRepository.java app/src/test/java/de/rhodiumgermany/mamamobile/AtomicUserStateRepositorySelfTest.java
+          java -cp /tmp/rhodium-mama-pair de.rhodiumgermany.mamamobile.AtomicUserStateRepositorySelfTest
       - name: Check no outbound Android network access
         working-directory: research/mama-android-offline
         run: |
