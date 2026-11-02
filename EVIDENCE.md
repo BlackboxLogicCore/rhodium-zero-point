@@ -11,6 +11,18 @@ Dieses Register enthält ausschließlich positiv dokumentierte Prüfungen mit kl
 - Geltungsbereich: lokaler Replay unter den dokumentierten Bedingungen. Der Vergleich der Nutzlastgrößen ist kein Nachweis der gesamten Übertragungskosten.
 - Interne Belegreferenzen: `13_LOKALER_DOPPEL_REPLAY` und `14_LOKALER_DOPPEL_REPLAY_BASELINE`, jeweils mit SHA-256-Manifest, laut `15_ABSCHLUSS_STATUS_20261012.txt`.
 
+## Weitere dokumentierte Benchmark-Familien (historische Best-Evidence)
+
+Die folgenden positiven Resultate sind in der vorhandenen Rhodium-Gesamtinventur und der Kunden-Evidence-Dokumentation mit Run-IDs erfasst. Sie sind **historische interne Ergebnisnachweise**, keine hier neu ausgeführten Tests oder unabhängig zertifizierten Messungen. Die Angaben zu kleinen Übertragungswerten beziehen sich auf den jeweiligen Warm-/Recognition-Testaufbau und dürfen nicht als universelle verlustfreie Kompression beliebiger Daten verstanden werden.
+
+| Benchmark-Familie | Referenzumfang | Dokumentiertes Ergebnis | Nachweisreferenz |
+|---|---:|---|---|
+| Fingerprint Recognition 32 (32 Worker) | 1.000.000.000 Byte | 81.481 Byte Warm-Recognition-Wert; SHA-256 match; bitidentisch gemeldet | Run `36869981648` |
+| Foreign Recognition 32 (32 Worker) | 134.728.520 Byte | 11.354 Byte Recognition-Wert; SHA-256 match; bitidentisch gemeldet | Run `36869283513` |
+| Fingerprint Pure One-File | 1.048.576 Byte | 7.151 Byte Ergebnis; Restore-SHA-256 identisch; ca. 62 ms Restore | Run `36993722643` |
+
+Die beiden 32-Worker-Familien sind **zwei Testfamilien mit je 32 Workern**, nicht automatisch 64 unabhängig abgenommene Benchmarks. Der historische Quellenbezug ist `Rhodium-Gesamtinventur-2026-10-22.md` sowie `Rhodium_Germany_Kunden_Evidence_Praesentation_V1.pptx`. Die Rohprotokolle und der vollständige Empfängerzustand sind nicht Bestandteil dieser öffentlichen Kurzfassung.
+
 ## Dokumentations- und Prüfstatus
 
 Der lokale Registerstand vom 12.10.2026 enthält 10.083 Berichtseinträge, 8.308 eindeutige Berichtsdatei-SHA-256 und 1.737 Testgruppen. Diese Zahlen sind **keine** Zahl unabhängig bestätigter Benchmarks. Insbesondere werden 1.438 nur als PASS gemeldete Gruppen nicht pauschal als verifiziert veröffentlicht.
