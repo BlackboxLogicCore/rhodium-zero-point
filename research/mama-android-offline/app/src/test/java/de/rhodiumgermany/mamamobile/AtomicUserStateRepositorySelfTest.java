@@ -92,13 +92,16 @@ public final class AtomicUserStateRepositorySelfTest {
     Files.delete(competing.resolve("active-state.bin"));byte[] preserved=Files.readAllBytes(competing.resolve("previous-state.bin"));
     rejects("partial initialization not reset",()->call(cr,"initialize",new Class<?>[]{byte[].class,byte[].class},c,k));
     ok("partial previous state retained",Arrays.equals(preserved,Files.readAllBytes(competing.resolve("previous-state.bin"))));
+    ok("recovery preview pins previous pair",id(ci).equals(call(cr,"missingRecoveryDigest",new Class<?>[0])));
     rejects("recovery requires exact previous digest",()->call(cr,"recoverMissing",new Class<?>[]{String.class},"wrong"));
     call(cr,"recoverMissing",new Class<?>[]{String.class},id(ci));
     ok("explicit recovery restores whole previous pair",id(load(cr)).equals(id(ci)));
+    rejects("recovery preview refuses existing active state",()->call(cr,"missingRecoveryDigest",new Class<?>[0]));
     rejects("recovery cannot replace an existing active state",()->call(cr,"recoverMissing",new Class<?>[]{String.class},id(ci)));
     byte[] prior=Files.readAllBytes(root.resolve("previous-state.bin"));
     Files.write(root.resolve("active-state.bin"),new byte[]{1,2,3});
     rejects("torn active rejected without reset",()->load(r));
+    rejects("recovery preview refuses corrupt active state",()->call(r,"missingRecoveryDigest",new Class<?>[0]));
     rejects("corrupt active not overwritten",()->replace(r,id(second),c,k));
     ok("previous retained after corruption",Arrays.equals(prior,Files.readAllBytes(root.resolve("previous-state.bin"))));
     ok("corrupt original retained",Files.size(root.resolve("active-state.bin"))==3);

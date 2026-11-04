@@ -111,6 +111,14 @@ public final class AtomicUserStateRepository {
   public Snapshot rollback(String expected)throws IOException{
     return locked(()->{byte[] prior=read("previous-state.bin");if(prior==null)throw new IOException("STATE_PREVIOUS_ABSENT");return replaceLocked(expected,decode(prior));});
   }
+  public String missingRecoveryDigest()throws IOException{
+    return locked(()->{
+      if(read("active-state.bin")!=null)throw new IOException("STATE_ACTIVE_PRESENT");
+      byte[] prior=read("previous-state.bin");
+      if(prior==null)throw new IOException("STATE_PREVIOUS_ABSENT");
+      return decode(prior).digest();
+    });
+  }
   /** Explicit interrupted-initialization recovery; never replaces an existing/corrupt active file.
    * Digest identifies bytes, not identity/authorization. Caller controls access to this API.
    */

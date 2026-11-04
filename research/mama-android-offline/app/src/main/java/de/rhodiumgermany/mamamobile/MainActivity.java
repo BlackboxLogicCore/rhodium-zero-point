@@ -43,6 +43,8 @@ import java.util.concurrent.Executors;
  * speech recognition and local speech synthesis; never cloud fallback.
  */
 public final class MainActivity extends Activity {
+  private static final int EXPORT_ARCHIVE=16164;
+  private static final int IMPORT_ARCHIVE=16165;
   private static final int PICK_FOLDER=16161;
   private static final int PICK_KNOWLEDGE=16163;
   private static final int MIC_PERMISSION=16162;
@@ -54,6 +56,8 @@ public final class MainActivity extends Activity {
   private final Handler main=new Handler(Looper.getMainLooper());
   private OfflineCore core;
   private final Object stateLock=new Object();
+  private final java.util.concurrent.atomic.AtomicReference<char[]> pendingArchivePhrase=
+    new java.util.concurrent.atomic.AtomicReference<>();
   private AtomicUserStateRepository stateRepository;
   private String stateDigest;
   private LocalKnowledgeIndex knowledge;
@@ -174,6 +178,11 @@ public final class MainActivity extends Activity {
     smallButton(sourceActions,"Wissen einlesen",()->pickKnowledge());
     smallButton(sourceActions,"Quellen suchen",()->searchLocalKnowledge());
     smallButton(sourceActions,"Hebelstatus",()->runTask("Hebel-Audit",()->auditLeverRegistry()));
+    LinearLayout backups=new LinearLayout(this);
+    root.addView(backups);
+    smallButton(backups,"Sichern",()->pickArchive(false));
+    smallButton(backups,"Wiederherstellen",()->pickArchive(true));
+    smallButton(backups,"Vorheriger Stand",()->confirmRollback());
     configureOfflineSpeech();
     if(memoryReady){
       showActiveChat();
@@ -241,8 +250,10 @@ public final class MainActivity extends Activity {
       if(memoryReady&&knowledgeReady){
         try{
           ChatMemoryIndex candidate=ChatMemoryIndex.deserialize(archive.serialize());
-          ChatMemoryIndex.Message record=candidate.append(activeChatId,user?"user":"mama",text);
+          String chatId=activeChatId==null?candidate.createThread().id:activeChatId;
+          ChatMemoryIndex.Message record=candidate.append(chatId,user?"user":"mama",text);
           persistPair(candidate,knowledge);
+          activeChatId=chatId;
           if(user)lastUserMemoryId=record.id;
         }catch(Exception ex){blockUserState(ex);}
       }
@@ -512,6 +523,18 @@ public final class MainActivity extends Activity {
   }
   @Override protected void onActivityResult(int req,int status,Intent data){
     super.onActivityResult(req,status,data);
+    if(req==EXPORT_ARCHIVE||req==IMPORT_ARCHIVE){
+      if(status==RESULT_OK&&data!=null&&data.getData()!=null){
+        Uri document=data.getData();
+        String authority=document.getAuthority();
+        if("content".equals(document.getScheme())&&
+          ("com.android.externalstorage.documents".equals(authority)||
+           "com.android.providers.downloads.documents".equals(authority))){
+          promptArchivePhrase(document,req==IMPORT_ARCHIVE);
+        }else state.setText("Bitte eine lokale Datei unter Gerätespeicher oder Downloads wählen.");
+      }
+      return;
+    }
     if(req==PICK_KNOWLEDGE&&status==RESULT_OK&&data!=null&&data.getData()!=null){
       Uri source=data.getData();
       runTask("Informationsaufnahme · ausschließlich lokal",()->readSelectedKnowledge(source));
@@ -523,6 +546,217 @@ public final class MainActivity extends Activity {
       runTask("Android-Ordner · nur lesen",()->core.scanFolder(tree));
     }
   }
+  private void pickArchive(boolean importing){
+    if(busy||!memoryReady||!knowledgeReady)return;
+    Intent picker=new Intent(importing?Intent.ACTION_OPEN_DOCUMENT:Intent.ACTION_CREATE_DOCUMENT);
+    picker.addCategory(Intent.CATEGORY_OPENABLE);
+    picker.putExtra(Intent.EXTRA_LOCAL_ONLY,true);
+    picker.setType(importing?"*/*":"application/octet-stream");
+    if(!importing)picker.putExtra(Intent.EXTRA_TITLE,"Rhodium-Sicherung.rhsa");
+    try{
+      startActivityForResult(picker,importing?IMPORT_ARCHIVE:EXPORT_ARCHIVE);
+    }catch(android.content.ActivityNotFoundException e){
+      state.setText("Die lokale Dateiauswahl ist nicht verfügbar.");
+    }
+  }
+
+  private EditText phraseField(String hint){
+    EditText field=new EditText(this);
+    field.setHint(hint);
+    field.setSingleLine(true);
+    field.setInputType(android.text.InputType.TYPE_CLASS_TEXT|
+      android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+    field.setSaveEnabled(false);
+    field.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
+    field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(1024)});
+    return field;
+  }
+
+  private static char[] readPhrase(EditText field){
+    android.text.Editable value=field.getText();
+    char[] phrase=new char[value.length()];
+    value.getChars(0,value.length(),phrase,0);
+    value.clear();
+    return phrase;
+  }
+
+  private void promptArchivePhrase(Uri document,boolean importing){
+    if(busy||!memoryReady||!knowledgeReady)return;
+    LinearLayout fields=new LinearLayout(this);
+    fields.setOrientation(LinearLayout.VERTICAL);
+    fields.setPadding(dp(20),0,dp(20),0);
+    EditText phraseField=phraseField("Wiederherstellungsphrase");
+    fields.addView(phraseField);
+    EditText confirmation=importing?null:phraseField("Phrase wiederholen");
+    if(confirmation!=null)fields.addView(confirmation);
+    android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this)
+      .setTitle(importing?"Gespräche und Wissen wiederherstellen":"Verschlüsselte Sicherung")
+      .setMessage(importing?
+        "Die Sicherung ersetzt den aktiven Stand. Der aktuelle Stand bleibt für die Rückrolle erhalten.":
+        "Verwende eine eigene Wiederherstellungsphrase mit mindestens 12 Zeichen und bewahre sie getrennt von der Datei auf.")
+      .setView(fields).setNegativeButton("Abbrechen",null)
+      .setPositiveButton(importing?"Wiederherstellen":"Sichern",null).create();
+    dialog.setOnDismissListener(d->{
+      phraseField.getText().clear();
+      if(confirmation!=null)confirmation.getText().clear();
+    });
+    dialog.show();
+    if(dialog.getWindow()!=null)
+      dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+    dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+      char[] phrase=readPhrase(phraseField);
+      char[] repeated=confirmation==null?null:readPhrase(confirmation);
+      if(phrase.length<12||(repeated!=null&&!java.util.Arrays.equals(phrase,repeated))){
+        java.util.Arrays.fill(phrase,'\0');
+        if(repeated!=null)java.util.Arrays.fill(repeated,'\0');
+        phraseField.setError("Mindestens 12 Zeichen. Beide Eingaben müssen übereinstimmen.");
+        return;
+      }
+      if(repeated!=null)java.util.Arrays.fill(repeated,'\0');
+      dialog.dismiss();
+      transferArchive(document,importing,phrase);
+    });
+  }
+
+  private byte[] readArchiveDocument(Uri document)throws java.io.IOException{
+    try(InputStream input=getContentResolver().openInputStream(document);
+        ByteArrayOutputStream bytes=new ByteArrayOutputStream()){
+      if(input==null)throw new java.io.IOException("ARCHIVE_DOCUMENT_UNAVAILABLE");
+      byte[] chunk=new byte[8192];
+      int count;
+      while((count=input.read(chunk))!=-1){
+        if(count==0||count>PortableStateArchive.MAX_ARCHIVE_BYTES-bytes.size())
+          throw new java.io.IOException("ARCHIVE_DOCUMENT_SIZE");
+        bytes.write(chunk,0,count);
+      }
+      return bytes.toByteArray();
+    }
+  }
+
+  private void transferArchive(Uri document,boolean importing,char[] phrase){
+    if(busy||!memoryReady||!knowledgeReady){
+      java.util.Arrays.fill(phrase,'\0');
+      return;
+    }
+    busy=true;
+    String expected=stateDigest;
+    state.setText(importing?"Sicherung wird geprüft …":"Sicherung wird erstellt …");
+    pendingArchivePhrase.set(phrase);
+    executor.execute(()->{
+      char[] workerPhrase=pendingArchivePhrase.getAndSet(null);
+      if(workerPhrase==null)return;
+      try{
+        if(importing){
+          PortableStateArchive.Restored restored=PortableStateArchive.open(readArchiveDocument(document),workerPhrase);
+          ChatMemoryIndex restoredChat=restored.chat();
+          LocalKnowledgeIndex restoredKnowledge=restored.knowledge();
+          main.post(()->finishRestore(expected,restoredChat,restoredKnowledge));
+        }else{
+          byte[] encrypted=stateRepository.exportArchive(workerPhrase);
+          try(java.io.OutputStream out=getContentResolver().openOutputStream(document,"w")){
+            if(out==null)throw new java.io.IOException("ARCHIVE_DOCUMENT_UNAVAILABLE");
+            out.write(encrypted);
+          }
+          if(!java.util.Arrays.equals(encrypted,readArchiveDocument(document)))
+            throw new java.io.IOException("ARCHIVE_READBACK_MISMATCH");
+          main.post(()->archiveStatus("Verschlüsselte Sicherung gespeichert und byteweise geprüft."));
+        }
+      }catch(Exception e){
+        main.post(()->archiveStatus(importing?
+          "Wiederherstellung fehlgeschlagen. Datei und Phrase prüfen.":
+          "Sicherung konnte nicht vollständig geschrieben und geprüft werden."));
+      }finally{
+        java.util.Arrays.fill(workerPhrase,'\0');
+      }
+    });
+  }
+
+  private void finishRestore(String expected,ChatMemoryIndex restoredChat,LocalKnowledgeIndex restoredKnowledge){
+    if(isDestroyed()||isFinishing())return;
+    synchronized(stateLock){
+      try{
+        if(!memoryReady||!knowledgeReady||!expected.equals(stateDigest))
+          throw new java.io.IOException("ARCHIVE_STATE_CHANGED");
+        persistPair(restoredChat,restoredKnowledge);
+        showRestoredState("Gespräche und Wissen wiederhergestellt.");
+      }catch(Exception e){
+        archiveStatus("Wiederherstellung nicht übernommen. Bitte aktuellen Stand prüfen.");
+      }
+    }
+  }
+
+  private void confirmRollback(){
+    if(busy)return;
+    if(!memoryReady||!knowledgeReady){
+      confirmMissingRecovery();
+      return;
+    }
+    new android.app.AlertDialog.Builder(this).setTitle("Vorherigen Stand laden")
+      .setMessage("Gespräche und Wissen werden gemeinsam auf den vorherigen Stand zurückgesetzt.")
+      .setNegativeButton("Abbrechen",null).setPositiveButton("Zurückrollen",(dialog,which)->{
+        synchronized(stateLock){
+          if(busy||!memoryReady||!knowledgeReady)return;
+          try{
+            AtomicUserStateRepository.Snapshot snapshot=stateRepository.rollback(stateDigest);
+            archive=ChatMemoryIndex.deserialize(snapshot.chatBytes());
+            knowledge=LocalKnowledgeIndex.deserialize(snapshot.knowledgeBytes());
+            stateDigest=snapshot.digest();
+            showRestoredState("Vorherigen Stand geladen.");
+          }catch(Exception e){
+            archiveStatus("Der vorherige Stand konnte nicht geladen werden.");
+          }
+        }
+      }).show();
+  }
+
+  private void confirmMissingRecovery(){
+    try{
+      java.nio.file.Path dir=getFilesDir().toPath().resolve("shared-user-state-v1");
+      if(!java.nio.file.Files.isDirectory(dir,java.nio.file.LinkOption.NOFOLLOW_LINKS))
+        throw new java.io.IOException("STATE_DIRECTORY_ABSENT");
+      AtomicUserStateRepository recovery=new AtomicUserStateRepository(dir);
+      String expected=recovery.missingRecoveryDigest();
+      new android.app.AlertDialog.Builder(this).setTitle("Fehlenden Stand wiederherstellen")
+        .setMessage("Der aktive Stand fehlt. Den geprüften vorherigen Stand übernehmen?")
+        .setNegativeButton("Abbrechen",null).setPositiveButton("Wiederherstellen",(dialog,which)->{
+          synchronized(stateLock){
+            if(busy||memoryReady||knowledgeReady)return;
+            try{
+              AtomicUserStateRepository.Snapshot snapshot=recovery.recoverMissing(expected);
+              ChatMemoryIndex restoredChat=ChatMemoryIndex.deserialize(snapshot.chatBytes());
+              LocalKnowledgeIndex restoredKnowledge=LocalKnowledgeIndex.deserialize(snapshot.knowledgeBytes());
+              stateRepository=recovery;
+              stateDigest=snapshot.digest();
+              archive=restoredChat;
+              knowledge=restoredKnowledge;
+              memoryReady=true;
+              knowledgeReady=true;
+              memoryWarningShown=false;
+              showRestoredState("Fehlenden Stand aus dem vorherigen Stand wiederhergestellt.");
+            }catch(Exception e){
+              archiveStatus("Der fehlende Stand konnte nicht wiederhergestellt werden.");
+            }
+          }
+        }).show();
+    }catch(Exception e){
+      archiveStatus("Für den gesperrten Stand ist keine automatische Wiederherstellung verfügbar.");
+    }
+  }
+
+  private void showRestoredState(String message){
+    ChatMemoryIndex.Conversation latest=archive.latest();
+    activeChatId=latest==null?null:latest.id;
+    lastUserMemoryId=null;
+    showActiveChat();
+    archiveStatus(message);
+  }
+
+  private void archiveStatus(String message){
+    if(isDestroyed()||isFinishing())return;
+    busy=false;
+    state.setText(message);
+  }
+
   private void configureOfflineSpeech(){
     if(Build.VERSION.SDK_INT>=31&&SpeechRecognizer.isOnDeviceRecognitionAvailable(this)){
       microphone.setEnabled(true);
@@ -777,6 +1011,8 @@ public final class MainActivity extends Activity {
     if(recognizer!=null){recognizer.cancel();recognizer.destroy();}
     if(downloadRecognizer!=null){downloadRecognizer.cancel();downloadRecognizer.destroy();}
     if(tts!=null){tts.stop();tts.shutdown();}
+    char[] pending=pendingArchivePhrase.getAndSet(null);
+    if(pending!=null)java.util.Arrays.fill(pending,'\0');
     executor.shutdownNow();super.onDestroy();
   }
 }
