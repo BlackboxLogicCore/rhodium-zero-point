@@ -1,0 +1,15 @@
+{
+  "scope": "WINDOWS_PUBLIC_FIXTURE_ONLY",
+  "restored_files": 4,
+  "audited_restore_roots": 2,
+  "state_sha256": "9de84ecb62ec265629dc029e7ea202598ae57c06e0c80548b56cc31c8fb38919",
+  "byte_equal": true,
+  "acl_tree_verified": true,
+  "allowed_principals": [
+    "current Windows user",
+    "SYSTEM"
+  ],
+  "interactive_prompt_tested": false,
+  "owner_data_tested": false,
+  "elapsed_seconds": 2.585829699997703
+}
