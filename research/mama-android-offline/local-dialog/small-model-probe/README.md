@@ -164,3 +164,5 @@ Quellen: Hersteller-Modellkarte und Dateien unter
 https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac ;
 ONNX Runtime: https://onnxruntime.ai/docs/install/ ;
 Prepacking-Option: https://github.com/microsoft/onnxruntime/blob/main/include/onnxruntime/core/session/onnxruntime_session_options_config_keys.h .
+
+Fortsetzung: [R7 auf dem echten Windows-Modell](real-weight-view-r7/README.md) korrigiert explizites DEFAULT und kleine Formkonstanten. Der Gewichtsverweis liefert für zwei Eingaben die exakten R4-Logithashes; keine Dialogfreigabe.

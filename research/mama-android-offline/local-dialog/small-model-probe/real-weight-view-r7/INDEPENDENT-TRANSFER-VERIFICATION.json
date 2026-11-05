@@ -1,0 +1,13 @@
+{
+  "schema": "RHODIUM_R7_INDEPENDENT_ORCHESTRATOR_VERIFICATION",
+  "status": "PASS_TRANSFERRED_ARCHIVE_SHA256_CANONICAL_GROUPS_AND_ROOT_ONLY",
+  "archive_bytes": 69872,
+  "archive_sha256": "c80ae7406985b8a802b2f7ada7ccef4d55dd31c3f6a87ae585a6138f740511d2",
+  "root_sha256": "31790fc947b1b768b41ee257eecfb3ceace4d8f3d43197a013ed4316e4114e86",
+  "groups": 4,
+  "packaged_objects": 38,
+  "windows_only_payload_objects": 5,
+  "sha256_known_vector_tests": 2,
+  "neural_arithmetic_independently_recomputed": false,
+  "original_windows_payloads_downloaded": false
+}

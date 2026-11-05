@@ -1,0 +1,51 @@
+{
+  "schema": "RHODIUM_EXTERNAL_WEIGHT_VIEW_REAL_COMPONENT_R7",
+  "parent_commit": "ec5f8e8d2c7e5d7361e3a38909624f48d310fc74",
+  "scope": "REAL_PUBLIC_MODEL_VIEW_VALIDATION_NOT_DIALOG_OR_DEVICE_ACCEPTANCE",
+  "device_id": "079d2f9f-2867-4d3e-89c1-39d0e80eff30",
+  "observed_system": {
+    "os": "Windows 11 Home 10.0.26300",
+    "cpu": "Intel Core 3 100U",
+    "logical_cpus": 8,
+    "free_physical_kib_before": 840196
+  },
+  "source_before": "de56abba5ce71644ff955a8c47e363f06fa3fc6d137621f16c103346b0d45b7f",
+  "source_final": "520b4239a7d7b1e3dd503a43449308653c73e79c3c027d335a3e8fcee850e6d7",
+  "attempts": [
+    {
+      "id": "R1",
+      "result": "REJECTED_EXPLICIT_DEFAULT_LOCATION",
+      "exit": 1
+    },
+    {
+      "id": "R2",
+      "result": "ORT_SHAPE_INFERENCE_CANNOT_READ_EXTERNAL_SHAPE_CONSTANT",
+      "exit": 1
+    },
+    {
+      "id": "R3",
+      "result": "PASS_TWO_REAL_MODEL_VIEW_LOGIT_INPUTS_ONLY",
+      "exit": 0
+    }
+  ],
+  "tests": {
+    "new_location_threshold_tests": 5,
+    "new_tests_success": true,
+    "regression_tests": 12,
+    "regression_errors": 0,
+    "regression_skips": 0
+  },
+  "real_model_inference": true,
+  "view_bytes": 447651,
+  "referenced_weight_bytes": 136717568,
+  "original_required": true,
+  "standalone_model": false,
+  "compressed_model_claim": false,
+  "model_quality_fixed": false,
+  "quantization_intervention_executed": false,
+  "generated_response_test": false,
+  "android_tested": false,
+  "owner_data_used": false,
+  "core_mutation": false,
+  "signature": "UNSIGNED"
+}
