@@ -171,3 +171,8 @@ Fortsetzung: [R7 auf dem echten Windows-Modell](real-weight-view-r7/README.md) k
 ## R8: Quantisierung als kontrollierter Einflussfaktor
 
 [Kontrollierter Gegenversuch und Belege](quantization-control-r8/README.md): bei unverändertem Ausgangspräfix bytegleiche Logits; nach zusätzlichem Token mit gemeinsam festgehaltenen Skalen/Nullpunkten maximale Präfixabweichung 19.6092 → 0 und geänderte Top-1-Positionen 9 → 0. Gilt nur für diesen öffentlichen Präfix; keine produktive Kalibrierung, Modell- oder Geräteabnahme.
+
+
+## R9: Drei neue Eingaben und Cache-Aufteilungen
+
+[Prüfbericht und Belege](held-out-cache-r9/README.md): R8 erhält die letzte ursprüngliche Präfixposition nach zusätzlichem Token bei drei neuen Eingaben bytegleich. Sechs von neun Cache-Aufteilungen sind bytegleich; Token-für-Token weicht in allen drei Fällen ab, davon einmal mit anderem Top-1. Die feste Ein-Präfix-Kalibrierung erfüllt damit keine allgemeine Cache-/Dialogabnahme. Keine produktive Übernahme.

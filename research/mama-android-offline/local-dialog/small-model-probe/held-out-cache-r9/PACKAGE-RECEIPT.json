@@ -1,0 +1,13 @@
+{
+  "archive_readback": "PASS_BYTES_AND_SHA256",
+  "bytes": 15516,
+  "external_arrays": 30,
+  "git_blob_sha1": "e605a4d181cb9f578121fc0f4d9d7889863ae505",
+  "groups": 2,
+  "models_and_arrays_uploaded": false,
+  "objects": 8,
+  "path": "D:\\Rhodium-Tests\\OWNER-SMALL-MODEL-20261105-R1\\RHODIUM-HELD-OUT-CACHE-R9-20261105.zip",
+  "root_sha256": "6d4aae163c7d17535852cdabbe34d22a4905d13e04d5b3cb40cb6dda40fe1764",
+  "schema": "RHODIUM_R9_PACKAGE_RECEIPT",
+  "sha256": "2f9a91862648069e21a5b4beacb5d9640fa1fb4649909473ab68f7f8404a10ef"
+}
