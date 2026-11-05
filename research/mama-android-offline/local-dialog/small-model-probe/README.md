@@ -166,3 +166,8 @@ ONNX Runtime: https://onnxruntime.ai/docs/install/ ;
 Prepacking-Option: https://github.com/microsoft/onnxruntime/blob/main/include/onnxruntime/core/session/onnxruntime_session_options_config_keys.h .
 
 Fortsetzung: [R7 auf dem echten Windows-Modell](real-weight-view-r7/README.md) korrigiert explizites DEFAULT und kleine Formkonstanten. Der Gewichtsverweis liefert für zwei Eingaben die exakten R4-Logithashes; keine Dialogfreigabe.
+
+
+## R8: Quantisierung als kontrollierter Einflussfaktor
+
+[Kontrollierter Gegenversuch und Belege](quantization-control-r8/README.md): bei unverändertem Ausgangspräfix bytegleiche Logits; nach zusätzlichem Token mit gemeinsam festgehaltenen Skalen/Nullpunkten maximale Präfixabweichung 19.6092 → 0 und geänderte Top-1-Positionen 9 → 0. Gilt nur für diesen öffentlichen Präfix; keine produktive Kalibrierung, Modell- oder Geräteabnahme.

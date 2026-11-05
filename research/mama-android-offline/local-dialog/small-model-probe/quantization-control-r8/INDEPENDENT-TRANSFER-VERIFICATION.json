@@ -1,0 +1,11 @@
+{
+  "schema": "RHODIUM_R8_INDEPENDENT_TRANSFER_CHECK",
+  "runtime": "V8 separate from Windows Python/Node",
+  "sha256_known_vectors": 2,
+  "archive_bytes": 18020,
+  "archive_sha256": "01c05a9d01960e64120df9d45bc5a207ca22e46ac30c831f91e4eb3d3220834b",
+  "canonical_group_checks": 2,
+  "root_sha256": "c5019cec9218ee452671177056f1bbe4fff1cd98510840243a62099f2b416444",
+  "tool_sources_matched": 6,
+  "status": "PASS_ARCHIVE_TRANSFER_ROOT_AND_TOOL_SOURCE_HASHES_ONLY"
+}

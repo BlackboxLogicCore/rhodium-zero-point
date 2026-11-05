@@ -1,0 +1,12 @@
+{
+  "archive": "D:\\Rhodium-Tests\\OWNER-SMALL-MODEL-20261105-R1\\RHODIUM-QUANT-CONTROL-R8-20261105.zip",
+  "archive_readback": "PASS_DIRECT_BYTES_AND_SHA256",
+  "bytes": 18020,
+  "external_objects_in_archive": false,
+  "git_blob_sha1": "84e37bb8e03871243ad0e75c8e997c125b31c734",
+  "groups": 2,
+  "objects": 12,
+  "root_sha256": "c5019cec9218ee452671177056f1bbe4fff1cd98510840243a62099f2b416444",
+  "schema": "RHODIUM_QUANT_CONTROL_R8_PACKAGE_RECEIPT",
+  "sha256": "01c05a9d01960e64120df9d45bc5a207ca22e46ac30c831f91e4eb3d3220834b"
+}
