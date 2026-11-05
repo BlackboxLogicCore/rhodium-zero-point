@@ -1,0 +1,74 @@
+{
+  "schema": "RHODIUM_OWNER_DIALOG_MODEL_INTEGRATION_V2",
+  "status": "PASS_PROTOCOL_INTEGRATION_FIXTURES_ONLY",
+  "transport_and_session_tests": 19,
+  "actual_handler_http_tests": 11,
+  "frontend_fixture_requests": 4,
+  "steps": [
+    {
+      "label": "BEFORE-BODY-R2",
+      "exit": 1,
+      "seconds": 0.24539190001087263
+    },
+    {
+      "label": "BUILD-CANDIDATE-R2",
+      "exit": 0,
+      "seconds": 0.09303150000050664
+    },
+    {
+      "label": "TRANSPORT-AND-SESSIONS-R2",
+      "exit": 0,
+      "seconds": 7.865637600014452
+    },
+    {
+      "label": "HANDLER-INTEGRATION-R2",
+      "exit": 0,
+      "seconds": 3.27838089998113
+    },
+    {
+      "label": "FRONTEND-INTEGRATION-R2",
+      "exit": 0,
+      "seconds": 0.1350572999799624
+    }
+  ],
+  "source_pins": {
+    "local_model_dialog.py": "bea74525a028506c15bbd2c7bd7b575bbcd4569cbcbc07bcac9f311bb7f3483e",
+    "session_model_dialog.py": "53b9c889a915d131cefbd7c64bcedff77c84f2d74b77730dd50b8716e6c3cde5",
+    "test_local_model_dialog.py": "6c7aa6f548730722622aa263437afe885ba3eb42abc869b7f60f7388cdd7a36f",
+    "test_session_model_dialog.py": "35ca0ba1e5589d995c62fabd6736ef695775afab2ab1b984d916590067d6b3d7",
+    "check_owner_dialog_candidate_r2.py": "adf22b6ddf9e386c2564a75fbce48370037cb4fb581e93596276f5cb7e7d70ae",
+    "build_owner_dialog_candidate_r2.py": "6bc28cd26c3e8093a24f547bf23440d66cf35ef35d2131de1c6c1b947b1bda36",
+    "check_owner_dialog_frontend.js": "60fb801d8769bd8cfc2eabbe466173fa2ad74de46b95fc431af48abc99db1cbc"
+  },
+  "candidate_receipt": {
+    "status": "CANDIDATE_ONLY_NOT_STARTED",
+    "source_sha256": {
+      "rhodium_owner_dialog.py": "ee034df0a36f6234e62e33fce24d69c5fcde807633ac3c53c8e558db722dfb27",
+      "index.html": "428de4e36e95a74bd74e8ff763c64bd959de632222f0c4d7dd66888fb9a24a6e",
+      "app.js": "f67959be8bb9f52139dc482d4d3138dc30d32c3aa50c41c819ac318e016dd323",
+      "app.css": "42eeedb47511b9942a82a6b541972c4273b4e94ebfd899100518bc5d18cfce80"
+    },
+    "candidate_sha256": {
+      "app.css": "42eeedb47511b9942a82a6b541972c4273b4e94ebfd899100518bc5d18cfce80",
+      "app.js": "1c0dbba1f1f9c26e0735c8cb90d1fddb989d6800e2a192190d9a9c663a4d7a1a",
+      "index.html": "4182ef7e2ab731c959350009eab4225bc2abdb8ae4d1a4c1fb0e88fa67a2205d",
+      "local_model_dialog.py": "bea74525a028506c15bbd2c7bd7b575bbcd4569cbcbc07bcac9f311bb7f3483e",
+      "rhodium_owner_dialog.py": "56824cb6cad55a6b88a9b53243bc69b93ac2e2b4927174485cee4d2fb55ea74c",
+      "session_model_dialog.py": "53b9c889a915d131cefbd7c64bcedff77c84f2d74b77730dd50b8716e6c3cde5"
+    },
+    "live_modified": false,
+    "model_installed": false
+  },
+  "elapsed_seconds": 11.619494799990207,
+  "real_model": false,
+  "real_browser": false,
+  "real_tailscale_identity": false,
+  "android_tested": false,
+  "live_source_unchanged": true,
+  "candidate_service_started": false,
+  "fixture_http_servers_only": true,
+  "core_reads": false,
+  "owner_data_used": false,
+  "previous_attempt": "R1_HANDLER_WINERROR_10053_DURING_EXPIRED_SESSION_DENIAL",
+  "repair": "BOUNDED_BODY_DRAIN_BEFORE_AUTHENTICATED_DISPATCH"
+}

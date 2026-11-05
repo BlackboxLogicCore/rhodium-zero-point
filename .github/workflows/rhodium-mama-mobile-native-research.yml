@@ -75,6 +75,9 @@ jobs:
         run: |
           javac -cp /tmp/rhodium-mama-pair -d /tmp/rhodium-mama-pair app/src/main/java/de/rhodiumgermany/mamamobile/LegacyStateMigration.java app/src/test/java/de/rhodiumgermany/mamamobile/LegacyStateMigrationSelfTest.java
           java -cp /tmp/rhodium-mama-pair de.rhodiumgermany.mamamobile.LegacyStateMigrationSelfTest
+      - name: Test isolated loopback model transport and session histories
+        working-directory: research/mama-android-offline
+        run: python3 -B -m unittest discover -s local-dialog -p 'test_*.py'
       - name: Check no outbound Android network access
         working-directory: research/mama-android-offline
         run: |
