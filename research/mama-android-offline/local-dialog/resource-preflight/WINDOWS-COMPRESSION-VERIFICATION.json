@@ -1,0 +1,15 @@
+{
+  "schema": "RHODIUM_ISOLATED_TOOLKIT_NTFS_COMPRESSION_V1",
+  "status": "PASS_LOGICAL_BYTES_PRESERVED",
+  "files": 11823,
+  "logical_bytes": 564984181,
+  "inventory_sha256": "fae014b19d0a9e11d454c366f23cce56b3ee1cd3250b7ed3b2303abbe84aafbc",
+  "free_before": 757243904,
+  "free_after": 880910336,
+  "elapsed_seconds": 97.81246519996785,
+  "original_archives_unchanged": true,
+  "deletions": false,
+  "productive_core_modified": false,
+  "model_installed": false,
+  "rollback": "compact.exe /U /S:<each exact extracted-tool directory> /A /Q; then verify bytes against retained pinned ZIPs"
+}
