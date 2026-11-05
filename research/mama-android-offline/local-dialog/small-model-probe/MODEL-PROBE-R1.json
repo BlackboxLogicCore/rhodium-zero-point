@@ -1,0 +1,110 @@
+{
+  "schema": "RHODIUM_REAL_SMALL_MODEL_PROBE_V1",
+  "status": "REAL_INFERENCE_MEASURED_NOT_ACCEPTANCE",
+  "model_sha256": "a7c33f9ef85d06734cc9d1f943f7e2ba57c77e769df727f4d3e217d9f672b0cc",
+  "runtime_versions": {
+    "onnxruntime": "1.31.1",
+    "numpy": "2.5.4"
+  },
+  "load_seconds": 0.3405774000566453,
+  "answers": [
+    {
+      "case": "remember",
+      "prompt": "Remember the codeword MAPLE. Reply with only that word.",
+      "http_status": 502,
+      "reply": {
+        "status": "MODEL_FAILED_CLOSED",
+        "code": "MODEL_UNAVAILABLE",
+        "text": "Modellantwort nicht übernommen."
+      },
+      "seconds": 10.40852429997176,
+      "identity": "PUBLIC_FIXTURE_NOT_OWNER_LOGIN"
+    },
+    {
+      "case": "recall",
+      "prompt": "What was the codeword I gave you? Reply with just that word.",
+      "http_status": 502,
+      "reply": {
+        "status": "MODEL_FAILED_CLOSED",
+        "code": "MODEL_UNAVAILABLE",
+        "text": "Modellantwort nicht übernommen."
+      },
+      "seconds": 3.021761400043033,
+      "identity": "PUBLIC_FIXTURE_NOT_OWNER_LOGIN"
+    },
+    {
+      "case": "explain",
+      "prompt": "Why should someone check a backup before replacing a file? Use two short sentences.",
+      "http_status": 502,
+      "reply": {
+        "status": "MODEL_FAILED_CLOSED",
+        "code": "MODEL_UNAVAILABLE",
+        "text": "Modellantwort nicht übernommen."
+      },
+      "seconds": 3.913000699947588,
+      "identity": "PUBLIC_FIXTURE_NOT_OWNER_LOGIN"
+    },
+    {
+      "case": "german",
+      "prompt": "Warum sollte man eine Datensicherung vor dem Ersetzen einer Datei pruefen? Antworte kurz auf Deutsch.",
+      "http_status": 502,
+      "reply": {
+        "status": "MODEL_FAILED_CLOSED",
+        "code": "MODEL_UNAVAILABLE",
+        "text": "Modellantwort nicht übernommen."
+      },
+      "seconds": 18.674716799985617,
+      "identity": "PUBLIC_FIXTURE_NOT_OWNER_LOGIN"
+    }
+  ],
+  "generation_trace": [
+    {
+      "prompt_tokens": 113,
+      "completion_tokens": 14,
+      "finish_reason": "stop",
+      "seconds": 4.088355400017463,
+      "text": "The codeword MAPLE. Reply with only that word."
+    },
+    {
+      "prompt_tokens": 115,
+      "completion_tokens": 13,
+      "finish_reason": "stop",
+      "seconds": 3.009677099995315,
+      "text": "The codeword I gave you is \"Reverse Engineering.\""
+    },
+    {
+      "prompt_tokens": 114,
+      "completion_tokens": 16,
+      "finish_reason": "stop",
+      "seconds": 3.878023499972187,
+      "text": "Why should someone check a backup before replacing a file? Use two short sentences."
+    },
+    {
+      "prompt_tokens": 134,
+      "completion_tokens": 84,
+      "finish_reason": "stop",
+      "seconds": 18.65515880001476,
+      "text": "Kann ich die Datensicherung von die Dateien, Box-Kerne und Werkzeuge auf die Datenhandlungen ausgeführt werden?\n\nKann ich die Datensicherung von die Dateien, Box-Kerne und Werkzeuge auf die Datenhandlungen ausgeführt werden?"
+    }
+  ],
+  "elapsed_seconds": 36.08247570000822,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "sampling": {
+    "temperature": 0.2,
+    "seed": 20261105
+  },
+  "real_model": true,
+  "real_inference_completed": true,
+  "through_pinned_candidate_handler": true,
+  "real_tailscale_identity": false,
+  "real_browser": false,
+  "inference_errors": [],
+  "owner_data_used": false,
+  "core_access": false,
+  "android_tested": false,
+  "persistent_service": false,
+  "bridge_deployed": false,
+  "source_sha256": "d628b85f16186378ed58ac3188bf41780058c5091609f34a5f94a1a092642997"
+}

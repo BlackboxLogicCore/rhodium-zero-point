@@ -1,0 +1,21 @@
+{
+  "schema": "RHODIUM_CLIENT_FRAMING_REGRESSION_V1",
+  "scope": "HTTP_COMPONENT_FIXTURES_NOT_MODEL_QUALITY",
+  "windows_tests": 21,
+  "windows_seconds": 8.711,
+  "windows_exit": 0,
+  "linux_tests": 21,
+  "linux_seconds": 6.439,
+  "old_client_sha256": "bea74525a028506c15bbd2c7bd7b575bbcd4569cbcbc07bcac9f311bb7f3483e",
+  "fixed_client_sha256": "5fc636f51a9cf8b86e9c4162b550c9e3c1563c39e085fda33b5393b739dce4bd",
+  "test_source_sha256": "c15545993f102f6855aedc72dd36dfe90d613e15a5e123a5bfbecc7fa7a4458b",
+  "new_regression_cases": [
+    "test_complete_content_length_response_is_accepted",
+    "test_truncated_content_length_is_rejected"
+  ],
+  "observed_before": {
+    "errors": 1,
+    "failures": 1
+  },
+  "live_service_changed": false
+}

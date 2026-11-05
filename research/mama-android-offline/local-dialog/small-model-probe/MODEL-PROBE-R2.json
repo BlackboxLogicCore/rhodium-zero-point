@@ -1,0 +1,122 @@
+{
+  "schema": "RHODIUM_REAL_SMALL_MODEL_PROBE_V1",
+  "status": "REAL_INFERENCE_MEASURED_NOT_ACCEPTANCE",
+  "model_sha256": "a7c33f9ef85d06734cc9d1f943f7e2ba57c77e769df727f4d3e217d9f672b0cc",
+  "runtime_versions": {
+    "onnxruntime": "1.31.1",
+    "numpy": "2.5.4"
+  },
+  "load_seconds": 0.27431299997260794,
+  "answers": [
+    {
+      "case": "remember",
+      "prompt": "Remember the codeword MAPLE. Reply with only that word.",
+      "http_status": 200,
+      "reply": {
+        "status": "MODEL_RESPONSE_UNVERIFIED",
+        "text": "The codeword MAPLE. Reply with only that word.",
+        "model": "rhodium-smollm2-135m-int8-research",
+        "history_trimmed": false,
+        "memory": "EPHEMERAL_SESSION_ONLY",
+        "actions_executed": false
+      },
+      "seconds": 0.9354420999879949,
+      "identity": "PUBLIC_FIXTURE_NOT_OWNER_LOGIN"
+    },
+    {
+      "case": "recall",
+      "prompt": "What was the codeword I gave you? Reply with just that word.",
+      "http_status": 200,
+      "reply": {
+        "status": "MODEL_RESPONSE_UNVERIFIED",
+        "text": "The codeword I gave you is \"I\".",
+        "model": "rhodium-smollm2-135m-int8-research",
+        "history_trimmed": false,
+        "memory": "EPHEMERAL_SESSION_ONLY",
+        "actions_executed": false
+      },
+      "seconds": 2.175709100032691,
+      "identity": "PUBLIC_FIXTURE_NOT_OWNER_LOGIN"
+    },
+    {
+      "case": "explain",
+      "prompt": "Why should someone check a backup before replacing a file? Use two short sentences.",
+      "http_status": 200,
+      "reply": {
+        "status": "MODEL_RESPONSE_UNVERIFIED",
+        "text": "Why should someone check a backup before replacing a file? Use two short sentences.",
+        "model": "rhodium-smollm2-135m-int8-research",
+        "history_trimmed": false,
+        "memory": "EPHEMERAL_SESSION_ONLY",
+        "actions_executed": false
+      },
+      "seconds": 4.568262000044342,
+      "identity": "PUBLIC_FIXTURE_NOT_OWNER_LOGIN"
+    },
+    {
+      "case": "german",
+      "prompt": "Warum sollte man eine Datensicherung vor dem Ersetzen einer Datei pruefen? Antworte kurz auf Deutsch.",
+      "http_status": 200,
+      "reply": {
+        "status": "MODEL_RESPONSE_UNVERIFIED",
+        "text": "Kann ich die Datensicherung von die Dateien, Box-Kerne und Werkzeuge auf die Datenhandlungen ausgeführt werden?\n\nKann ich die Datensicherung von die Dateien, Box-Kerne und Werkzeuge auf die Datenhandlungen ausgeführt werden?",
+        "model": "rhodium-smollm2-135m-int8-research",
+        "history_trimmed": false,
+        "memory": "EPHEMERAL_SESSION_ONLY",
+        "actions_executed": false
+      },
+      "seconds": 20.985036699974444,
+      "identity": "PUBLIC_FIXTURE_NOT_OWNER_LOGIN"
+    }
+  ],
+  "generation_trace": [
+    {
+      "prompt_tokens": 113,
+      "completion_tokens": 14,
+      "finish_reason": "stop",
+      "seconds": 0.8981153999920934,
+      "text": "The codeword MAPLE. Reply with only that word."
+    },
+    {
+      "prompt_tokens": 155,
+      "completion_tokens": 11,
+      "finish_reason": "stop",
+      "seconds": 2.1283956000115722,
+      "text": "The codeword I gave you is \"I\"."
+    },
+    {
+      "prompt_tokens": 114,
+      "completion_tokens": 16,
+      "finish_reason": "stop",
+      "seconds": 4.556722900015302,
+      "text": "Why should someone check a backup before replacing a file? Use two short sentences."
+    },
+    {
+      "prompt_tokens": 134,
+      "completion_tokens": 84,
+      "finish_reason": "stop",
+      "seconds": 20.966628000023775,
+      "text": "Kann ich die Datensicherung von die Dateien, Box-Kerne und Werkzeuge auf die Datenhandlungen ausgeführt werden?\n\nKann ich die Datensicherung von die Dateien, Box-Kerne und Werkzeuge auf die Datenhandlungen ausgeführt werden?"
+    }
+  ],
+  "elapsed_seconds": 28.70659189997241,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "sampling": {
+    "temperature": 0.2,
+    "seed": 20261105
+  },
+  "real_model": true,
+  "real_inference_completed": true,
+  "through_pinned_candidate_handler": true,
+  "real_tailscale_identity": false,
+  "real_browser": false,
+  "inference_errors": [],
+  "owner_data_used": false,
+  "core_access": false,
+  "android_tested": false,
+  "persistent_service": false,
+  "bridge_deployed": false,
+  "source_sha256": "27d0a5f2aa1a65b114037be5aa8e13627445202925167705192bc01b8c0dec4a"
+}

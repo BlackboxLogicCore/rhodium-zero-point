@@ -1,0 +1,40 @@
+{
+  "schema": "RHODIUM_REAL_PROBE_INDEPENDENT_BYTECHECK_V1",
+  "status": "PASS_TRANSPORT_BYTES_ONLY_QUALITY_NOT_ACCEPTED",
+  "checks": [
+    {
+      "case": "remember",
+      "utf8_bytes": 46,
+      "sha256": "43b6e1b903ba05c4fe59c3b10dd7377c96ac336d43c007cc82d1baeb9e338ebf",
+      "generated_delivered_byte_equal": true
+    },
+    {
+      "case": "recall",
+      "utf8_bytes": 31,
+      "sha256": "3629dcb9082f54d4a04afde9b1bc5b31bf3b2306b6cbf442fbb5b1143d4711af",
+      "generated_delivered_byte_equal": true
+    },
+    {
+      "case": "explain",
+      "utf8_bytes": 83,
+      "sha256": "483ca8d7d8282300f9ed8cad21664458684c76c4883ef36247f35b00dba65c21",
+      "generated_delivered_byte_equal": true
+    },
+    {
+      "case": "german",
+      "utf8_bytes": 226,
+      "sha256": "08fc1078f3d1a7d80641a289cd0d353ab0e5d9ba0c5f4d4af496a3e8345c691b",
+      "generated_delivered_byte_equal": true
+    }
+  ],
+  "quality": {
+    "remember_exact_MAPLE": false,
+    "recall_contains_MAPLE": false,
+    "explain_only_echoes_question": true,
+    "german_repeated_paragraphs": true,
+    "acceptance": "NOT_PASSED",
+    "scope": "EXACT_TEXT_CHECKS_PLUS_SEPARATE_HUMAN_REVIEW_REQUIRED"
+  },
+  "real_owner_identity": false,
+  "android_tested": false
+}

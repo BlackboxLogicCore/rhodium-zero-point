@@ -67,8 +67,11 @@ class LocalModelDialog:
                 raise DialogError('HTTP_STATUS')
             if response.getheader('Content-Type', '').split(';')[0].strip().lower() != 'application/json':
                 raise DialogError('INVALID_RESPONSE')
+            expected_length = response.length
+            if expected_length is not None and expected_length > 524288:
+                raise DialogError('RESPONSE_TOO_LARGE')
             chunks, total = [], 0
-            while True:
+            while not response.isclosed():
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise DialogError('MODEL_UNAVAILABLE')
@@ -80,6 +83,8 @@ class LocalModelDialog:
                 chunks.append(part); total += len(part)
                 if total > 524288:
                     raise DialogError('RESPONSE_TOO_LARGE')
+            if expected_length is not None and total != expected_length:
+                raise DialogError('INVALID_RESPONSE')
             data = json.loads(b''.join(chunks).decode('utf-8'))
         except (OSError, socket.timeout, http.client.HTTPException):
             raise DialogError('MODEL_UNAVAILABLE') from None

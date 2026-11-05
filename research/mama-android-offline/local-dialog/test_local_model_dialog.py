@@ -12,6 +12,8 @@ class Fixture(BaseHTTPRequestHandler):
         self.server.requests.append((self.path, json.loads(raw)))
         self.send_response(self.server.code)
         self.send_header('Content-Type', 'application/json')
+        if self.server.content_length is not None:
+            self.send_header('Content-Length', str(self.server.content_length))
         if self.server.code == 302:
             self.send_header('Location', 'https://example.com/never-follow')
         self.end_headers()
@@ -22,6 +24,7 @@ class TransportTests(unittest.TestCase):
         self.server = ThreadingHTTPServer(('127.0.0.1', 0), Fixture)
         self.server.requests = []
         self.server.code = 200
+        self.server.content_length = None
         self.reply({'role':'assistant', 'content':'Öffentliche Testantwort.'})
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
@@ -38,6 +41,13 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(body['messages'][1:], history)
         self.assertFalse(body['stream'])
         self.assertNotIn('tools', body)
+    def test_complete_content_length_response_is_accepted(self):
+        self.server.content_length = len(self.server.reply)
+        self.assertEqual(self.client.complete([{'role':'user','content':'test'}]), 'Öffentliche Testantwort.')
+    def test_truncated_content_length_is_rejected(self):
+        self.server.content_length = len(self.server.reply) + 10
+        with self.assertRaisesRegex(DialogError, 'INVALID_RESPONSE'):
+            self.client.complete([{'role':'user','content':'test'}])
     def test_invalid_endpoint_rejected(self):
         for endpoint in ['https://127.0.0.1:8000/v1/chat/completions', 'http://localhost:8000/v1/chat/completions', 'http://100.83.139.85:8000/v1/chat/completions', 'http://127.0.0.1:8000/v1/chat/completions?x=1', 'http://x:y@127.0.0.1:8000/v1/chat/completions', 'http://127.0.0.1:8000/other']:
             with self.subTest(endpoint=endpoint), self.assertRaises(DialogError):

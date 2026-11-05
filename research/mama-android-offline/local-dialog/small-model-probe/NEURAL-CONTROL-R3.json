@@ -1,0 +1,92 @@
+{
+  "schema": "RHODIUM_NEURAL_CONTROL_V1",
+  "status": "DIFFERENTIAL_AND_LANGUAGE_CONTROL_MEASURED_NOT_DEVICE_ACCEPTANCE",
+  "model_sha256": "a7c33f9ef85d06734cc9d1f943f7e2ba57c77e769df727f4d3e217d9f672b0cc",
+  "numerical": {
+    "forced_token": 504,
+    "prefix_tokens": 30,
+    "cached_top1": 3075,
+    "full_top1": 3075,
+    "same_top1": true,
+    "cosine": 0.8282807302791046,
+    "max_absolute_difference": 9.766996383666992,
+    "scope": "ONE_TEACHER_FORCED_STEP_NOT_UNIVERSAL_CACHE_EQUIVALENCE"
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant."
+    },
+    {
+      "role": "user",
+      "content": "What is gravity? Answer in one short sentence."
+    }
+  ],
+  "decoding": "GREEDY_ENGLISH_SYSTEM_32_TOKENS_DIFFERENT_FROM_R2",
+  "cached": {
+    "text": "Gravity is the force that pulls objects towards each other, causing objects to fall towards the ground.",
+    "tokens": [
+      22007,
+      6463,
+      314,
+      260,
+      3075,
+      338,
+      26648,
+      3401,
+      2258,
+      971,
+      550,
+      28,
+      4439,
+      3401,
+      288,
+      2332,
+      2258,
+      260,
+      2118,
+      30
+    ],
+    "finish_reason": "stop",
+    "seconds": 1.8686110000126064
+  },
+  "full_recompute": {
+    "text": "Gravity is a fundamental force of nature that acts on all objects in the universe, pulling them towards the center of the universe.",
+    "tokens": [
+      22007,
+      6463,
+      314,
+      253,
+      4959,
+      3075,
+      282,
+      2177,
+      338,
+      6104,
+      335,
+      511,
+      3401,
+      281,
+      260,
+      6128,
+      28,
+      15662,
+      601,
+      2258,
+      260,
+      3712,
+      282,
+      260,
+      6128,
+      30
+    ],
+    "finish_reason": "stop",
+    "seconds": 11.642687799991108
+  },
+  "same_generated_tokens": false,
+  "elapsed_seconds": 13.777881799964234,
+  "http_transport_test": false,
+  "owner_data_used": false,
+  "core_access": false,
+  "source_sha256": "5044d5baa7176eecc9ef9c36792b4d32b1f27a39ac6047b8a8ab64ca438cea67"
+}
