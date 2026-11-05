@@ -1,0 +1,57 @@
+{
+  "aligned_4_bytes": true,
+  "build_commit": "17dc82f839dad580327cb69c84608942e322a8e1",
+  "byte_equal_unsigned_entries": 23,
+  "candidate_signer": {
+    "certificate_sha256": "077a1c0f2b5aaba0a58e84e134945e5d6f77027ed7fec888bd0e284dfbb30e2f",
+    "signers": 1,
+    "v2": true,
+    "v3": true
+  },
+  "candidate_v5_metadata": {
+    "launcher": "de.rhodiumgermany.mamamobile.MainActivity",
+    "minSdkVersion": 26,
+    "package": "de.rhodiumgermany.mama.ownerchat",
+    "targetSdkVersion": 35,
+    "version_code": 5,
+    "version_name": "0.5-private-knowledge-p0-intake"
+  },
+  "device_runtime_tested": false,
+  "elapsed_seconds": 4.764318000001367,
+  "installation_attempted": false,
+  "key_material_accessed": false,
+  "one_bit_tamper_rejected": true,
+  "original_files_preserved": true,
+  "reference_signer": {
+    "certificate_sha256": "077a1c0f2b5aaba0a58e84e134945e5d6f77027ed7fec888bd0e284dfbb30e2f",
+    "signers": 1,
+    "v2": true,
+    "v3": true
+  },
+  "reference_v3_metadata": {
+    "launcher": "de.rhodiumgermany.mamamobile.MainActivity",
+    "minSdkVersion": 26,
+    "package": "de.rhodiumgermany.mama.ownerchat",
+    "targetSdkVersion": 35,
+    "version_code": 3,
+    "version_name": "0.3-speech-busy-guard"
+  },
+  "reference_v3_sha256": "e043312ef81a5b11b720c77e950367f1afe9b21581d8f5d659c6c6a46d7db968",
+  "schema": "RHODIUM_ANDROID_OWNER_APK_RELEASE_GATE_V1",
+  "signed_bytes": 92041,
+  "signed_only_entries": [],
+  "signed_sha256": "c5c3befda84383e5328136bbfdc76532e8845176de77a20bf731b0ce4bf68dd5",
+  "source_sha256": "d253fef04210283d39e197efc156f7176043d83666b6c1ce532c7517d75e8157",
+  "status": "PASS_FILE_RELEASE_GATE_NOT_DEVICE_ACCEPTANCE",
+  "tamper_exit": 1,
+  "tool_members_sha256": {
+    "aapt2.exe": "cbfe5deda5f7074ce47b6f33818b456ee8046a076a11af13e29c837d3c80c564",
+    "bin/java.exe": "5b463cad4fcd8e4c655cc1c6f45a3b2ebb002adac94ebad2fdaa4f43e2aee211",
+    "bin/server/jvm.dll": "460942f46567382737bf920b5d69531529a45a8d3bffdcf533855c744af818b3",
+    "lib/apksigner.jar": "00ef9948f843fe395d2440ae3ef41405b8040a6d5d46493bd1902ac0ee6deae7",
+    "lib/modules": "7a7e6e6ab741e6c5a056cc506e24d485dd8b89cbffbd70332708532d3805525e",
+    "zipalign.exe": "aa2475ce201962b871fb8daec020da03fd6292c9c1f422cd0fe2e39b20d4f673"
+  },
+  "unsigned_rejected": true,
+  "unsigned_sha256": "a4fd7423b7045f36e61dfb5de5ba1ffafbb47ee3436374707f0d2b1ec5ebbeea"
+}
