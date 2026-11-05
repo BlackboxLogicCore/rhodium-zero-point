@@ -1,0 +1,31 @@
+{
+  "scope": "WINDOWS_PUBLIC_FIXTURE_ONLY",
+  "export_restore_cycles": 2,
+  "byte_equal": true,
+  "existing_archive_preserved": true,
+  "noninteractive_exit": 2,
+  "noninteractive_archive_created": false,
+  "build_and_test_ms": 4616,
+  "files": [
+    {
+      "file": "one.rhsa",
+      "sha256": "a49233532e694fe8335b49e98b2179b259ad1f1048a17e3ba7c4b1e64e93cb9b"
+    },
+    {
+      "file": "two.rhsa",
+      "sha256": "7c9afbb263fa6862d4f98da31c5f082813b7740bfad616061c0dccdad0fd5770"
+    },
+    {
+      "file": "source\\active-state.bin",
+      "sha256": "9de84ecb62ec265629dc029e7ea202598ae57c06e0c80548b56cc31c8fb38919"
+    },
+    {
+      "file": "one.rhsa-restored\\active-state.bin",
+      "sha256": "9de84ecb62ec265629dc029e7ea202598ae57c06e0c80548b56cc31c8fb38919"
+    },
+    {
+      "file": "two.rhsa-restored\\active-state.bin",
+      "sha256": "9de84ecb62ec265629dc029e7ea202598ae57c06e0c80548b56cc31c8fb38919"
+    }
+  ]
+}
