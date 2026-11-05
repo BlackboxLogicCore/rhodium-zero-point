@@ -1,0 +1,12 @@
+{
+  "schema": "RHODIUM_R4_INDEPENDENT_GRAPH_CHECK",
+  "status": "PASS_HASH_GRAPH_AND_REPORT_CONSISTENCY_ONLY",
+  "model_sha256": "a7c33f9ef85d06734cc9d1f943f7e2ba57c77e769df727f4d3e217d9f672b0cc",
+  "report_sha256": "1989287067f88d555eb8b0bc9099d17914faab350e4bbcd9d523d47bc5101004",
+  "node_count": 1212,
+  "dynamic_quantize_nodes": 120,
+  "attention_nodes": 30,
+  "compared_report_rows": 65,
+  "neural_arithmetic_independently_recomputed": false,
+  "source_sha256": "cf40be31082283adb0bf66a3897b99a3da1c0aa61c7677e0d3fa76b7975ebcdb"
+}

@@ -1,0 +1,746 @@
+{
+  "schema": "RHODIUM_GRAPH_INSPECTION_R4",
+  "attention_nodes": [
+    {
+      "name": "/model/layers.0/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.0/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.0/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.0/attn/v_proj/MatMul/output_0",
+        "past_key_values.0.key",
+        "past_key_values.0.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.1/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.1/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.1/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.1/attn/v_proj/MatMul/output_0",
+        "past_key_values.1.key",
+        "past_key_values.1.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.2/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.2/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.2/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.2/attn/v_proj/MatMul/output_0",
+        "past_key_values.2.key",
+        "past_key_values.2.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.3/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.3/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.3/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.3/attn/v_proj/MatMul/output_0",
+        "past_key_values.3.key",
+        "past_key_values.3.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.4/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.4/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.4/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.4/attn/v_proj/MatMul/output_0",
+        "past_key_values.4.key",
+        "past_key_values.4.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.5/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.5/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.5/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.5/attn/v_proj/MatMul/output_0",
+        "past_key_values.5.key",
+        "past_key_values.5.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.6/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.6/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.6/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.6/attn/v_proj/MatMul/output_0",
+        "past_key_values.6.key",
+        "past_key_values.6.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.7/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.7/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.7/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.7/attn/v_proj/MatMul/output_0",
+        "past_key_values.7.key",
+        "past_key_values.7.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.8/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.8/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.8/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.8/attn/v_proj/MatMul/output_0",
+        "past_key_values.8.key",
+        "past_key_values.8.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.9/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.9/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.9/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.9/attn/v_proj/MatMul/output_0",
+        "past_key_values.9.key",
+        "past_key_values.9.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.10/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.10/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.10/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.10/attn/v_proj/MatMul/output_0",
+        "past_key_values.10.key",
+        "past_key_values.10.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.11/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.11/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.11/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.11/attn/v_proj/MatMul/output_0",
+        "past_key_values.11.key",
+        "past_key_values.11.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.12/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.12/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.12/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.12/attn/v_proj/MatMul/output_0",
+        "past_key_values.12.key",
+        "past_key_values.12.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.13/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.13/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.13/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.13/attn/v_proj/MatMul/output_0",
+        "past_key_values.13.key",
+        "past_key_values.13.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.14/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.14/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.14/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.14/attn/v_proj/MatMul/output_0",
+        "past_key_values.14.key",
+        "past_key_values.14.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.15/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.15/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.15/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.15/attn/v_proj/MatMul/output_0",
+        "past_key_values.15.key",
+        "past_key_values.15.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.16/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.16/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.16/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.16/attn/v_proj/MatMul/output_0",
+        "past_key_values.16.key",
+        "past_key_values.16.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.17/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.17/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.17/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.17/attn/v_proj/MatMul/output_0",
+        "past_key_values.17.key",
+        "past_key_values.17.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.18/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.18/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.18/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.18/attn/v_proj/MatMul/output_0",
+        "past_key_values.18.key",
+        "past_key_values.18.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.19/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.19/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.19/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.19/attn/v_proj/MatMul/output_0",
+        "past_key_values.19.key",
+        "past_key_values.19.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.20/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.20/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.20/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.20/attn/v_proj/MatMul/output_0",
+        "past_key_values.20.key",
+        "past_key_values.20.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.21/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.21/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.21/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.21/attn/v_proj/MatMul/output_0",
+        "past_key_values.21.key",
+        "past_key_values.21.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.22/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.22/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.22/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.22/attn/v_proj/MatMul/output_0",
+        "past_key_values.22.key",
+        "past_key_values.22.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.23/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.23/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.23/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.23/attn/v_proj/MatMul/output_0",
+        "past_key_values.23.key",
+        "past_key_values.23.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.24/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.24/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.24/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.24/attn/v_proj/MatMul/output_0",
+        "past_key_values.24.key",
+        "past_key_values.24.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.25/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.25/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.25/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.25/attn/v_proj/MatMul/output_0",
+        "past_key_values.25.key",
+        "past_key_values.25.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.26/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.26/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.26/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.26/attn/v_proj/MatMul/output_0",
+        "past_key_values.26.key",
+        "past_key_values.26.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.27/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.27/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.27/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.27/attn/v_proj/MatMul/output_0",
+        "past_key_values.27.key",
+        "past_key_values.27.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.28/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.28/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.28/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.28/attn/v_proj/MatMul/output_0",
+        "past_key_values.28.key",
+        "past_key_values.28.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "/model/layers.29/attn/GroupQueryAttention",
+      "domain": "com.microsoft",
+      "attributes": {
+        "num_heads": 9,
+        "kv_num_heads": 3,
+        "scale": "NON_INTEGER_ATTRIBUTE",
+        "local_window_size": 18446744073709551615,
+        "softcap": "NON_INTEGER_ATTRIBUTE",
+        "do_rotary": 0,
+        "rotary_interleaved": 0
+      },
+      "inputs": [
+        "/model/layers.29/attn/q_rotary/RotaryEmbedding/output_0",
+        "/model/layers.29/attn/k_rotary/RotaryEmbedding/output_0",
+        "/model/layers.29/attn/v_proj/MatMul/output_0",
+        "past_key_values.29.key",
+        "past_key_values.29.value",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Sub/Cast/output_0",
+        "/model/attn_mask_reformat/attn_mask_subgraph/Gather/Cast/output_0",
+        "",
+        ""
+      ]
+    }
+  ],
+  "main_graph_ops": {
+    ":Cast": 212,
+    ":DequantizeLinear": 2,
+    ":DynamicQuantizeLinear": 120,
+    ":Gather": 2,
+    ":MatMul": 1,
+    ":MatMulInteger": 210,
+    ":Mul": 480,
+    ":ReduceSum": 1,
+    ":Shape": 1,
+    ":Sigmoid": 30,
+    ":SimplifiedLayerNormalization": 1,
+    ":Sub": 1,
+    ":Transpose": 1,
+    "com.microsoft:GroupQueryAttention": 30,
+    "com.microsoft:RotaryEmbedding": 60,
+    "com.microsoft:SkipSimplifiedLayerNormalization": 60
+  },
+  "source_sha256": "36cab541aac27713ae948bb0b7801a47cbbdbeb4528ce2bc4477dddf54922289",
+  "inference_executed": false,
+  "model_mutated": false
+}

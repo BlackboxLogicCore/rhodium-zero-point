@@ -6,6 +6,9 @@ Es gab keine Übernahme in den laufenden Eigentümerdialog oder eine Android-App
 Die zusätzliche numerische Kontrollrechnung liefert ebenfalls keinen allgemeinen
 Cache-Gleichheitsnachweis. Alle früheren Fehlbelege bleiben erhalten.
 
+Fortsetzung: [R4-Diagnose ohne Cache](cache-diagnostic-r4/README.md) grenzt die
+Abweichung durch neue, gezielte Vollberechnungen weiter ein; keine Dialogfreigabe.
+
 ## Modell und Herkunft
 
 Originalrepository `HuggingFaceTB/SmolLM2-135M-Instruct`, eingefrorene Revision

@@ -1,0 +1,13 @@
+{
+  "schema": "RHODIUM_R4_CROSS_HOST_RECEIPT",
+  "status": "PASS_ARCHIVE_OBJECTS_CANONICAL_ROOT_AND_PARENT_BINDING_ONLY",
+  "archive_sha256": "df482de8a9b4576d63f0345b1ec358aca86ebd28bc1ec452cd3721970aceebef",
+  "root_sha256": "d44e459ee18e776bc015227250c40b435c3c50718be278b47a8d2e6b0926efed",
+  "objects": 12,
+  "all_helper_sources_match_transferred_originals": true,
+  "wire_tests_linux": 8,
+  "wire_tests_windows": 8,
+  "neural_arithmetic_independently_recomputed": false,
+  "device_acceptance": false,
+  "signature": "UNSIGNED"
+}
