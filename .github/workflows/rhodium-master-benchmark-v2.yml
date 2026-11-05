@@ -1,0 +1,29 @@
+name: Rhodium Master Benchmark V2 - Infrastructure Control
+on:
+  workflow_dispatch:
+    inputs:
+      include_100m:
+        description: "Run additional synthetic 100 MiB infrastructure control"
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  infrastructure-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RHODIUM_INCLUDE_100M: ${{ inputs.include_100m && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synthetic integrity control (not Rhodium product proof)
+        run: python3 benchmark-v2/runner.py
+      - name: Upload private diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhodium-infrastructure-control
+          path: benchmark-v2/results/infrastructure-control.json
+          if-no-files-found: warn
+          retention-days: 7
