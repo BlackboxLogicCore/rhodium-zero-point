@@ -10,6 +10,9 @@ Fortsetzung: [R4-Diagnose ohne Cache](cache-diagnostic-r4/README.md) grenzt die
 Abweichung durch neue, gezielte Vollberechnungen weiter ein; keine Dialogfreigabe.
 Die [R5-Skalenmessung](quantization-scales-r5/README.md) weist anschließend 118
 veränderte Quantisierungsskalen bei bytegenau erhaltenen R4-Logits nach.
+Die [R6-Vorbereitung](external-weight-view-r6/README.md) implementiert anschließend
+eine lokal geprüfte Verweisdatei für Originalgewichte; die echte Modellinferenz
+damit ist wegen nicht beantworteter Windows-Aufrufe noch nicht ausgeführt.
 
 ## Modell und Herkunft
 

@@ -1,0 +1,9 @@
+{
+  "schema": "RHODIUM_R6_PACKAGE_VERIFICATION",
+  "status": "PASS_CONTROLLED_FIXTURE_OBJECTS_ROOT_AND_PARENT_ONLY",
+  "bytes": 34057,
+  "archive_sha256": "76a66c330659d6591b4f972aae6f765114c06261fba4dc5517f74273ecb23a30",
+  "root_sha256": "0341a9e63b083787d81daf9f3d8bec798c59201833d75bf3410e4e30227cbb13",
+  "objects": 13,
+  "signature": "UNSIGNED"
+}

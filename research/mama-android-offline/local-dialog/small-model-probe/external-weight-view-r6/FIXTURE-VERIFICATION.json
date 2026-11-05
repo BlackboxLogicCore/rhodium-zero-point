@@ -1,0 +1,57 @@
+{
+  "schema": "RHODIUM_EXTERNAL_WEIGHT_VIEW_FIXTURE_R6",
+  "status": "PASS_CONTROLLED_FIXTURE_BYTE_OFFSETS_ONLY",
+  "cases": [
+    {
+      "case": "small",
+      "source_bytes": 86181,
+      "view_bytes": 217,
+      "weight_bytes": 86016,
+      "source_sha256": "9df727fab91b6c56ae23e36c4549057eb324018169ca4a6064fe32ee229f691d",
+      "view_sha256": "f2b8ee9389c2e91a1f1724136e7d2e7a26ebbd36e1ee4ad3c85d87113bb72bea",
+      "original_readback_byte_equal": true,
+      "oracle": {
+        "status": "PASS_ORIGINAL_WEIGHT_BYTES_OFFSETS_AND_NON_WEIGHT_FIELDS_ONLY",
+        "source_sha256": "9df727fab91b6c56ae23e36c4549057eb324018169ca4a6064fe32ee229f691d",
+        "view_sha256": "f2b8ee9389c2e91a1f1724136e7d2e7a26ebbd36e1ee4ad3c85d87113bb72bea",
+        "tensors": 1,
+        "weight_bytes": 86016,
+        "inference_tested": false
+      },
+      "source_path": "/workspace/scratch/05c197893de1/rhodium-state-archive-work/build/external-weight-view-r6-first/small/fixture.onnx",
+      "view_path": "/workspace/scratch/05c197893de1/rhodium-state-archive-work/build/external-weight-view-r6-first/small/fixture-view.onnx"
+    },
+    {
+      "case": "five-mib",
+      "source_bytes": 5243050,
+      "view_bytes": 221,
+      "weight_bytes": 5242880,
+      "source_sha256": "e4caefdf5a2dae1df633a55100fff32f325cb2945a944cd7fdcab5e13571b03c",
+      "view_sha256": "daced8d69ec788b07e213574d636e64bbf84853ac7661fa17f0b495516b1ae77",
+      "original_readback_byte_equal": true,
+      "oracle": {
+        "status": "PASS_ORIGINAL_WEIGHT_BYTES_OFFSETS_AND_NON_WEIGHT_FIELDS_ONLY",
+        "source_sha256": "e4caefdf5a2dae1df633a55100fff32f325cb2945a944cd7fdcab5e13571b03c",
+        "view_sha256": "daced8d69ec788b07e213574d636e64bbf84853ac7661fa17f0b495516b1ae77",
+        "tensors": 1,
+        "weight_bytes": 5242880,
+        "inference_tested": false
+      },
+      "source_path": "/workspace/scratch/05c197893de1/rhodium-state-archive-work/build/external-weight-view-r6-first/five-mib/fixture.onnx",
+      "view_path": "/workspace/scratch/05c197893de1/rhodium-state-archive-work/build/external-weight-view-r6-first/five-mib/fixture-view.onnx"
+    }
+  ],
+  "elapsed_seconds": 0.79613918799987,
+  "owner_data_used": false,
+  "real_model_tested": false,
+  "inference_tested": false,
+  "windows_tested": false,
+  "device_acceptance": false,
+  "signature": "UNSIGNED",
+  "source_hashes": {
+    "test_external_weight_view.py": "0674f032566fbe4e9e0b3743eac374e1c16a3e0c706b3977fbd8f7839ba85b5e",
+    "verify_external_view.js": "9b579f77779fc76257ae3645ff8ff3e658d89a37f2271446f8419822068911eb",
+    "external_weight_view.py": "de56abba5ce71644ff955a8c47e363f06fa3fc6d137621f16c103346b0d45b7f",
+    "run_fixture.py": "e2604f18ba5a36e5ae739d2292c21144e5e333fcd329d4ee358b57ef4199f160"
+  }
+}
