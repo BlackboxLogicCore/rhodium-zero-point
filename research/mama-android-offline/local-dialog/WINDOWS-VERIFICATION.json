@@ -1,0 +1,19 @@
+{
+  "android_tested": false,
+  "core_modified": false,
+  "elapsed_seconds": 7.24376189999748,
+  "errors": 0,
+  "failures": 0,
+  "installation": "ISOLATED_NOT_DEPLOYED",
+  "outbound_inference": false,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.0",
+  "real_model_tested": false,
+  "schema": "RHODIUM_LOCAL_MODEL_TRANSPORT_V1",
+  "source_sha256": {
+    "local_model_dialog.py": "bea74525a028506c15bbd2c7bd7b575bbcd4569cbcbc07bcac9f311bb7f3483e",
+    "test_local_model_dialog.py": "6c7aa6f548730722622aa263437afe885ba3eb42abc869b7f60f7388cdd7a36f"
+  },
+  "status": "PASS_PROTOCOL_FIXTURES_ONLY",
+  "tests": 10
+}
