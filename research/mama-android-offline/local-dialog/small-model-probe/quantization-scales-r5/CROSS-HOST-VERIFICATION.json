@@ -1,0 +1,10 @@
+{
+  "schema": "RHODIUM_R5_CROSS_HOST_RECEIPT",
+  "status": "PASS_ARCHIVE_OBJECTS_CANONICAL_ROOT_AND_PARENT_BINDING_ONLY",
+  "root_sha256": "bd224adc7d8e00d8f6a59526a0d9e7376a4487e5b80c70e2b672876621d52bf2",
+  "archive_sha256": "bce4564e092afeb258537585906974606c6de278a20b9ea457f107b8fc898b0c",
+  "objects": 9,
+  "all_native_helper_bytes_match": true,
+  "neural_arithmetic_independently_recomputed": false,
+  "signature": "UNSIGNED"
+}

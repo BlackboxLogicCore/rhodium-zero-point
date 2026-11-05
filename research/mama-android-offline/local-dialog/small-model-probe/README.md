@@ -8,6 +8,8 @@ Cache-Gleichheitsnachweis. Alle früheren Fehlbelege bleiben erhalten.
 
 Fortsetzung: [R4-Diagnose ohne Cache](cache-diagnostic-r4/README.md) grenzt die
 Abweichung durch neue, gezielte Vollberechnungen weiter ein; keine Dialogfreigabe.
+Die [R5-Skalenmessung](quantization-scales-r5/README.md) weist anschließend 118
+veränderte Quantisierungsskalen bei bytegenau erhaltenen R4-Logits nach.
 
 ## Modell und Herkunft
 

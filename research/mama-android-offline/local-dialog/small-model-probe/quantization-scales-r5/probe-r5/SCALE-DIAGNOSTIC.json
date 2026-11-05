@@ -1,0 +1,1732 @@
+{
+  "schema": "RHODIUM_QUANTIZATION_SCALES_R5",
+  "status": "INSTRUMENTED_DIAGNOSTIC_NOT_ACCEPTANCE",
+  "model_sha256": "a7c33f9ef85d06734cc9d1f943f7e2ba57c77e769df727f4d3e217d9f672b0cc",
+  "derivative_sha256": "391aca2393b0c05d94c2cf80cb85e23fe99769f68426a0510660a87017da5422",
+  "derivative_bytes": 137155207,
+  "original_logits_byte_exact_to_r4": true,
+  "base_logits_sha256": "aad3b38f5aa86f03bff29aaff8840b51a1fac260eb365ab7225af34d92fb33bd",
+  "extended_prefix_logits_sha256": "54fd450a4d5980f4f284420d137bb16e19e4914e6707aa8f6de50a1064862d60",
+  "changed_scales": 118,
+  "scales": [
+    {
+      "name": "/model/layers.0/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.0/input_layernorm/output_0_scale",
+        "float32_le_hex": "96fa043c",
+        "value": 0.008116384968161583
+      },
+      "extended": {
+        "name": "/model/layers.0/input_layernorm/output_0_scale",
+        "float32_le_hex": "96fa043c",
+        "value": 0.008116384968161583
+      },
+      "same_bytes": true
+    },
+    {
+      "name": "/model/layers.0/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.0/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "6824713b",
+        "value": 0.003679538145661354
+      },
+      "extended": {
+        "name": "/model/layers.0/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "6824713b",
+        "value": 0.003679538145661354
+      },
+      "same_bytes": true
+    },
+    {
+      "name": "/model/layers.0/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.0/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "dd02213c",
+        "value": 0.009827342815697193
+      },
+      "extended": {
+        "name": "/model/layers.0/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "7f97223c",
+        "value": 0.009923814795911312
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.0/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.0/mlp/Mul/output_0_scale",
+        "float32_le_hex": "76a05f3d",
+        "value": 0.05459638684988022
+      },
+      "extended": {
+        "name": "/model/layers.0/mlp/Mul/output_0_scale",
+        "float32_le_hex": "d8495e3d",
+        "value": 0.054269641637802124
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.1/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.1/input_layernorm/output_0_scale",
+        "float32_le_hex": "b2e8cd3c",
+        "value": 0.025135371834039688
+      },
+      "extended": {
+        "name": "/model/layers.1/input_layernorm/output_0_scale",
+        "float32_le_hex": "ea93ce3c",
+        "value": 0.02521701529622078
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.1/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.1/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "089e8e3c",
+        "value": 0.017409339547157288
+      },
+      "extended": {
+        "name": "/model/layers.1/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "2daf8e3c",
+        "value": 0.017417514696717262
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.1/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.1/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "7ee6e73b",
+        "value": 0.0070770373567938805
+      },
+      "extended": {
+        "name": "/model/layers.1/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "c758e93b",
+        "value": 0.007121178787201643
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.1/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.1/mlp/Mul/output_0_scale",
+        "float32_le_hex": "3476443e",
+        "value": 0.19185715913772583
+      },
+      "extended": {
+        "name": "/model/layers.1/mlp/Mul/output_0_scale",
+        "float32_le_hex": "fdb9453e",
+        "value": 0.19309230148792267
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.2/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.2/input_layernorm/output_0_scale",
+        "float32_le_hex": "fa0dd63c",
+        "value": 0.02612971141934395
+      },
+      "extended": {
+        "name": "/model/layers.2/input_layernorm/output_0_scale",
+        "float32_le_hex": "83a8d53c",
+        "value": 0.026081329211592674
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.2/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.2/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "85247f3c",
+        "value": 0.01557267177850008
+      },
+      "extended": {
+        "name": "/model/layers.2/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "686a833c",
+        "value": 0.01604194939136505
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.2/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.2/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "aa7e1d3c",
+        "value": 0.009612718597054482
+      },
+      "extended": {
+        "name": "/model/layers.2/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "04f71d3c",
+        "value": 0.009641412645578384
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.2/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.2/mlp/Mul/output_0_scale",
+        "float32_le_hex": "6fe1c23e",
+        "value": 0.3806261718273163
+      },
+      "extended": {
+        "name": "/model/layers.2/mlp/Mul/output_0_scale",
+        "float32_le_hex": "2df7c63e",
+        "value": 0.3886045515537262
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.3/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.3/input_layernorm/output_0_scale",
+        "float32_le_hex": "9b18033d",
+        "value": 0.03200588747859001
+      },
+      "extended": {
+        "name": "/model/layers.3/input_layernorm/output_0_scale",
+        "float32_le_hex": "5b1e013d",
+        "value": 0.03152308985590935
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.3/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.3/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "19a6473c",
+        "value": 0.012185596860945225
+      },
+      "extended": {
+        "name": "/model/layers.3/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "87884c3c",
+        "value": 0.012483722530305386
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.3/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.3/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "b08fed3b",
+        "value": 0.007249794900417328
+      },
+      "extended": {
+        "name": "/model/layers.3/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "4785ed3b",
+        "value": 0.007248553913086653
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.3/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.3/mlp/Mul/output_0_scale",
+        "float32_le_hex": "e5f5a73c",
+        "value": 0.02050299383699894
+      },
+      "extended": {
+        "name": "/model/layers.3/mlp/Mul/output_0_scale",
+        "float32_le_hex": "1c91a83c",
+        "value": 0.02057700604200363
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.4/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.4/input_layernorm/output_0_scale",
+        "float32_le_hex": "1da7c23c",
+        "value": 0.02376132644712925
+      },
+      "extended": {
+        "name": "/model/layers.4/input_layernorm/output_0_scale",
+        "float32_le_hex": "2286c43c",
+        "value": 0.023989740759134293
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.4/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.4/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "aa05153c",
+        "value": 0.009095588698983192
+      },
+      "extended": {
+        "name": "/model/layers.4/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "407f1c3c",
+        "value": 0.009551823139190674
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.4/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.4/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "400e073c",
+        "value": 0.008243143558502197
+      },
+      "extended": {
+        "name": "/model/layers.4/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "93c3063c",
+        "value": 0.008225339464843273
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.4/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.4/mlp/Mul/output_0_scale",
+        "float32_le_hex": "84508e3c",
+        "value": 0.01737237721681595
+      },
+      "extended": {
+        "name": "/model/layers.4/mlp/Mul/output_0_scale",
+        "float32_le_hex": "fb0a793c",
+        "value": 0.015200371854007244
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.5/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.5/input_layernorm/output_0_scale",
+        "float32_le_hex": "914aeb3c",
+        "value": 0.02872207947075367
+      },
+      "extended": {
+        "name": "/model/layers.5/input_layernorm/output_0_scale",
+        "float32_le_hex": "e9fbea3c",
+        "value": 0.028684573248028755
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.5/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.5/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "f8ab633c",
+        "value": 0.013895981013774872
+      },
+      "extended": {
+        "name": "/model/layers.5/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "fc61623c",
+        "value": 0.013817306607961655
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.5/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.5/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "c7a41e3c",
+        "value": 0.009682840667665005
+      },
+      "extended": {
+        "name": "/model/layers.5/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "f1521e3c",
+        "value": 0.00966332945972681
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.5/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.5/mlp/Mul/output_0_scale",
+        "float32_le_hex": "2f17163d",
+        "value": 0.03664320334792137
+      },
+      "extended": {
+        "name": "/model/layers.5/mlp/Mul/output_0_scale",
+        "float32_le_hex": "70fb243d",
+        "value": 0.040278851985931396
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.6/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.6/input_layernorm/output_0_scale",
+        "float32_le_hex": "cff8e53c",
+        "value": 0.028072742745280266
+      },
+      "extended": {
+        "name": "/model/layers.6/input_layernorm/output_0_scale",
+        "float32_le_hex": "47f8e33c",
+        "value": 0.02782834880053997
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.6/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.6/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "16ec283c",
+        "value": 0.01031019352376461
+      },
+      "extended": {
+        "name": "/model/layers.6/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "a5f4363c",
+        "value": 0.011166726239025593
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.6/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.6/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "c34a193c",
+        "value": 0.009356203489005566
+      },
+      "extended": {
+        "name": "/model/layers.6/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "88cc173c",
+        "value": 0.009265072643756866
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.6/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.6/mlp/Mul/output_0_scale",
+        "float32_le_hex": "5ee0eb3c",
+        "value": 0.028793510049581528
+      },
+      "extended": {
+        "name": "/model/layers.6/mlp/Mul/output_0_scale",
+        "float32_le_hex": "9b10b33c",
+        "value": 0.02185850404202938
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.7/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.7/input_layernorm/output_0_scale",
+        "float32_le_hex": "c609053d",
+        "value": 0.03248002380132675
+      },
+      "extended": {
+        "name": "/model/layers.7/input_layernorm/output_0_scale",
+        "float32_le_hex": "1164063d",
+        "value": 0.0328102745115757
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.7/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.7/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "686dae3c",
+        "value": 0.02129240334033966
+      },
+      "extended": {
+        "name": "/model/layers.7/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "1171ab3c",
+        "value": 0.02092793770134449
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.7/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.7/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "aba4213c",
+        "value": 0.009865920059382915
+      },
+      "extended": {
+        "name": "/model/layers.7/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "6501203c",
+        "value": 0.009765957482159138
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.7/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.7/mlp/Mul/output_0_scale",
+        "float32_le_hex": "d4120f3d",
+        "value": 0.034930065274238586
+      },
+      "extended": {
+        "name": "/model/layers.7/mlp/Mul/output_0_scale",
+        "float32_le_hex": "c214173d",
+        "value": 0.03688503056764603
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.8/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.8/input_layernorm/output_0_scale",
+        "float32_le_hex": "81a4153d",
+        "value": 0.03653383627533913
+      },
+      "extended": {
+        "name": "/model/layers.8/input_layernorm/output_0_scale",
+        "float32_le_hex": "8878143d",
+        "value": 0.03624776005744934
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.8/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.8/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "4612ba3c",
+        "value": 0.022713791579008102
+      },
+      "extended": {
+        "name": "/model/layers.8/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "e534bf3c",
+        "value": 0.023340651765465736
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.8/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.8/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "caa6503c",
+        "value": 0.012735078111290932
+      },
+      "extended": {
+        "name": "/model/layers.8/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "40d2503c",
+        "value": 0.012745440006256104
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.8/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.8/mlp/Mul/output_0_scale",
+        "float32_le_hex": "7143e83d",
+        "value": 0.11340988427400589
+      },
+      "extended": {
+        "name": "/model/layers.8/mlp/Mul/output_0_scale",
+        "float32_le_hex": "71aaec3d",
+        "value": 0.11555946618318558
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.9/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.9/input_layernorm/output_0_scale",
+        "float32_le_hex": "34ba113d",
+        "value": 0.03557796776294708
+      },
+      "extended": {
+        "name": "/model/layers.9/input_layernorm/output_0_scale",
+        "float32_le_hex": "78c6163d",
+        "value": 0.03681036829948425
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.9/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.9/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "ce966f3c",
+        "value": 0.014623356983065605
+      },
+      "extended": {
+        "name": "/model/layers.9/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "fa61603c",
+        "value": 0.013695234432816505
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.9/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.9/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "f4d8903c",
+        "value": 0.017681576311588287
+      },
+      "extended": {
+        "name": "/model/layers.9/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "0337913c",
+        "value": 0.01772642694413662
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.9/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.9/mlp/Mul/output_0_scale",
+        "float32_le_hex": "9b86d73e",
+        "value": 0.4209488332271576
+      },
+      "extended": {
+        "name": "/model/layers.9/mlp/Mul/output_0_scale",
+        "float32_le_hex": "7a54d83e",
+        "value": 0.4225195050239563
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.10/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.10/input_layernorm/output_0_scale",
+        "float32_le_hex": "589e143d",
+        "value": 0.03628382086753845
+      },
+      "extended": {
+        "name": "/model/layers.10/input_layernorm/output_0_scale",
+        "float32_le_hex": "d7b6173d",
+        "value": 0.03703960403800011
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.10/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.10/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "8fa7ae3c",
+        "value": 0.021320132538676262
+      },
+      "extended": {
+        "name": "/model/layers.10/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "d942aa3c",
+        "value": 0.02078382857143879
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.10/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.10/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "3556793c",
+        "value": 0.015218307264149189
+      },
+      "extended": {
+        "name": "/model/layers.10/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "6a007b3c",
+        "value": 0.01531992293894291
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.10/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.10/mlp/Mul/output_0_scale",
+        "float32_le_hex": "1dcabd3d",
+        "value": 0.09267065674066544
+      },
+      "extended": {
+        "name": "/model/layers.10/mlp/Mul/output_0_scale",
+        "float32_le_hex": "7b0dd03d",
+        "value": 0.10158821195363998
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.11/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.11/input_layernorm/output_0_scale",
+        "float32_le_hex": "162cde3c",
+        "value": 0.02712063118815422
+      },
+      "extended": {
+        "name": "/model/layers.11/input_layernorm/output_0_scale",
+        "float32_le_hex": "f95ee93c",
+        "value": 0.028487669304013252
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.11/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.11/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "4d41fc3c",
+        "value": 0.030792856588959694
+      },
+      "extended": {
+        "name": "/model/layers.11/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "d063023d",
+        "value": 0.0318334698677063
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.11/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.11/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "b63f403c",
+        "value": 0.011733939871191978
+      },
+      "extended": {
+        "name": "/model/layers.11/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "9e0c423c",
+        "value": 0.011843828484416008
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.11/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.11/mlp/Mul/output_0_scale",
+        "float32_le_hex": "09243c41",
+        "value": 11.758797645568848
+      },
+      "extended": {
+        "name": "/model/layers.11/mlp/Mul/output_0_scale",
+        "float32_le_hex": "3fa53d41",
+        "value": 11.852843284606934
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.12/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.12/input_layernorm/output_0_scale",
+        "float32_le_hex": "8ac3433d",
+        "value": 0.047793902456760406
+      },
+      "extended": {
+        "name": "/model/layers.12/input_layernorm/output_0_scale",
+        "float32_le_hex": "fe1b4c3d",
+        "value": 0.04983138293027878
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.12/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.12/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "1484563c",
+        "value": 0.013093013316392899
+      },
+      "extended": {
+        "name": "/model/layers.12/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "9158553c",
+        "value": 0.013021604157984257
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.12/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.12/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "e7b0303c",
+        "value": 0.010784364305436611
+      },
+      "extended": {
+        "name": "/model/layers.12/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "3543363c",
+        "value": 0.01112442184239626
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.12/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.12/mlp/Mul/output_0_scale",
+        "float32_le_hex": "85f3f63c",
+        "value": 0.030145416036248207
+      },
+      "extended": {
+        "name": "/model/layers.12/mlp/Mul/output_0_scale",
+        "float32_le_hex": "72520b3d",
+        "value": 0.03401417285203934
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.13/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.13/input_layernorm/output_0_scale",
+        "float32_le_hex": "1b15263d",
+        "value": 0.04054747149348259
+      },
+      "extended": {
+        "name": "/model/layers.13/input_layernorm/output_0_scale",
+        "float32_le_hex": "6d91323d",
+        "value": 0.04359572008252144
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.13/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.13/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "927b883c",
+        "value": 0.016660485416650772
+      },
+      "extended": {
+        "name": "/model/layers.13/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "ae1c843c",
+        "value": 0.016126956790685654
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.13/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.13/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "5c363b3c",
+        "value": 0.011426534503698349
+      },
+      "extended": {
+        "name": "/model/layers.13/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "b07f4a3c",
+        "value": 0.01235954463481903
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.13/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.13/mlp/Mul/output_0_scale",
+        "float32_le_hex": "b11a253d",
+        "value": 0.04030865803360939
+      },
+      "extended": {
+        "name": "/model/layers.13/mlp/Mul/output_0_scale",
+        "float32_le_hex": "f902183d",
+        "value": 0.03711220994591713
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.14/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.14/input_layernorm/output_0_scale",
+        "float32_le_hex": "3d53383d",
+        "value": 0.045001257210969925
+      },
+      "extended": {
+        "name": "/model/layers.14/input_layernorm/output_0_scale",
+        "float32_le_hex": "d9d0453d",
+        "value": 0.048294875770807266
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.14/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.14/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "50c6dd3c",
+        "value": 0.027072101831436157
+      },
+      "extended": {
+        "name": "/model/layers.14/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "2bb8ce3c",
+        "value": 0.025234302505850792
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.14/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.14/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "9c1d353c",
+        "value": 0.011054422706365585
+      },
+      "extended": {
+        "name": "/model/layers.14/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "af1b433c",
+        "value": 0.0119084557518363
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.14/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.14/mlp/Mul/output_0_scale",
+        "float32_le_hex": "1aa84b3d",
+        "value": 0.04972086101770401
+      },
+      "extended": {
+        "name": "/model/layers.14/mlp/Mul/output_0_scale",
+        "float32_le_hex": "981d523d",
+        "value": 0.05129775404930115
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.15/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.15/input_layernorm/output_0_scale",
+        "float32_le_hex": "fb99203d",
+        "value": 0.03920934721827507
+      },
+      "extended": {
+        "name": "/model/layers.15/input_layernorm/output_0_scale",
+        "float32_le_hex": "da2f323d",
+        "value": 0.04350266605615616
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.15/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.15/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "5b809c3c",
+        "value": 0.01910417340695858
+      },
+      "extended": {
+        "name": "/model/layers.15/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "a837943c",
+        "value": 0.018092945218086243
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.15/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.15/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "daaf3d3c",
+        "value": 0.01157757081091404
+      },
+      "extended": {
+        "name": "/model/layers.15/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "5f9d503c",
+        "value": 0.012732832692563534
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.15/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.15/mlp/Mul/output_0_scale",
+        "float32_le_hex": "0e36113d",
+        "value": 0.035451941192150116
+      },
+      "extended": {
+        "name": "/model/layers.15/mlp/Mul/output_0_scale",
+        "float32_le_hex": "e4e5083d",
+        "value": 0.03342236578464508
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.16/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.16/input_layernorm/output_0_scale",
+        "float32_le_hex": "9305213d",
+        "value": 0.039311956614255905
+      },
+      "extended": {
+        "name": "/model/layers.16/input_layernorm/output_0_scale",
+        "float32_le_hex": "b0b5363d",
+        "value": 0.04460686445236206
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.16/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.16/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "bf3eb63c",
+        "value": 0.022246716544032097
+      },
+      "extended": {
+        "name": "/model/layers.16/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "811bb33c",
+        "value": 0.021863700821995735
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.16/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.16/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "83082b3c",
+        "value": 0.010439041070640087
+      },
+      "extended": {
+        "name": "/model/layers.16/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "fad53c3c",
+        "value": 0.011525625362992287
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.16/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.16/mlp/Mul/output_0_scale",
+        "float32_le_hex": "1dd1173d",
+        "value": 0.03706466034054756
+      },
+      "extended": {
+        "name": "/model/layers.16/mlp/Mul/output_0_scale",
+        "float32_le_hex": "53b7ea3c",
+        "value": 0.028651868924498558
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.17/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.17/input_layernorm/output_0_scale",
+        "float32_le_hex": "8d9a3f3d",
+        "value": 0.046778250485658646
+      },
+      "extended": {
+        "name": "/model/layers.17/input_layernorm/output_0_scale",
+        "float32_le_hex": "dc775d3d",
+        "value": 0.054069384932518005
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.17/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.17/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "dc55f23c",
+        "value": 0.029581956565380096
+      },
+      "extended": {
+        "name": "/model/layers.17/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "111af63c",
+        "value": 0.030041726306080818
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.17/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.17/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "e69a243c",
+        "value": 0.010046696290373802
+      },
+      "extended": {
+        "name": "/model/layers.17/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "42c6393c",
+        "value": 0.011338772252202034
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.17/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.17/mlp/Mul/output_0_scale",
+        "float32_le_hex": "6b398d3d",
+        "value": 0.06895717233419418
+      },
+      "extended": {
+        "name": "/model/layers.17/mlp/Mul/output_0_scale",
+        "float32_le_hex": "d758723d",
+        "value": 0.05916675552725792
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.18/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.18/input_layernorm/output_0_scale",
+        "float32_le_hex": "623c303d",
+        "value": 0.043026335537433624
+      },
+      "extended": {
+        "name": "/model/layers.18/input_layernorm/output_0_scale",
+        "float32_le_hex": "67e64f3d",
+        "value": 0.05075683817267418
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.18/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.18/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "fbaf2c3d",
+        "value": 0.04216001555323601
+      },
+      "extended": {
+        "name": "/model/layers.18/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "5d83083d",
+        "value": 0.033328402787446976
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.18/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.18/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "4ef44d3c",
+        "value": 0.012570453807711601
+      },
+      "extended": {
+        "name": "/model/layers.18/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "a75e563c",
+        "value": 0.013084090314805508
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.18/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.18/mlp/Mul/output_0_scale",
+        "float32_le_hex": "a4d4823d",
+        "value": 0.06388214230537415
+      },
+      "extended": {
+        "name": "/model/layers.18/mlp/Mul/output_0_scale",
+        "float32_le_hex": "38d8673d",
+        "value": 0.056602686643600464
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.19/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.19/input_layernorm/output_0_scale",
+        "float32_le_hex": "97b42f3d",
+        "value": 0.04289683327078819
+      },
+      "extended": {
+        "name": "/model/layers.19/input_layernorm/output_0_scale",
+        "float32_le_hex": "d0814f3d",
+        "value": 0.050660908222198486
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.19/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.19/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "e9e8183d",
+        "value": 0.03733149543404579
+      },
+      "extended": {
+        "name": "/model/layers.19/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "1578133d",
+        "value": 0.03600319102406502
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.19/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.19/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "c653673c",
+        "value": 0.014119094237685204
+      },
+      "extended": {
+        "name": "/model/layers.19/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "2dd5723c",
+        "value": 0.01482133287936449
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.19/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.19/mlp/Mul/output_0_scale",
+        "float32_le_hex": "1bf48d3d",
+        "value": 0.06931325048208237
+      },
+      "extended": {
+        "name": "/model/layers.19/mlp/Mul/output_0_scale",
+        "float32_le_hex": "558b763d",
+        "value": 0.06019147112965584
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.20/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.20/input_layernorm/output_0_scale",
+        "float32_le_hex": "53211f3d",
+        "value": 0.03885013982653618
+      },
+      "extended": {
+        "name": "/model/layers.20/input_layernorm/output_0_scale",
+        "float32_le_hex": "09ef373d",
+        "value": 0.04490569606423378
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.20/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.20/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "c19cba3c",
+        "value": 0.02277982421219349
+      },
+      "extended": {
+        "name": "/model/layers.20/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "e2efb23c",
+        "value": 0.021842900663614273
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.20/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.20/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "f25b6f3c",
+        "value": 0.0146093238145113
+      },
+      "extended": {
+        "name": "/model/layers.20/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "e918843c",
+        "value": 0.016125159338116646
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.20/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.20/mlp/Mul/output_0_scale",
+        "float32_le_hex": "55779b3d",
+        "value": 0.07591120153665543
+      },
+      "extended": {
+        "name": "/model/layers.20/mlp/Mul/output_0_scale",
+        "float32_le_hex": "4bae9f3d",
+        "value": 0.07796915620565414
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.21/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.21/input_layernorm/output_0_scale",
+        "float32_le_hex": "1392233d",
+        "value": 0.03993422910571098
+      },
+      "extended": {
+        "name": "/model/layers.21/input_layernorm/output_0_scale",
+        "float32_le_hex": "22ce383d",
+        "value": 0.045118458569049835
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.21/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.21/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "7a17ea3c",
+        "value": 0.028575647622346878
+      },
+      "extended": {
+        "name": "/model/layers.21/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "eabaed3c",
+        "value": 0.0290197916328907
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.21/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.21/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "48be383c",
+        "value": 0.01127583533525467
+      },
+      "extended": {
+        "name": "/model/layers.21/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "230e3c3c",
+        "value": 0.011477979831397533
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.21/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.21/mlp/Mul/output_0_scale",
+        "float32_le_hex": "1a80913d",
+        "value": 0.07104511559009552
+      },
+      "extended": {
+        "name": "/model/layers.21/mlp/Mul/output_0_scale",
+        "float32_le_hex": "e16ea03d",
+        "value": 0.07833648473024368
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.22/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.22/input_layernorm/output_0_scale",
+        "float32_le_hex": "a666203d",
+        "value": 0.03916039317846298
+      },
+      "extended": {
+        "name": "/model/layers.22/input_layernorm/output_0_scale",
+        "float32_le_hex": "fbd02c3d",
+        "value": 0.042191486805677414
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.22/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.22/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "e336c63c",
+        "value": 0.024196093901991844
+      },
+      "extended": {
+        "name": "/model/layers.22/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "84aae13c",
+        "value": 0.02754712849855423
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.22/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.22/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "5881493c",
+        "value": 0.012298904359340668
+      },
+      "extended": {
+        "name": "/model/layers.22/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "dac7543c",
+        "value": 0.012987101450562477
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.22/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.22/mlp/Mul/output_0_scale",
+        "float32_le_hex": "bcd4923d",
+        "value": 0.07169482111930847
+      },
+      "extended": {
+        "name": "/model/layers.22/mlp/Mul/output_0_scale",
+        "float32_le_hex": "d3c28f3d",
+        "value": 0.07019581645727158
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.23/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.23/input_layernorm/output_0_scale",
+        "float32_le_hex": "646c133d",
+        "value": 0.03599204123020172
+      },
+      "extended": {
+        "name": "/model/layers.23/input_layernorm/output_0_scale",
+        "float32_le_hex": "85dd123d",
+        "value": 0.03585578873753548
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.23/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.23/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "7b62593d",
+        "value": 0.05307243391871452
+      },
+      "extended": {
+        "name": "/model/layers.23/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "8a93483d",
+        "value": 0.048968829214572906
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.23/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.23/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "6e42533c",
+        "value": 0.01289425604045391
+      },
+      "extended": {
+        "name": "/model/layers.23/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "aac04a3c",
+        "value": 0.012375036254525185
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.23/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.23/mlp/Mul/output_0_scale",
+        "float32_le_hex": "32c0c63d",
+        "value": 0.09704627096652985
+      },
+      "extended": {
+        "name": "/model/layers.23/mlp/Mul/output_0_scale",
+        "float32_le_hex": "df78bc3d",
+        "value": 0.09202741831541061
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.24/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.24/input_layernorm/output_0_scale",
+        "float32_le_hex": "5f511d3d",
+        "value": 0.03840767964720726
+      },
+      "extended": {
+        "name": "/model/layers.24/input_layernorm/output_0_scale",
+        "float32_le_hex": "98271c3d",
+        "value": 0.03812369704246521
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.24/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.24/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "6383ee3c",
+        "value": 0.029115384444594383
+      },
+      "extended": {
+        "name": "/model/layers.24/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "6286de3c",
+        "value": 0.027163688093423843
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.24/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.24/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "32ca643c",
+        "value": 0.013964222744107246
+      },
+      "extended": {
+        "name": "/model/layers.24/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "5325603c",
+        "value": 0.013680773787200451
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.24/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.24/mlp/Mul/output_0_scale",
+        "float32_le_hex": "bfd2bd3d",
+        "value": 0.09268712252378464
+      },
+      "extended": {
+        "name": "/model/layers.24/mlp/Mul/output_0_scale",
+        "float32_le_hex": "34add63d",
+        "value": 0.1048225462436676
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.25/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.25/input_layernorm/output_0_scale",
+        "float32_le_hex": "b11b263d",
+        "value": 0.040553752332925797
+      },
+      "extended": {
+        "name": "/model/layers.25/input_layernorm/output_0_scale",
+        "float32_le_hex": "94d32c3d",
+        "value": 0.04219396412372589
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.25/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.25/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "1a7dec3c",
+        "value": 0.02886824682354927
+      },
+      "extended": {
+        "name": "/model/layers.25/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "eb48033d",
+        "value": 0.03205196186900139
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.25/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.25/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "8fdc6b3c",
+        "value": 0.014395846985280514
+      },
+      "extended": {
+        "name": "/model/layers.25/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "24d6623c",
+        "value": 0.01384500041604042
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.25/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.25/mlp/Mul/output_0_scale",
+        "float32_le_hex": "0707cc3d",
+        "value": 0.09962277859449387
+      },
+      "extended": {
+        "name": "/model/layers.25/mlp/Mul/output_0_scale",
+        "float32_le_hex": "db28b23d",
+        "value": 0.08699198812246323
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.26/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.26/input_layernorm/output_0_scale",
+        "float32_le_hex": "efe2283d",
+        "value": 0.041232045739889145
+      },
+      "extended": {
+        "name": "/model/layers.26/input_layernorm/output_0_scale",
+        "float32_le_hex": "35bd2b3d",
+        "value": 0.0419284887611866
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.26/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.26/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "38cf023d",
+        "value": 0.03193590044975281
+      },
+      "extended": {
+        "name": "/model/layers.26/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "547c143d",
+        "value": 0.036251381039619446
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.26/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.26/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "9fbe853c",
+        "value": 0.01632624678313732
+      },
+      "extended": {
+        "name": "/model/layers.26/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "84c7833c",
+        "value": 0.01608634740114212
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.26/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.26/mlp/Mul/output_0_scale",
+        "float32_le_hex": "f306da3d",
+        "value": 0.10645856708288193
+      },
+      "extended": {
+        "name": "/model/layers.26/mlp/Mul/output_0_scale",
+        "float32_le_hex": "7117eb3d",
+        "value": 0.11479080468416214
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.27/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.27/input_layernorm/output_0_scale",
+        "float32_le_hex": "0dc1383d",
+        "value": 0.045105982571840286
+      },
+      "extended": {
+        "name": "/model/layers.27/input_layernorm/output_0_scale",
+        "float32_le_hex": "201b3a3d",
+        "value": 0.04543602466583252
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.27/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.27/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "1d36273d",
+        "value": 0.04082309082150459
+      },
+      "extended": {
+        "name": "/model/layers.27/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "a9f1223d",
+        "value": 0.039781246334314346
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.27/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.27/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "b5a8a03c",
+        "value": 0.019611695781350136
+      },
+      "extended": {
+        "name": "/model/layers.27/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "a3ec9e3c",
+        "value": 0.019399946555495262
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.27/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.27/mlp/Mul/output_0_scale",
+        "float32_le_hex": "2d95063e",
+        "value": 0.13142843544483185
+      },
+      "extended": {
+        "name": "/model/layers.27/mlp/Mul/output_0_scale",
+        "float32_le_hex": "3466093e",
+        "value": 0.13417893648147583
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.28/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.28/input_layernorm/output_0_scale",
+        "float32_le_hex": "bf79203d",
+        "value": 0.03917860612273216
+      },
+      "extended": {
+        "name": "/model/layers.28/input_layernorm/output_0_scale",
+        "float32_le_hex": "8a4a1f3d",
+        "value": 0.03888944536447525
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.28/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.28/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "7c0f073d",
+        "value": 0.0329737514257431
+      },
+      "extended": {
+        "name": "/model/layers.28/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "47c7043d",
+        "value": 0.032416608184576035
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.28/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.28/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "b520833d",
+        "value": 0.06402722746133804
+      },
+      "extended": {
+        "name": "/model/layers.28/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "fedf823d",
+        "value": 0.0639037936925888
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.28/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.28/mlp/Mul/output_0_scale",
+        "float32_le_hex": "11921741",
+        "value": 9.473160743713379
+      },
+      "extended": {
+        "name": "/model/layers.28/mlp/Mul/output_0_scale",
+        "float32_le_hex": "9afc1641",
+        "value": 9.436670303344727
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.29/input_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.29/input_layernorm/output_0_scale",
+        "float32_le_hex": "546d2f3d",
+        "value": 0.04282887279987335
+      },
+      "extended": {
+        "name": "/model/layers.29/input_layernorm/output_0_scale",
+        "float32_le_hex": "f54b2f3d",
+        "value": 0.04279704764485359
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.29/attn/GroupQueryAttention/output_0_scale",
+      "base": {
+        "name": "/model/layers.29/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "1510563d",
+        "value": 0.05226143077015877
+      },
+      "extended": {
+        "name": "/model/layers.29/attn/GroupQueryAttention/output_0_scale",
+        "float32_le_hex": "26c2533d",
+        "value": 0.051698826253414154
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.29/post_attention_layernorm/output_0_scale",
+      "base": {
+        "name": "/model/layers.29/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "02c20d3e",
+        "value": 0.13843539357185364
+      },
+      "extended": {
+        "name": "/model/layers.29/post_attention_layernorm/output_0_scale",
+        "float32_le_hex": "0cdd0e3e",
+        "value": 0.13951510190963745
+      },
+      "same_bytes": false
+    },
+    {
+      "name": "/model/layers.29/mlp/Mul/output_0_scale",
+      "base": {
+        "name": "/model/layers.29/mlp/Mul/output_0_scale",
+        "float32_le_hex": "148d3440",
+        "value": 2.821110725402832
+      },
+      "extended": {
+        "name": "/model/layers.29/mlp/Mul/output_0_scale",
+        "float32_le_hex": "fac13340",
+        "value": 2.8087143898010254
+      },
+      "same_bytes": false
+    }
+  ],
+  "input_token_ids": [
+    1,
+    9690,
+    198,
+    2683,
+    359,
+    253,
+    5356,
+    11173,
+    30,
+    2,
+    198,
+    1,
+    4093,
+    198,
+    1780,
+    314,
+    9354,
+    47,
+    19842,
+    281,
+    582,
+    1890,
+    6330,
+    30,
+    2,
+    198,
+    1,
+    520,
+    9531,
+    198
+  ],
+  "appended_token": 504,
+  "elapsed_seconds": 6.570987500017509,
+  "source_sha256": "8ed753d7f593045f4b62a2d0903e943c00fc56f6150d0fabad9f4c92644bb40f",
+  "original_model_mutated": false,
+  "owner_data_used": false,
+  "core_access": false,
+  "generated_response_test": false
+}

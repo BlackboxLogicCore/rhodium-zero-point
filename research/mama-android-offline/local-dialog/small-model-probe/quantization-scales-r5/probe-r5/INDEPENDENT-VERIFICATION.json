@@ -1,0 +1,12 @@
+{
+  "schema": "RHODIUM_SCALE_INDEPENDENT_R5",
+  "status": "PASS_MODEL_DERIVATION_FLOAT_BYTES_AND_RECORDED_LOGIT_BINDING_ONLY",
+  "report_sha256": "bd05cc39ddb8bcfe668b34778e3cb6d19170ac0195e90423d6a5a6a019f7e7d5",
+  "model_sha256": "a7c33f9ef85d06734cc9d1f943f7e2ba57c77e769df727f4d3e217d9f672b0cc",
+  "derivative_sha256": "391aca2393b0c05d94c2cf80cb85e23fe99769f68426a0510660a87017da5422",
+  "original_graph_and_weights_bytes_preserved": true,
+  "appended_float_scalar_outputs": 120,
+  "changed_scales": 118,
+  "neural_arithmetic_independently_recomputed": false,
+  "source_sha256": "3c3b4fa1e025e473e42b79636d3c94c7fd524fdfd6bd0bb759ec43a3c8dacbe8"
+}
