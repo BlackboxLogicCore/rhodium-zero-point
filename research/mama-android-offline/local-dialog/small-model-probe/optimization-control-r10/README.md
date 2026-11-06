@@ -1,0 +1,3 @@
+# R10 Graphoptimierung als Kontrollvariable
+
+Am 06.11.2026 auf Windows mit CPUExecutionProvider ausgeführt. R9 nutzt ORT_ENABLE_BASIC. R10 setzt vor der Sitzungserstellung ORT_DISABLE_ALL. Modelle, Laufzeitversion, Eingaben und Aufteilungen wurden anhand beider Berichte abgeglichen. R10 endete nach 50,073 Sekunden mit Exit 0. Der separate Vergleicher bestätigte SHA-256 und direkte Bytegleichheit aller 30 Array-Paare sowie gleiche Top-1-Werte. Die zuvor gemessene Token-für-Token-Abweichung bleibt damit für diese Eingaben auch ohne Graphoptimierung bestehen. Als nächstes kommt ein Vergleich der Operatorpfade für Sequenzlänge eins und mehrere Token infrage. Dialogqualität und Geräteabnahme bleiben offen.

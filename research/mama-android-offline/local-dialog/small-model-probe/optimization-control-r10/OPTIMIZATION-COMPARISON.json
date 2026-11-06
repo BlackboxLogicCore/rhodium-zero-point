@@ -1,0 +1,743 @@
+{
+  "scope": "WINDOWS_CPU_FIXTURE_ONLY",
+  "comparison": "ORT_ENABLE_BASIC versus ORT_DISABLE_ALL",
+  "r10_report_sha256": "553c56975f9e28320fdb4bbd6fbd3bfc38de3a0401ccd3f3798646657349f47c",
+  "r10_worker_sha256": "dd460aaf8edb5306de2de6f16854db0a821865c6681fe4ab2a91816cdc3a5490",
+  "r10_watchdog": {
+    "schema": "RHODIUM_SMALL_MODEL_WATCHDOG_V1",
+    "pid": 18160,
+    "exit": 0,
+    "guard_stop": null,
+    "minimum_free_physical_bytes": 518524928,
+    "elapsed_seconds": 50.072524299997895,
+    "child_stopped": true,
+    "only_owned_child_targeted": true,
+    "model_report_exists": true,
+    "shared_services_modified": false
+  },
+  "byte_equal": 30,
+  "top1_equal": 30,
+  "max_abs": 0.0,
+  "r10_cache": [
+    {
+      "model": "dynamic",
+      "case": "de_codeword",
+      "comparisons": [
+        {
+          "kind": "split_first",
+          "partition": [
+            1,
+            29
+          ],
+          "max_abs": 8.346160888671875,
+          "direct_byte_equal": false,
+          "same_top1": false,
+          "within_1e_4": false
+        },
+        {
+          "kind": "split_half",
+          "partition": [
+            15,
+            15
+          ],
+          "max_abs": 7.67352294921875,
+          "direct_byte_equal": false,
+          "same_top1": false,
+          "within_1e_4": false
+        },
+        {
+          "kind": "tokenwise",
+          "partition": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 7.469003677368164,
+          "direct_byte_equal": false,
+          "same_top1": false,
+          "within_1e_4": false
+        }
+      ]
+    },
+    {
+      "model": "dynamic",
+      "case": "en_arithmetic",
+      "comparisons": [
+        {
+          "kind": "split_first",
+          "partition": [
+            1,
+            21
+          ],
+          "max_abs": 7.296515464782715,
+          "direct_byte_equal": false,
+          "same_top1": true,
+          "within_1e_4": false
+        },
+        {
+          "kind": "split_half",
+          "partition": [
+            11,
+            11
+          ],
+          "max_abs": 5.562152862548828,
+          "direct_byte_equal": false,
+          "same_top1": true,
+          "within_1e_4": false
+        },
+        {
+          "kind": "tokenwise",
+          "partition": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 6.6677751541137695,
+          "direct_byte_equal": false,
+          "same_top1": true,
+          "within_1e_4": false
+        }
+      ]
+    },
+    {
+      "model": "dynamic",
+      "case": "de_history",
+      "comparisons": [
+        {
+          "kind": "split_first",
+          "partition": [
+            1,
+            45
+          ],
+          "max_abs": 7.202544689178467,
+          "direct_byte_equal": false,
+          "same_top1": true,
+          "within_1e_4": false
+        },
+        {
+          "kind": "split_half",
+          "partition": [
+            23,
+            23
+          ],
+          "max_abs": 4.595029830932617,
+          "direct_byte_equal": false,
+          "same_top1": true,
+          "within_1e_4": false
+        },
+        {
+          "kind": "tokenwise",
+          "partition": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 5.208713531494141,
+          "direct_byte_equal": false,
+          "same_top1": true,
+          "within_1e_4": false
+        }
+      ]
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_codeword",
+      "comparisons": [
+        {
+          "kind": "split_first",
+          "partition": [
+            1,
+            29
+          ],
+          "max_abs": 0.0,
+          "direct_byte_equal": true,
+          "same_top1": true,
+          "within_1e_4": true
+        },
+        {
+          "kind": "split_half",
+          "partition": [
+            15,
+            15
+          ],
+          "max_abs": 0.0,
+          "direct_byte_equal": true,
+          "same_top1": true,
+          "within_1e_4": true
+        },
+        {
+          "kind": "tokenwise",
+          "partition": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 4.578824996948242,
+          "direct_byte_equal": false,
+          "same_top1": true,
+          "within_1e_4": false
+        }
+      ]
+    },
+    {
+      "model": "fixed_r8",
+      "case": "en_arithmetic",
+      "comparisons": [
+        {
+          "kind": "split_first",
+          "partition": [
+            1,
+            21
+          ],
+          "max_abs": 0.0,
+          "direct_byte_equal": true,
+          "same_top1": true,
+          "within_1e_4": true
+        },
+        {
+          "kind": "split_half",
+          "partition": [
+            11,
+            11
+          ],
+          "max_abs": 0.0,
+          "direct_byte_equal": true,
+          "same_top1": true,
+          "within_1e_4": true
+        },
+        {
+          "kind": "tokenwise",
+          "partition": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 3.587752342224121,
+          "direct_byte_equal": false,
+          "same_top1": false,
+          "within_1e_4": false
+        }
+      ]
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_history",
+      "comparisons": [
+        {
+          "kind": "split_first",
+          "partition": [
+            1,
+            45
+          ],
+          "max_abs": 0.0,
+          "direct_byte_equal": true,
+          "same_top1": true,
+          "within_1e_4": true
+        },
+        {
+          "kind": "split_half",
+          "partition": [
+            23,
+            23
+          ],
+          "max_abs": 0.0,
+          "direct_byte_equal": true,
+          "same_top1": true,
+          "within_1e_4": true
+        },
+        {
+          "kind": "tokenwise",
+          "partition": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.1228094100952148,
+          "direct_byte_equal": false,
+          "same_top1": true,
+          "within_1e_4": false
+        }
+      ]
+    }
+  ],
+  "arrays": [
+    {
+      "model": "dynamic",
+      "case": "de_codeword",
+      "mode": "base",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "c83efb4b5d127ea4ec402632c296b831c15dd7abf32f1b7c0f9ab22e4016208e",
+      "sha256_r10": "c83efb4b5d127ea4ec402632c296b831c15dd7abf32f1b7c0f9ab22e4016208e"
+    },
+    {
+      "model": "dynamic",
+      "case": "de_codeword",
+      "mode": "extended_prefix",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "11acdfb0d99f36c77fb1d8fe880004859ce939dd37e9972b6f342175d8e657b6",
+      "sha256_r10": "11acdfb0d99f36c77fb1d8fe880004859ce939dd37e9972b6f342175d8e657b6"
+    },
+    {
+      "model": "dynamic",
+      "case": "de_codeword",
+      "mode": "split_first",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "ef86abd93576ee42cd7a5ad41a2055cf0b8b939897ad78bd9fa7c756df308737",
+      "sha256_r10": "ef86abd93576ee42cd7a5ad41a2055cf0b8b939897ad78bd9fa7c756df308737"
+    },
+    {
+      "model": "dynamic",
+      "case": "de_codeword",
+      "mode": "split_half",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "740dbad44a92c1549b42973f0f4168154fca182b831b748111dc6c1e0b5eb270",
+      "sha256_r10": "740dbad44a92c1549b42973f0f4168154fca182b831b748111dc6c1e0b5eb270"
+    },
+    {
+      "model": "dynamic",
+      "case": "de_codeword",
+      "mode": "tokenwise",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "56780eb7b1f7faeef65fc886f662c63b7c5b973853823bd6ee1c8a2ec1fb47b4",
+      "sha256_r10": "56780eb7b1f7faeef65fc886f662c63b7c5b973853823bd6ee1c8a2ec1fb47b4"
+    },
+    {
+      "model": "dynamic",
+      "case": "en_arithmetic",
+      "mode": "base",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "59f514311eee10d8e935e282e295e51b60c1835235c2c24ee1e79921e0ba727f",
+      "sha256_r10": "59f514311eee10d8e935e282e295e51b60c1835235c2c24ee1e79921e0ba727f"
+    },
+    {
+      "model": "dynamic",
+      "case": "en_arithmetic",
+      "mode": "extended_prefix",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "20082b70fbf80e8063bbb322cc40e0dfd88ad22a1300355f48932d1084e1b47d",
+      "sha256_r10": "20082b70fbf80e8063bbb322cc40e0dfd88ad22a1300355f48932d1084e1b47d"
+    },
+    {
+      "model": "dynamic",
+      "case": "en_arithmetic",
+      "mode": "split_first",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "a05091392cd6b1fa5f5cd5660ee89fb2e3726b8a7473e4aa1900b493b758bd85",
+      "sha256_r10": "a05091392cd6b1fa5f5cd5660ee89fb2e3726b8a7473e4aa1900b493b758bd85"
+    },
+    {
+      "model": "dynamic",
+      "case": "en_arithmetic",
+      "mode": "split_half",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "0511cf7cc54f7a16d60eeaa1a3e20023dd8b80ae9db50dcbb23e10525697bf9c",
+      "sha256_r10": "0511cf7cc54f7a16d60eeaa1a3e20023dd8b80ae9db50dcbb23e10525697bf9c"
+    },
+    {
+      "model": "dynamic",
+      "case": "en_arithmetic",
+      "mode": "tokenwise",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "07e0ef60b2db0da1b27f1804b845bedd011277cddd99bcc2f67a10d666026852",
+      "sha256_r10": "07e0ef60b2db0da1b27f1804b845bedd011277cddd99bcc2f67a10d666026852"
+    },
+    {
+      "model": "dynamic",
+      "case": "de_history",
+      "mode": "base",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "58d3e406a400cc3d3d3d4159de860e690a834d0aff8e6fa1ef719ee441cabce7",
+      "sha256_r10": "58d3e406a400cc3d3d3d4159de860e690a834d0aff8e6fa1ef719ee441cabce7"
+    },
+    {
+      "model": "dynamic",
+      "case": "de_history",
+      "mode": "extended_prefix",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "575233561a39d134ce444f3f514e26697919ee3a19da90f54a82ef9f44f2e42a",
+      "sha256_r10": "575233561a39d134ce444f3f514e26697919ee3a19da90f54a82ef9f44f2e42a"
+    },
+    {
+      "model": "dynamic",
+      "case": "de_history",
+      "mode": "split_first",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "f7b39f8f9cdb0bc28573b85b7ed56f43e5c6d07d9b1c517a7e14240e42807ec2",
+      "sha256_r10": "f7b39f8f9cdb0bc28573b85b7ed56f43e5c6d07d9b1c517a7e14240e42807ec2"
+    },
+    {
+      "model": "dynamic",
+      "case": "de_history",
+      "mode": "split_half",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "e158894a29f13b1e01ee5317ddd119e8651d72a08712a775db94ce70d75524db",
+      "sha256_r10": "e158894a29f13b1e01ee5317ddd119e8651d72a08712a775db94ce70d75524db"
+    },
+    {
+      "model": "dynamic",
+      "case": "de_history",
+      "mode": "tokenwise",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "14bae952e0abd1464e37017bd6e742adb86788f575096861de400ff3ca2945b5",
+      "sha256_r10": "14bae952e0abd1464e37017bd6e742adb86788f575096861de400ff3ca2945b5"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_codeword",
+      "mode": "base",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "1e72afe0648d4d2ce9cde68e6fd9d52ec64a84c706b8757d299c754dcd19856d",
+      "sha256_r10": "1e72afe0648d4d2ce9cde68e6fd9d52ec64a84c706b8757d299c754dcd19856d"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_codeword",
+      "mode": "extended_prefix",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "1e72afe0648d4d2ce9cde68e6fd9d52ec64a84c706b8757d299c754dcd19856d",
+      "sha256_r10": "1e72afe0648d4d2ce9cde68e6fd9d52ec64a84c706b8757d299c754dcd19856d"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_codeword",
+      "mode": "split_first",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "1e72afe0648d4d2ce9cde68e6fd9d52ec64a84c706b8757d299c754dcd19856d",
+      "sha256_r10": "1e72afe0648d4d2ce9cde68e6fd9d52ec64a84c706b8757d299c754dcd19856d"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_codeword",
+      "mode": "split_half",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "1e72afe0648d4d2ce9cde68e6fd9d52ec64a84c706b8757d299c754dcd19856d",
+      "sha256_r10": "1e72afe0648d4d2ce9cde68e6fd9d52ec64a84c706b8757d299c754dcd19856d"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_codeword",
+      "mode": "tokenwise",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "80b628655de90ce2a5dc24054444061f31f1fa8983428692b3fbb4eff71484b8",
+      "sha256_r10": "80b628655de90ce2a5dc24054444061f31f1fa8983428692b3fbb4eff71484b8"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "en_arithmetic",
+      "mode": "base",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "be1087e90e2eef09e710c34df94a6ac5e0e75c239bb878b8664783b50f185ccb",
+      "sha256_r10": "be1087e90e2eef09e710c34df94a6ac5e0e75c239bb878b8664783b50f185ccb"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "en_arithmetic",
+      "mode": "extended_prefix",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "be1087e90e2eef09e710c34df94a6ac5e0e75c239bb878b8664783b50f185ccb",
+      "sha256_r10": "be1087e90e2eef09e710c34df94a6ac5e0e75c239bb878b8664783b50f185ccb"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "en_arithmetic",
+      "mode": "split_first",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "be1087e90e2eef09e710c34df94a6ac5e0e75c239bb878b8664783b50f185ccb",
+      "sha256_r10": "be1087e90e2eef09e710c34df94a6ac5e0e75c239bb878b8664783b50f185ccb"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "en_arithmetic",
+      "mode": "split_half",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "be1087e90e2eef09e710c34df94a6ac5e0e75c239bb878b8664783b50f185ccb",
+      "sha256_r10": "be1087e90e2eef09e710c34df94a6ac5e0e75c239bb878b8664783b50f185ccb"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "en_arithmetic",
+      "mode": "tokenwise",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "4188e60ba4b2524f575da08003781404f15ed6ec8a450e11334b84c8c8aa2986",
+      "sha256_r10": "4188e60ba4b2524f575da08003781404f15ed6ec8a450e11334b84c8c8aa2986"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_history",
+      "mode": "base",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "d0a9015369cf48ca49f6311c522e138f9e2c7f7a158d98a3b6a0fbf6eef41fe3",
+      "sha256_r10": "d0a9015369cf48ca49f6311c522e138f9e2c7f7a158d98a3b6a0fbf6eef41fe3"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_history",
+      "mode": "extended_prefix",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "d0a9015369cf48ca49f6311c522e138f9e2c7f7a158d98a3b6a0fbf6eef41fe3",
+      "sha256_r10": "d0a9015369cf48ca49f6311c522e138f9e2c7f7a158d98a3b6a0fbf6eef41fe3"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_history",
+      "mode": "split_first",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "d0a9015369cf48ca49f6311c522e138f9e2c7f7a158d98a3b6a0fbf6eef41fe3",
+      "sha256_r10": "d0a9015369cf48ca49f6311c522e138f9e2c7f7a158d98a3b6a0fbf6eef41fe3"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_history",
+      "mode": "split_half",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "d0a9015369cf48ca49f6311c522e138f9e2c7f7a158d98a3b6a0fbf6eef41fe3",
+      "sha256_r10": "d0a9015369cf48ca49f6311c522e138f9e2c7f7a158d98a3b6a0fbf6eef41fe3"
+    },
+    {
+      "model": "fixed_r8",
+      "case": "de_history",
+      "mode": "tokenwise",
+      "byte_equal": true,
+      "top1_equal": true,
+      "max_abs": 0.0,
+      "sha256_r9": "923c336ad3b7c109ed570d5aaf4a5b21c9b5371d3ee6adff854f59558dd8f307",
+      "sha256_r10": "923c336ad3b7c109ed570d5aaf4a5b21c9b5371d3ee6adff854f59558dd8f307"
+    }
+  ]
+}
