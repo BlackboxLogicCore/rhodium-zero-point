@@ -1,0 +1,8 @@
+{
+  "schema": "RHODIUM-SIGNED-TRIGGER-V1",
+  "tenant": "PILOT-001",
+  "payload": "RHODIUM|A7|1|PILOT-001|AUTH-E2E-05A|386692e4ea5ff31e13e3a6171a19b696",
+  "signature_b64": "BVRWtWKkEJ1mZRai/j8qPLf6PCJMH93KiZ77rq5R1g4zUqO4Cig1diD/pdWBnVD1NXt6j7FbH5M7kR6bOqMc6zf2Apaao5quPpYff342l9FrRy+GQeMhcR+nYUM/yi73if5E6sfCNNea5UWDMuvgTZkThM2GFuGBXeNQRK6spnJz1TqpgFzmdsoyjpRCQa1nCHnwb4i25EE1ijamRGU+kYhX7g18f07Y4EFtXl+3OCVm37NYemlD4ejTCmB/5PShoeBMzu1IFM43vNv6d005mdqNI6aBShzl8H21gSr0ifpvTYIUOnQNns4+VjI8EI3XIKWJgujAYj0oKvprUKqwdw==",
+  "key_fingerprint_sha256": "b3a63887ce97976f84a9a1a72795e4286af0a7a087233785e5543480c09b416a",
+  "note": "Non-executable isolated signed test"
+}
