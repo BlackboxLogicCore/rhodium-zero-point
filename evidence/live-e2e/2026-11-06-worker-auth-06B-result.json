@@ -1,0 +1,1 @@
+{"schema":"RHODIUM-SIGNED-WORKER-RESULT-V1","case":"06B","status":"PASS_RESTORE","body_sha256":"85f1988d369a282a4cdd420729783741577760cff7c5e1b894e9389dfa9a89dc","worker_ran":true,"production_changed":false,"historic_gatekeeper_used":true,"bytes":1048576,"restored_sha256":"48a1fda2cb9f52d050583803a621bcf9bb0a9e105f3fb49aa621c6ebc17ee7d5","byte_for_byte_repeat":true}
