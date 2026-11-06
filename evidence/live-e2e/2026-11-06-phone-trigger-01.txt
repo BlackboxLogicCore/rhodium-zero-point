@@ -1,0 +1,3 @@
+ARMED
+To trigger from phone, replace the entire file content with: FIRE|A7|1|PILOT-001|20261106-01
+This is a non-secret test marker, not customer authentication.
