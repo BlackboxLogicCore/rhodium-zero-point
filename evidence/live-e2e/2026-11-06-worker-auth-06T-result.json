@@ -1,0 +1,1 @@
+{"schema":"RHODIUM-SIGNED-WORKER-RESULT-V1","case":"06T","status":"DENY_FORMAT","body_sha256":"cc7fd046f48cd6094579a564ca7731e63e18339226be0f4035927f3287e8c2cf","worker_ran":false,"production_changed":false,"historic_gatekeeper_used":false,"bytes":0,"restored_sha256":"","byte_for_byte_repeat":false}
