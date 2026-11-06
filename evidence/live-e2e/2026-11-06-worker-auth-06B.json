@@ -1,0 +1,7 @@
+{
+  "schema": "RHODIUM-SIGNED-WORKER-V1",
+  "key_id": "PILOT-001-RSA-20261106",
+  "tenant": "PILOT-001",
+  "body": "RHODIUM|A7|1|PILOT-001|WORKER-RESTORE-V1|db0f96b6a7ccf2a1d1fcb47bf43dd7fe|1793981973|48a1fda2cb9f52d050583803a621bcf9bb0a9e105f3fb49aa621c6ebc17ee7d5",
+  "signature_b64": "VlLKYhgHt59m/vwUfa7MXsiZ6SDJwnM5R8Szky0mhUv8gMO51yYl4TTj3Q+dsqORg9rThPLNWvqXMdDpixLl+WsXI7IiQH2d5WeoHV61rbovPxgz3usBOhHjcWruf14yu+oDQyISrjjZTbgpiR9XOXsd8bxd7GsO/HQ1+fw+VjBBhRsc5AxkHz91Y0rwcz71YAEKz2wVAiXBinnSDxWxUKv4JZsQNeW85uelKleVus9QUmtfmEVq47YzIPlzko2gfUN1Htwi0aF6ZaatMdAhmZ06FwNBSNYOU9fWW7BzwmswOC+jq0VhZpdSmftI2CkwBnQG0PjxPWamVg75ZY3yKw=="
+}
