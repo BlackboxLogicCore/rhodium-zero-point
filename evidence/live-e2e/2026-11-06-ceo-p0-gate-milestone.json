@@ -1,0 +1,54 @@
+{
+  "schema": "RHODIUM-P0-EVIDENCE-CHECKPOINT-V1",
+  "date": "2026-11-06",
+  "scope": "isolated internet transport and fixed-marker recognition",
+  "authority": "private evidence only; no production release",
+  "verified": {
+    "github_workflow_positive_runs": [
+      {
+        "run_id": 42244406142,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 42244437007,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 42244479377,
+        "conclusion": "success"
+      }
+    ],
+    "fixed_marker_negative_run": {
+      "run_id": 42248295357,
+      "input": "RHODIUM|A7|0|PILOT-001|20261106-01",
+      "observed": "FAIL: recognition mismatch",
+      "conclusion": "failure",
+      "interpretation": "expected rejection"
+    },
+    "internet_roundtrip": {
+      "request_path": "evidence/live-e2e/2026-11-06-roundtrip-04-request.txt",
+      "request_git_blob_sha": "04a89a4f3424a33ae3edaa24d5123d2e2c7cbd61",
+      "response_path": "evidence/live-e2e/2026-11-06-roundtrip-04-response.txt",
+      "response_git_blob_sha": "ff203c7530ebba66f5690f53ebc74d263f4e5e20",
+      "confirmed_response": "RHODIUM|A7|1|PILOT-001|ROUNDTRIP-04|LAPTOP-RECEIVED",
+      "path": "GitHub -> authorized Rhodium laptop -> GitHub",
+      "result": "PASS: transport response checked by independent GitHub fetch"
+    }
+  },
+  "not_proven": [
+    "phone mobile-network device receipt",
+    "customer email ownership",
+    "customer-specific cryptographic authentication",
+    "replay protection and persistence",
+    "preprovisioned worker activation by remote trigger",
+    "bitidentical restoration of arbitrary data",
+    "full P=0 production validation"
+  ],
+  "rules": [
+    "preserve originals",
+    "no arbitrary remote code execution",
+    "no mutation of Mama-Box, Forschungsbox or sealed Arbeiterbox",
+    "negative GitHub Actions run is a successful security-test rejection, not a positive workflow completion"
+  ],
+  "next_gate": "isolated authenticated one-time trigger to a fixed allowlisted action, 2 independent E2E confirmations, restore evidence, explicit owner release"
+}
