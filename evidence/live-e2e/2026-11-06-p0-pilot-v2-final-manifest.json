@@ -1,0 +1,138 @@
+{
+  "schema": "RHODIUM-ISOLATED-PILOT-V2-P0-RELEASE-EVIDENCE",
+  "date_utc": "2026-11-06",
+  "status": "RESEARCH_PILOT_VERIFIED__PRODUCTION_HOLD",
+  "deployment": "Rhodium-Germany-Tresor, D:\\Rhodium-Tests only, not inside sealed 3-box cores",
+  "topology": "independent ephemeral signing test endpoint -> private GitHub -> laptop with pinned RSA verification and allowlisted action -> private GitHub independent fetch",
+  "crypto": "RSA-2048 with PKCS#1 v1.5 SHA-256, pilot-only public key pinned by file SHA-256, 128-bit one-time nonce, 1h timestamp check",
+  "legacy_gatekeeper": {
+    "path": "D:\\Rhodium-Tests\\gatekeeper_self_expand_9bit.py",
+    "file_sha256": "B5CE007ABE81B59B45AFCE6CAA2E7107063C9C49ACC8E54A6B898E4354795606",
+    "unfolding_sha256": "7c5709781825c2f78fd6edb185bc60c62cea73898920a7f6278161c8a3dba333",
+    "start_byte": "A7",
+    "ignition_bit": 1,
+    "gate_state": "preprovisioned; 9-bit signal does not encode arbitrary unknown payload"
+  },
+  "isolated_worker": {
+    "script": "D:\\Rhodium-Tests\\RG-FIXED-WORKER-RESTORE-20261106.py",
+    "script_sha256": "C8352EEF8CB7ACADD8C8AD683BA88DD2DA9077C33AECD612E07268BF95DF8EE2",
+    "data": "deterministic 1 MiB test stream derived from historical 8-step gatekeeper state, not recovered arbitrary user content",
+    "bytes": 1048576,
+    "sha256": "48a1fda2cb9f52d050583803a621bcf9bb0a9e105f3fb49aa621c6ebc17ee7d5",
+    "checks": "byte-for-byte repeated generation on receiver and match to hash independently computed by test sender"
+  },
+  "isolated_gateway": {
+    "script": "D:\\Rhodium-Tests\\RG-GITHUB-WORKER-GATE-V2-20261106.ps1",
+    "script_sha256": "A6E0AEB3386D82AE22F2F66311126CE8D15D20D72197B521A9FCD6E4272F1C8B",
+    "public_key_file": "D:\\Rhodium-Tests\\RG-PILOT001-RSA-PUBLIC-V2-20261106.xml",
+    "public_key_file_sha256": "0CE7096879845A8D2F89EC214199068242F9C37788424FD50D8C54B06C4F6BE7",
+    "nonce_dir": "D:\\Rhodium-Tests\\RG-PILOT001-NONCES-V2-20261106",
+    "persisted_nonces": 3,
+    "local_result_dir": "D:\\Rhodium-Tests\\RG-PILOT001-RESULTS-V2-20261106",
+    "local_result_files": 8
+  },
+  "cases": [
+    {
+      "id": "06A",
+      "expected": "PASS_RESTORE",
+      "observed": "PASS_RESTORE",
+      "worker_ran": true,
+      "accepted": true,
+      "blob_sha": "b4a8b3cf6b92db308d49036803ce3781b9ea1ff0",
+      "proof_url": "https://github.com/BlackboxLogicCore/rhodium-zero-point/blob/main/evidence/live-e2e/2026-11-06-worker-auth-06A-result.json"
+    },
+    {
+      "id": "06B",
+      "expected": "PASS_RESTORE",
+      "observed": "PASS_RESTORE",
+      "worker_ran": true,
+      "accepted": true,
+      "blob_sha": "e38a80248e518579c9320dc6b779ae72494136ea",
+      "proof_url": "https://github.com/BlackboxLogicCore/rhodium-zero-point/blob/main/evidence/live-e2e/2026-11-06-worker-auth-06B-result.json"
+    },
+    {
+      "id": "06R",
+      "expected": "DENY_REPLAY",
+      "observed": "DENY_REPLAY",
+      "worker_ran": false,
+      "accepted": false,
+      "blob_sha": "a4433560843ea829d4b4cc66a458d36f4dc3d924",
+      "proof_url": "https://github.com/BlackboxLogicCore/rhodium-zero-point/blob/main/evidence/live-e2e/2026-11-06-worker-auth-06R-result.json"
+    },
+    {
+      "id": "06T",
+      "expected": "DENY_FORMAT",
+      "observed": "DENY_FORMAT",
+      "worker_ran": false,
+      "accepted": false,
+      "blob_sha": "3a75cda4a321084a5e97cedbad371c7adc11e2c0",
+      "proof_url": "https://github.com/BlackboxLogicCore/rhodium-zero-point/blob/main/evidence/live-e2e/2026-11-06-worker-auth-06T-result.json"
+    },
+    {
+      "id": "06X",
+      "expected": "DENY_TENANT",
+      "observed": "DENY_TENANT",
+      "worker_ran": false,
+      "accepted": false,
+      "blob_sha": "dfd312a6601c8fc00943eb4fda05770a4e9646f5",
+      "proof_url": "https://github.com/BlackboxLogicCore/rhodium-zero-point/blob/main/evidence/live-e2e/2026-11-06-worker-auth-06X-result.json"
+    },
+    {
+      "id": "06S",
+      "expected": "DENY_SIGNATURE",
+      "observed": "DENY_SIGNATURE",
+      "worker_ran": false,
+      "accepted": false,
+      "blob_sha": "0280d6c6a7a1620f60513b14eb17b8e745545151",
+      "proof_url": "https://github.com/BlackboxLogicCore/rhodium-zero-point/blob/main/evidence/live-e2e/2026-11-06-worker-auth-06S-result.json"
+    },
+    {
+      "id": "06E",
+      "expected": "DENY_EXPIRED",
+      "observed": "DENY_EXPIRED",
+      "worker_ran": false,
+      "accepted": false,
+      "blob_sha": "64f3e9b3478afdce3a2bb507618bc513604f76d7",
+      "proof_url": "https://github.com/BlackboxLogicCore/rhodium-zero-point/blob/main/evidence/live-e2e/2026-11-06-worker-auth-06E-result.json"
+    },
+    {
+      "id": "06M",
+      "expected": "DENY_P0_MISMATCH",
+      "observed": "DENY_P0_MISMATCH",
+      "worker_ran": true,
+      "accepted": false,
+      "blob_sha": "b6bdb9e5d1f96b3ebd20a6b0cd541b80961d2474",
+      "proof_url": "https://github.com/BlackboxLogicCore/rhodium-zero-point/blob/main/evidence/live-e2e/2026-11-06-worker-auth-06M-result.json"
+    }
+  ],
+  "outcomes": {
+    "expected_results": 8,
+    "matched_results": 8,
+    "valid_full_e2e_restorations": 2,
+    "negative_checks": 6,
+    "production_changed": false
+  },
+  "original_integrity": {
+    "sealed_worker": "C:\\Rhodium-Germany\\BOXEN\\02_ARBEITERBOX\\AUTONOMY-V4\\Rhodium-Autonomy-Final-V4.ps1",
+    "sealed_worker_sha256_after": "973440E2F69CD1C4A3F0AD62DE46309E0F83A4B33801D360343E9D25B302BA5E",
+    "historic_gatekeeper_sha256_after": "B5CE007ABE81B59B45AFCE6CAA2E7107063C9C49ACC8E54A6B898E4354795606"
+  },
+  "limits": [
+    "Pilot signing key generated in isolated test execution environment; not a durably enrolled human/customer private key",
+    "No proof of ownership of a customer mailbox or a real customer account, and no phone over cellular as signer",
+    "Only a deterministic preprovisioned 1 MiB test stream restored, not unknown arbitrary customer data",
+    "Only research worker ran; the sealed production Arbeiterbox was not executed",
+    "Nonce state is a single-machine proof of concept; crash consistency, tamper resistance, retention and distributed replay protection not fully hardened",
+    "No full backup or disaster recovery for deployment",
+    "Production release, external customer access, commercial claims remain gated by owner approval and independent deployment review",
+    "No untrusted code fetched from GitHub was executed"
+  ],
+  "next_release_requirements": [
+    "owner-controlled credential enrollment",
+    "real customer endpoint challenge and ownership verification",
+    "native Windows security deployment, hardening and operational logging",
+    "failover/recovery test using customer-selected actual data",
+    "two full E2E proofs on production candidate and owner release"
+  ],
+  "assertion": "PASS only for isolated test scope. Do not reinterpret as arbitrary data compression from 9 bits or authorization to modify sealed core."
+}
