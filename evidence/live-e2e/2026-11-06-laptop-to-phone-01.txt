@@ -1,0 +1,2 @@
+RHODIUM-LAPTOP-TO-PHONE|A7|1|PILOT-001|20261106-01
+READ-ONLY TEST MARKER. No executable payload. No authentication claim.
