@@ -1,0 +1,1 @@
+{"schema":"RHODIUM-SIGNED-WORKER-RESULT-V1","case":"06X","status":"DENY_TENANT","body_sha256":"4ac65e248d52394d22654ab7ffaeef989cd554d3a9228b0d6cfdd8866cbeb50b","worker_ran":false,"production_changed":false,"historic_gatekeeper_used":false,"bytes":0,"restored_sha256":"","byte_for_byte_repeat":false}
