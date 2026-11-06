@@ -1,0 +1,1 @@
+{"schema":"RHODIUM-AUTH-RESULT-V1","test_case":"05S","status":"DENY_SIGNATURE","input_sha256":"a9ec4e5680cdd344a043935b969e4555cbd87d42ed2bc7265b8cda09097191b9","preprovisioned_action":false,"key_fingerprint":"b3a63887ce97976f84a9a1a72795e4286af0a7a087233785e5543480c09b416a","production_modified":false}
