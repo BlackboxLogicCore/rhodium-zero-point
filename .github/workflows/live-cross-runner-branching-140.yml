@@ -1,0 +1,69 @@
+name: LIVE cross-runner branching ignition 140
+on:
+  workflow_dispatch:
+jobs:
+  sender:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate minimal trigger packet
+        shell: python
+        run: |
+          from pathlib import Path
+          import hashlib,json
+          packet=bytes([0xA7,0x01])
+          Path("trigger.bin").write_bytes(packet)
+          print(json.dumps({"sender":"GitHub runner A","wire_bytes":len(packet),"logical_trigger_bits":9,"sha256":hashlib.sha256(packet).hexdigest()}))
+      - name: Send trigger to independent runner through GitHub artifact service
+        uses: actions/upload-artifact@v4
+        with:
+          name: ignition-packet
+          path: trigger.bin
+          retention-days: 1
+  receiver:
+    needs: sender
+    runs-on: ubuntu-latest
+    steps:
+      - name: Receive packet on independent runner
+        uses: actions/download-artifact@v4
+        with:
+          name: ignition-packet
+      - name: Perform live branching receiver cascade twice
+        shell: python
+        run: |
+          import hashlib,subprocess,sys,json,collections,time
+          from pathlib import Path
+          packet=Path("trigger.bin").read_bytes()
+          assert packet==bytes([0xA7,0x01]),"WIRE_TRIGGER_INVALID"
+          CHILD="""import hashlib,sys
+          parent=bytes.fromhex(sys.argv[1])
+          slot=int(sys.argv[2])
+          assert sys.argv[3]=='A7:1'
+          state=hashlib.sha256(parent+b'RHODIUM-BRANCH-V1'+bytes([slot])).digest()
+          for step in range(1,9):state=hashlib.sha256(state+bytes([step])).digest()
+          print(state.hex())
+          """
+          def cascade(trigger):
+              assert trigger=="A7:1"
+              root=hashlib.sha256(b"RHODIUM-P0-GATEKEEPER-V1").hexdigest()
+              q=collections.deque([(1,root)])
+              out=[(1,0,root)]
+              n=2
+              while q and n<=140:
+                  pid,ph=q.popleft()
+                  for slot in (1,2):
+                      if n>140:break
+                      p=subprocess.run([sys.executable,"-I","-c",CHILD,ph,str(slot),trigger],capture_output=True,text=True,check=True,timeout=10)
+                      h=p.stdout.strip()
+                      assert len(h)==64
+                      out.append((n,pid,h))
+                      q.append((n,h))
+                      n+=1
+              return out
+          start=time.monotonic()
+          first=cascade("A7:1");second=cascade("A7:1")
+          assert first==second and len(first)==140 and len(set(v[2] for v in first))==140
+          try:cascade("A7:0")
+          except AssertionError:rejected=True
+          else:rejected=False
+          assert rejected
+          print(json.dumps({"status":"PASS","network":"GitHub artifact transfer between distinct hosted job runners","sender_bytes":len(packet),"logical_trigger_bits":9,"receiver_nodes_per_run":140,"receiver_runs":2,"independent_child_processes":278,"fingerprints_match":True,"invalid_trigger_rejected":True,"last_sha256":first[-1][2],"duration_s":round(time.monotonic()-start,3),"limitation":"Receiver algorithm and initial state preinstalled in workflow; packet carries only trigger, not arbitrary customer payload"}))
