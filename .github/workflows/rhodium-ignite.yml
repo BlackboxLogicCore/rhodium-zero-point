@@ -1,0 +1,24 @@
+name: Rhodium isolated trigger validation
+on:
+  workflow_dispatch:
+    inputs:
+      trigger:
+        description: 'Fixed, non-secret recognition marker'
+        required: true
+        default: 'RHODIUM|A7|1|PILOT-001|20261106-01'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify fixed marker without executing payload
+        shell: bash
+        env:
+          TRIGGER: ${{ inputs.trigger }}
+        run: |
+          if [ "$TRIGGER" != 'RHODIUM|A7|1|PILOT-001|20261106-01' ]; then
+            echo 'FAIL: recognition mismatch'
+            exit 1
+          fi
+          echo 'PASS: fixed trigger recognized; no remote code executed'
