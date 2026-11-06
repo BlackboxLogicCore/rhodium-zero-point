@@ -1,0 +1,71 @@
+{
+  "schema": "RHODIUM-AUTH-E2E-20261106-P0-EVIDENCE-V1",
+  "date": "2026-11-06",
+  "repo": "BlackboxLogicCore/rhodium-zero-point",
+  "test_scope": "Independent test client generated RSA signature -> private GitHub contents API -> authorized Windows laptop validator -> GitHub contents API result -> independently retrieved result",
+  "origin": "Assistant-controlled isolated external signing environment (not user's phone; not verified mailbox owner)",
+  "device": "Rhodium-Germany-Tresor",
+  "trigger_format": "RHODIUM|A7|1|PILOT-001|AUTH-E2E-05[A|B]|128-bit nonce",
+  "crypto": "RSA-2048 PKCS#1 v1.5 SHA-256; pre-registered test public key on laptop; test-only private signing key never sent to GitHub or laptop",
+  "public_key_fingerprint": "b3a63887ce97976f84a9a1a72795e4286af0a7a087233785e5543480c09b416a",
+  "local_evidence": {
+    "validator": "D:\\Rhodium-Tests\\RG-PILOT001-VALIDATE-20261106.ps1",
+    "validator_sha256": "3A4948891B166C3CB9ACA801F3BE30AA821FB3F84671F65E4C68917011F260DC",
+    "public_key_file": "D:\\Rhodium-Tests\\RG-PILOT001-RSA-PUBLIC-20261106.xml",
+    "public_key_file_sha256": "4B16691DA3EB822FE13CA1DF8703E3E5753BC3C532762ABF12613B32BDAF1B4A",
+    "replay_storage": "D:\\Rhodium-Tests\\RG-PILOT001-SEEN-20261106",
+    "persisted_unique_nonces": 2
+  },
+  "results": [
+    {
+      "id": "05A",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "result_git_blob_sha": "7097c241afbe30a030870d29e3360ee675e53ada"
+    },
+    {
+      "id": "05B",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "result_git_blob_sha": "1570f96b9f96fe7a47933abd5ad53b8730654030"
+    },
+    {
+      "id": "05R",
+      "expected": "DENY_REPLAY",
+      "actual": "DENY_REPLAY",
+      "result_git_blob_sha": "01aacf89cd5f1c752cc340dec4e46fca48566845"
+    },
+    {
+      "id": "05T",
+      "expected": "DENY_FORMAT",
+      "actual": "DENY_FORMAT",
+      "result_git_blob_sha": "1474ddddb86a8558ee5bf02aa27e3ef93a2ba341"
+    },
+    {
+      "id": "05X",
+      "expected": "DENY_TENANT_OR_KEY",
+      "actual": "DENY_TENANT_OR_KEY",
+      "result_git_blob_sha": "254960b59545d09c64bc9987194b76bca563cde9"
+    },
+    {
+      "id": "05S",
+      "expected": "DENY_SIGNATURE",
+      "actual": "DENY_SIGNATURE",
+      "result_git_blob_sha": "fb04628b0a425d49b703c3f447bb3e6d3026d967"
+    }
+  ],
+  "pass_count": 6,
+  "scope_notes": [
+    "Signature acceptance and invalid request rejection only; no actual end-user inbox ownership verification",
+    "Received content treated strictly as data; no untrusted remote code execution",
+    "Valid request acknowledges allowed test action; sealed worker application NOT executed",
+    "Test key is ephemeral, not a durably provisioned customer credential",
+    "Persistent nonce files are test-grade replay state; expiration, tamper resistance, crash consistency, and multi-node concurrency not verified",
+    "SHA256 file hashes are test records; alone they do not prove bit-identical customer data restoration",
+    "No end-to-end phone/mobile data receipt",
+    "No production or protected box changes",
+    "Historical Türsteher originals and seals not replaced"
+  ],
+  "result": "PASS_FOR_ISOLATED_SIGNED_RELAY_SCOPE_ONLY",
+  "release_gate": "HOLD; require credential enrollment, actual isolated worker execution, 2x full authenticated E2E, restoration evidence, owner approval"
+}
