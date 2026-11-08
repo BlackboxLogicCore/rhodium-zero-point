@@ -18,7 +18,7 @@ def uvar(n):
         out.append((n & 127) | 128)
         n >>= 7
     out.append(n)
-    return bytes(out + bytes([n]))
+    return bytes(out)
 
 def readvar(b, p=0):
     n = 0
