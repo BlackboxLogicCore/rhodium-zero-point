@@ -1,0 +1,12 @@
+{
+  "schema": "RHODIUM_SMALL_MODEL_WATCHDOG_V1",
+  "pid": 1844,
+  "exit": 0,
+  "guard_stop": null,
+  "minimum_free_physical_bytes": 1009049600,
+  "elapsed_seconds": 14.673252399996272,
+  "child_stopped": true,
+  "only_owned_child_targeted": true,
+  "model_report_exists": true,
+  "shared_services_modified": false
+}
