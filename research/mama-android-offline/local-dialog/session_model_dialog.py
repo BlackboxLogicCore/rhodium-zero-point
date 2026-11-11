@@ -53,14 +53,20 @@ class SessionModelDialog:
             record['busy']=True
         try:
             candidate=history+[{'role':'user','content':prompt}]
-            try:
-                answer=self.client.complete(candidate)
-            except DialogError:
-                raise
-            except Exception:
-                raise DialogError('MODEL_UNAVAILABLE') from None
-            candidate.append({'role':'assistant','content':answer})
             trimmed=False
+            while True:
+                try:
+                    answer=self.client.complete(candidate)
+                    break
+                except DialogError as error:
+                    # The client raises this before opening the HTTP connection.
+                    if str(error) != 'REQUEST_TOO_LARGE' or len(candidate) == 1:
+                        raise
+                    candidate=candidate[2:]
+                    trimmed=True
+                except Exception:
+                    raise DialogError('MODEL_UNAVAILABLE') from None
+            candidate.append({'role':'assistant','content':answer})
             # Preserve whole turns; never truncate the answer returned to the user.
             while candidate:
                 try:

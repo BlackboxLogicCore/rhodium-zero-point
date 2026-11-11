@@ -1,0 +1,27 @@
+test_complete_content_length_response_is_accepted (test_local_model_dialog.TransportTests.test_complete_content_length_response_is_accepted) ... ok
+test_connection_failure_is_sanitized (test_local_model_dialog.TransportTests.test_connection_failure_is_sanitized) ... ok
+test_empty_answer_and_truncation_rejected (test_local_model_dialog.TransportTests.test_empty_answer_and_truncation_rejected) ... ok
+test_empty_or_unbounded_history_rejected (test_local_model_dialog.TransportTests.test_empty_or_unbounded_history_rejected) ... ok
+test_invalid_endpoint_rejected (test_local_model_dialog.TransportTests.test_invalid_endpoint_rejected) ... ok
+test_large_and_malformed_response_rejected (test_local_model_dialog.TransportTests.test_large_and_malformed_response_rejected) ... ok
+test_model_identity_mismatch_rejected (test_local_model_dialog.TransportTests.test_model_identity_mismatch_rejected) ... ok
+test_multiturn_request_and_unicode_answer (test_local_model_dialog.TransportTests.test_multiturn_request_and_unicode_answer) ... ok
+test_redirect_is_not_followed (test_local_model_dialog.TransportTests.test_redirect_is_not_followed) ... ok
+test_system_and_tool_history_rejected_before_send (test_local_model_dialog.TransportTests.test_system_and_tool_history_rejected_before_send) ... ok
+test_tool_call_rejected (test_local_model_dialog.TransportTests.test_tool_call_rejected) ... ok
+test_truncated_content_length_is_rejected (test_local_model_dialog.TransportTests.test_truncated_content_length_is_rejected) ... ok
+test_capacity_preserves_other_sessions (test_session_model_dialog.SessionTests.test_capacity_preserves_other_sessions) ... ok
+test_closed_inflight_result_discarded (test_session_model_dialog.SessionTests.test_closed_inflight_result_discarded) ... ok
+test_escaped_history_is_trimmed_before_http_request (test_session_model_dialog.SessionTests.test_escaped_history_is_trimmed_before_http_request) ... ok
+test_expired_session_does_not_send (test_session_model_dialog.SessionTests.test_expired_session_does_not_send) ... ok
+test_failure_does_not_pollute_history (test_session_model_dialog.SessionTests.test_failure_does_not_pollute_history) ... ok
+test_histories_are_isolated_and_responses_labelled (test_session_model_dialog.SessionTests.test_histories_are_isolated_and_responses_labelled) ... ok
+test_invalid_input_does_not_send (test_session_model_dialog.SessionTests.test_invalid_input_does_not_send) ... ok
+test_long_answer_returned_intact_but_not_retained (test_session_model_dialog.SessionTests.test_long_answer_returned_intact_but_not_retained) ... ok
+test_same_session_busy_other_session_works (test_session_model_dialog.SessionTests.test_same_session_busy_other_session_works) ... ok
+test_unknown_session_cannot_send (test_session_model_dialog.SessionTests.test_unknown_session_cannot_send) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 8.711s
+
+OK

@@ -79,6 +79,22 @@ class SessionTests(unittest.TestCase):
         for prompt in ['', 'x'*1801, None]:
             with self.assertRaises(DialogError):self.sessions.reply(A,prompt)
         self.assertEqual(self.server.requests,[])
+    def test_escaped_history_is_trimmed_before_http_request(self):
+        self.sessions.open(A)
+        first, second = '\x01' * 8000, '\x02' * 3000
+        self.server.answer = first
+        self.sessions.reply(A, 'erste Frage')
+        self.server.answer = second
+        self.sessions.reply(A, 'zweite Frage')
+        self.server.answer = 'kurz'
+        result = self.sessions.reply(A, 'dritte Frage')
+        self.assertTrue(result['history_trimmed'])
+        self.assertEqual(len(self.server.requests), 3)
+        self.assertEqual(
+            [m['content'] for m in self.server.requests[-1]['messages'][1:]],
+            ['zweite Frage', second, 'dritte Frage'],
+        )
+
     def test_long_answer_returned_intact_but_not_retained(self):
         self.sessions.open(A);self.server.answer='x'*9000
         result=self.sessions.reply(A,'öffentliche Testfrage')
