@@ -1,0 +1,28 @@
+{
+  "input_sha256": {
+    "check_owner_dialog_candidate_r2.py": "adf22b6ddf9e386c2564a75fbce48370037cb4fb581e93596276f5cb7e7d70ae",
+    "index.html": "4182ef7e2ab731c959350009eab4225bc2abdb8ae4d1a4c1fb0e88fa67a2205d",
+    "local_model_dialog.py": "5fc636f51a9cf8b86e9c4162b550c9e3c1563c39e085fda33b5393b739dce4bd",
+    "new_session": "f348ff659e2464f40a70723916901b83e072231825388e08306217de1c91ce22",
+    "old_session": "53b9c889a915d131cefbd7c64bcedff77c84f2d74b77730dd50b8716e6c3cde5",
+    "rhodium_owner_dialog.py": "56824cb6cad55a6b88a9b53243bc69b93ac2e2b4927174485cee4d2fb55ea74c",
+    "test_session_model_dialog.py": "0d08cf8dbd5578722b948384b28e0f88708789aa6f6ffe25255cc3bf77103429"
+  },
+  "results": {
+    "after": {
+      "case_count": 12,
+      "exit": 0,
+      "http_third_reply": 200,
+      "log_sha256": "b78104a9be91e8abce862738cfa67a62883d58d1faa2bb85695c633310016a2f"
+    },
+    "before": {
+      "case_count": 1,
+      "exit": 0,
+      "http_third_reply": 502,
+      "log_sha256": "06b9e1dff6191e9b82c25120805fb782b9f48e2850480e51881f88fb10b91a60"
+    }
+  },
+  "schema": "rhodium.owner-dialog-http-history-budget.r1",
+  "scope": "pinned real Handler and session adapter, simulated identity and model server",
+  "script_sha256": "bb4793051746465ae99d019315b42c690633e9629d1e7782b7fa24206bdbef4c"
+}
