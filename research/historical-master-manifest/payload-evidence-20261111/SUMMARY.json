@@ -1,0 +1,11 @@
+{
+  "upstream_root_sha256": "6cbcc467ca97321562eb4eb55e7f4ec083c15b09d5fd7d8043ae914bb27d4c54",
+  "payload_evidence_sha256": "69825641fccbe62f297ab080959b722db0ebd94194d69e783b1c9bb75fc8e501",
+  "missing_restore_source_check_sha256": "2fb128b046c6bbcdfee4301b0b490fd7bb68f1c82565e1a0b5f7fff34106e76e",
+  "byte_and_hash_match": 918,
+  "missing": 148,
+  "existing_over_budget": 90,
+  "matching_originals_for_missing_phases": 3,
+  "missing_phases_with_matching_original": 6,
+  "new_restores": 0
+}
