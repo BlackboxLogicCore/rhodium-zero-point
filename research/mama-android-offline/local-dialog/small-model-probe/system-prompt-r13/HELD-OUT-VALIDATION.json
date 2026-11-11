@@ -1,0 +1,301 @@
+{
+  "schema": "RHODIUM_SYSTEM_PROMPT_COMPARISON_R13",
+  "scope": "WINDOWS_CPU_PUBLIC_FIXTURE_ONLY",
+  "fixtures": [
+    {
+      "name": "de_codeword",
+      "messages": [
+        [
+          "user",
+          "Merke dir das Kennwort BIRKE. Antworte nur mit diesem Wort."
+        ]
+      ],
+      "rendered_prompt": "<|im_start|>user\nMerke dir das Kennwort BIRKE. Antworte nur mit diesem Wort.<|im_end|>\n<|im_start|>assistant\n",
+      "token_ids": [
+        1,
+        4093,
+        198,
+        31180,
+        396,
+        16371,
+        42356,
+        10787,
+        45692,
+        389,
+        5810,
+        9620,
+        30,
+        3778,
+        45692,
+        85,
+        304,
+        315,
+        5379,
+        10244,
+        391,
+        408,
+        401,
+        30,
+        2,
+        198,
+        1,
+        520,
+        9531,
+        198
+      ],
+      "extra_token": 378
+    },
+    {
+      "name": "en_arithmetic",
+      "messages": [
+        [
+          "user",
+          "What is two plus three? Reply with the number only."
+        ]
+      ],
+      "rendered_prompt": "<|im_start|>user\nWhat is two plus three? Reply with the number only.<|im_end|>\n<|im_start|>assistant\n",
+      "token_ids": [
+        1,
+        4093,
+        198,
+        1780,
+        314,
+        827,
+        8055,
+        1296,
+        47,
+        2720,
+        318,
+        351,
+        260,
+        1230,
+        805,
+        30,
+        2,
+        198,
+        1,
+        520,
+        9531,
+        198
+      ],
+      "extra_token": 378
+    },
+    {
+      "name": "de_history",
+      "messages": [
+        [
+          "user",
+          "Mein Testwort lautet WOLKE."
+        ],
+        [
+          "assistant",
+          "WOLKE"
+        ],
+        [
+          "user",
+          "Welches Testwort habe ich genannt?"
+        ]
+      ],
+      "rendered_prompt": "<|im_start|>user\nMein Testwort lautet WOLKE.<|im_end|>\n<|im_start|>assistant\nWOLKE<|im_end|>\n<|im_start|>user\nWelches Testwort habe ich genannt?<|im_end|>\n<|im_start|>assistant\n",
+      "token_ids": [
+        1,
+        4093,
+        198,
+        6407,
+        254,
+        4246,
+        45692,
+        303,
+        1648,
+        305,
+        408,
+        7113,
+        9620,
+        30,
+        2,
+        198,
+        1,
+        520,
+        9531,
+        198,
+        71,
+        7113,
+        9620,
+        2,
+        198,
+        1,
+        4093,
+        198,
+        71,
+        299,
+        2476,
+        4246,
+        45692,
+        2655,
+        85,
+        45202,
+        759,
+        276,
+        399,
+        47,
+        2,
+        198,
+        1,
+        520,
+        9531,
+        198
+      ],
+      "extra_token": 378
+    }
+  ],
+  "records": [
+    {
+      "name": "de_codeword",
+      "bare": {
+        "prompt_tokens": 30,
+        "tokens": [
+          57,
+          5248,
+          18948,
+          346,
+          3543,
+          983
+        ],
+        "stop_token": null,
+        "text": "I'm glad you've found",
+        "expected_answer": false,
+        "stopped": false,
+        "step_ms": [
+          155.645,
+          74.196,
+          64.529,
+          69.255,
+          71.568,
+          64.242
+        ]
+      },
+      "adapter_system": {
+        "prompt_tokens": 119,
+        "tokens": [
+          59,
+          14177,
+          28,
+          198,
+          198,
+          57
+        ],
+        "stop_token": null,
+        "text": "Karen,\n\nI",
+        "expected_answer": false,
+        "stopped": false,
+        "step_ms": [
+          183.69,
+          73.069,
+          70.404,
+          81.132,
+          83.429,
+          72.674
+        ]
+      }
+    },
+    {
+      "name": "en_arithmetic",
+      "bare": {
+        "prompt_tokens": 22,
+        "tokens": [
+          504,
+          2988,
+          314,
+          216,
+          36,
+          30
+        ],
+        "stop_token": null,
+        "text": "The answer is 4.",
+        "expected_answer": false,
+        "stopped": false,
+        "step_ms": [
+          172.854,
+          228.171,
+          141.756,
+          208.177,
+          198.411,
+          200.493
+        ]
+      },
+      "adapter_system": {
+        "prompt_tokens": 111,
+        "tokens": [
+          10345,
+          8055,
+          1296,
+          446,
+          216,
+          35
+        ],
+        "stop_token": null,
+        "text": "Two plus three = 3",
+        "expected_answer": false,
+        "stopped": false,
+        "step_ms": [
+          527.483,
+          330.262,
+          233.072,
+          149.424,
+          215.838,
+          230.139
+        ]
+      }
+    },
+    {
+      "name": "de_history",
+      "bare": {
+        "prompt_tokens": 46,
+        "tokens": [
+          71,
+          7113,
+          9620
+        ],
+        "stop_token": 2,
+        "text": "WOLKE",
+        "expected_answer": true,
+        "stopped": true,
+        "step_ms": [
+          336.436,
+          150.043,
+          215.2,
+          204.213
+        ]
+      },
+      "adapter_system": {
+        "prompt_tokens": 135,
+        "tokens": [
+          71,
+          308,
+          396,
+          17
+        ],
+        "stop_token": 2,
+        "text": "Wolke!",
+        "expected_answer": true,
+        "stopped": true,
+        "step_ms": [
+          575.939,
+          330.679,
+          220.956,
+          238.311,
+          228.079
+        ]
+      }
+    }
+  ],
+  "model_sha256": "cb8df38ff6027d6e5782d572c29386bd1cb8dd77247575b401305f786da620a7",
+  "runtime": "1.31.1",
+  "adapter_sha256": "5fc636f51a9cf8b86e9c4162b550c9e3c1563c39e085fda33b5393b739dce4bd",
+  "system_prompt": "Du bist eine externe lokale Hilfs-KI. Antworte auf Deutsch. Deine Antworten sind Vorschl\u00e4ge. Du hast keinen Zugriff auf Dateien, Box-Kerne oder Werkzeuge. Behaupte keine ausgef\u00fchrten Aktionen oder Tests.",
+  "optimization": "ORT_DISABLE_ALL",
+  "selection": "greedy",
+  "max_new_tokens": 6,
+  "elapsed_seconds": 8.206388999999035,
+  "source_sha256": "d5171ac5a8aa5fa31f2a3d44727e9a29d5f643d859c10aebeb52b29b001ca5d0"
+}
