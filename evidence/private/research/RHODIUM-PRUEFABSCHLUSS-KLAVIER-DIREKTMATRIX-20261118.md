@@ -10,7 +10,7 @@
 
 ## 2. Jetzt ausgeführter separater, synthetischer Pilot
 **Lokales Referenzprogramm:** rhodium_isolierter_pilot.py; Python/cryptography ausschließlich im **Testcontainer**, nicht in der Windows-/Rhodium-Kernimplementierung.
-**Neuer Teststatus:** **23/23 PASS**; künstliche Testfälle, deterministische Eingangsdaten.
+**Neuer Teststatus:** **2 × 23/23 PASS** bei zwei Ausführungen desselben Referenzprogramms; künstliche Testfälle, deterministische Eingangsdaten, je ein neuer flüchtiger RSA-Testschlüssel. Keine unabhängige zweite Implementierung.
 - K1 Fixpunkt/BING, Alias und unbekanntes Signal; K2 Zukunftsdaten-/Quellenreject; K3 Bauantrags-Vorprüfung statt amtlicher Genehmigung, Seismik-Review-Routing;
 - K4 Widerspruch und verbotenes Kernschreiben; K5 korrekte und falsche Vorgängerkette;
 - Synthetische A/B/C-Wellenform-Zeitverschiebung **2 und 5 Test-Samples** erkannt; fehlende Station, unterschiedliche Zeitbasis, doppelte Stationskennung abgewiesen;
@@ -20,8 +20,9 @@
 
 **Referenz-Datei-Hashes des getrennten Nachweisarchivs:**
 - rhodium_isolierter_pilot.py: SHA-256 `21c4c513411ecdac3f9cf652b7298fa6c4f4de45c8c5ae1672e9b7344c534f20`
-- pilot_ergebnis.json: SHA-256 `fee34c929a83b888eb6823b99aa51cef641154148a98b84dcc8eba9699179eb1`
-- PRUEFABSCHLUSS_KI_SEISMIK_SEAL_20261118.md: SHA-256 `bc222dc0049e7ce17c2978a7f2794527048f309ef965f99355fa3273753de431`
+- pilot_ergebnis_lauf1.json: SHA-256 `fee34c929a83b888eb6823b99aa51cef641154148a98b84dcc8eba9699179eb1`
+- pilot_ergebnis_lauf2.json (auch pilot_ergebnis.json): SHA-256 `01e91c16cb95a52de60906909dd19d2febfbdc6ba92097b3e4dade4afcedf055`
+- PRUEFABSCHLUSS_KI_SEISMIK_SEAL_20261118.md: SHA-256 `0a62c7b087289630b846703f2f39a77006df276cda06dffea503b193b9409438`
 
 **Beweisgrenze:** Die 23/23 messen nur die selbst definierten synthetischen Testfälle des unabhängigen Referenzprogramms, **nicht** die echte autonome KI, nicht die aktive Mama/Arbeiterbox, keine Erdbeben-Frühwarnung und keine qualifizierte Signatur/TÜV-Prüfung. Kein Besitzergerät- oder Outdoor-E2E-Lauf.
 
@@ -41,3 +42,14 @@
 6. Shopify-Seiten erst nach tatsächlich bestätigtem API-Zugang vollständig auf Metadaten und Funktion prüfen.
 
 **Freigabestatus:** `test_reference_model=23/23_PASS`; `real_owner_AI_test=NOT_EXECUTED`; `real_seismic_raw_AD=NOT_EXECUTED`; `product_seal=NOT_ISSUED`; `owner_core_changes=NO`; `box_deployment=NO`; `publication=NO`; `owner_release=NO`.
+
+
+## 5. Weitere frühere Anwendungs- und Geschäftsfelder: vollständig getrennt erfassen
+
+**Digitaler Tresor und Briefkasten:** gesicherte Dokumente, übermittelte Nachrichten, Zugangsnachweise, Auftrag-/Kundenkette, separater Herkunfts-/Integritätsprüfbericht, Dienstansätze `Rhodium Verify`, `Rhodium Mailbox`, `Rhodium Transfer` (Konzept, nicht produktiv bewiesen).
+
+**Behörden und Bauwirtschaft:** KI-formale Bauantragsvorprüfung, genehmigter digitaler Datenaustausch, Nachweis über unveränderte Dokumente, Notariatsunterlagen; gesetzliche Notarpflichten und hoheitliche Entscheidungen werden dadurch nicht aufgehoben. Keine konkrete Zeitersparnis belegt.
+
+**Weitere Kandidaten:** Luftfahrt/Wartung, zivile Passagierbeförderung, Schifffahrt, Logistik, Rechenzentren, Banken, Energie, Industrie. Noch keine regulatorische/technische Branchenzulassung.
+
+**Getrennte Außenwege:** KOINNOvationsplatz Präsentation, EPO IPscore Einordnung, EU DSS Format-/Signatur-Demo, TÜV als mögliche unabhängige Prüfung, Kaggle Veröffentlichung; keine Anmeldung, kein Upload und keine Kosten ausgelöst. Auch diese Konzepte sind keine nachgewiesenen Besitzer-KI-Funktionen.
