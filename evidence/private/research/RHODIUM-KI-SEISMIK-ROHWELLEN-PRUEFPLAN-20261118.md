@@ -73,3 +73,8 @@ Rhodium-KI soll als Forschungs- und Prüfmodell Begriffe und Signale nicht nur i
 `P0=NO_ORIGINAL_MODIFICATION`
 
 Querverweise: private Arbeiterbox-Fortschrittsakte 18.11.; `Rhodium_Germany_Verstaendnis_Skizze_2026-11-17.md`, `Rhodium_Fortlaufende_Gesamtskizze_2026-11-18.md`, `Rhodium-Benchmark-Gesamtpaket-2026-11-16.md`. Neue Erprobung nur separat isoliert und mit protokollierter Zustimmung für eine spätere produktive Übernahme.
+
+
+## Ergänzung: Klavier-Fixpunkt / unmittelbare Matrix-Zuordnung – isolierter Test
+
+Die [private Abschlussakte](RHODIUM-PRUEFABSCHLUSS-KLAVIER-DIREKTMATRIX-20261118.md) präzisiert K7: bekannten eindeutigen Eingang über feste Signal-ID und Kontext direkt dem zulässigen Prüfweg zuordnen, nicht blind suchen; unbekannt/mehrdeutig BLOCKED/REVIEW. **Isolierter Prototyp 23/23 synthetische Tests PASS**, einschließlich temporärem RSA-PSS-Verifikationstest und synthetischer Drei-Stations-Zeitdifferenz. Diese Ergebnisse sind **kein** Live-A–D-Test, keine produktive Besitzer-KI-Abnahme und keine Kernübernahme. HTML-/Shopify-Metadatenbefunde sind ein anderes Prüfgebiet. Das isolierte Programm und das JSON-Log liegen im separat herunterladbaren Nachweisarchiv; dessen SHA-256-Werte sind in der Abschlussakte verzeichnet.
