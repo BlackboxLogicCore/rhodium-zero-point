@@ -78,3 +78,8 @@ Weitere Ideen (z. B. Weltmatrix, Lebensschrank, Vermittlung, Finanz-/Partnerabl�
 **KI-Verständnisprüfung als neue Prüfspezifikation:** K1 Quellen-/Begriffsidentität, K2 Zeit/Ort, K3 Relations- und Ursachenabgrenzung, K4 Widersprüche/Negativtests, K5 fortlaufende Aufgaben- und Nachweiskette, K6 P=0/Byte- und Kernintegrität. **Keine neue produktive KI-Abnahme.**
 
 Die neue Akte ist **nur auf diesem privaten Staging-Branch** angelegt. Sie ist **nicht** die aktive Arbeiterbox. Eine Übernahme bleibt den getrennten Prüfgates und persönlicher Freigabe vorbehalten.
+
+
+## Nachtrag: Klavier-/BING-Fixpunktmethodik und kontrollierter Pilot (18.11.2026)
+
+Die gesonderte private [Prüfabschlussakte](../research/RHODIUM-PRUEFABSCHLUSS-KLAVIER-DIREKTMATRIX-20261118.md) hält direkte deterministische Zuordnung registrierter Signal-/Kontext-Fixpunkte ohne Vollsuche fest. Ein unabhängiger isolierter Referenztest meldete **23/23 synthetische Fälle PASS**: Kontext-, Negativ-, Dreistationen-Synthetik- und temporäre RSA-PSS-Signaturverifikation. **Kein realer Owner-KI-PASS, keine echte Seismik-A–D-Messung und keine produktive Prüfsiegel-Abnahme.** Seitenmetadaten wurden separat geprüft; Shopify API aktuell BLOCKED. Dieser Branch ist keine ausgeführte Arbeiterbox.
