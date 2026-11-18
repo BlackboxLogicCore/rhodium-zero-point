@@ -66,3 +66,15 @@ Weitere Ideen (z. B. Weltmatrix, Lebensschrank, Vermittlung, Finanz-/Partnerabl�
 `external_publication=NO`  
 `production_approval=NO`  
 `P0_policy=ORIGINALS_UNCHANGED`
+
+## 7. Nachtrag 18.11.2026: neue seismische A–D-Rohwellenprüfung und KI-K1–K6
+
+**Eigenständige private Forschungsakte gesichert:** [Rhodium KI- und Seismik-Rohwellen-Prüfplan (intern)](../research/RHODIUM-KI-SEISMIK-ROHWELLEN-PRUEFPLAN-20261118.md).
+
+**Seismik-Prüfidee:** Mindestens drei zeitlich synchronisierte Original-Messstationen; A Einzelstation/Grundschwingungen, B räumliche und zeitliche Beziehungen, C Laufzeiten/Phasenverschiebung/Interferenz, D Gegenprüfung mit Ereignissen, Wetter und Sensorqualität. Hypothese: relationale Anomalien könnten im Einzelfall früher als Einzelamplituden auffallen. **Keine ausgeführte A–D-Prüfung und keine belegte Erdbebenvorhersage.** Ein Abruf von `IU.ANMO.00.BHZ` war wegen Zeitüberschreitung blockiert.
+
+**Alte seismische PASS getrennt erhalten:** historische 194/194 USGS-IDs (Katalogabgleich vom 12.11.) und frühere EarthScope-Decoderstichprobe (350/350 Datensätze) sind keine A–D-Rohwellen-Testresultate.
+
+**KI-Verständnisprüfung als neue Prüfspezifikation:** K1 Quellen-/Begriffsidentität, K2 Zeit/Ort, K3 Relations- und Ursachenabgrenzung, K4 Widersprüche/Negativtests, K5 fortlaufende Aufgaben- und Nachweiskette, K6 P=0/Byte- und Kernintegrität. **Keine neue produktive KI-Abnahme.**
+
+Die neue Akte ist **nur auf diesem privaten Staging-Branch** angelegt. Sie ist **nicht** die aktive Arbeiterbox. Eine Übernahme bleibt den getrennten Prüfgates und persönlicher Freigabe vorbehalten.
