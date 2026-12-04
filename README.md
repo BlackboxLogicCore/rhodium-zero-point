@@ -1,4 +1,4 @@
-# RHODIUM GERMANY — Made in Germany
+﻿# RHODIUM GERMANY — Made in Germany
 **Technologieunabhängig. Datenschutzorientiert. Überprüfbar.**
 
 Deterministische Datenintegrität, isolierte Nachweisablage und Echtzeit-Telemetrie-Validierung nach dem Zero-Knowledge-Prinzip.
@@ -10,7 +10,7 @@ Deterministische Datenintegrität, isolierte Nachweisablage und Echtzeit-Telemet
 
 ## Lizenz- & Solidar-Modell
 1. **Solidar- & Schutz-Tarif (0 €):** Kostenfreie Basis-Absicherung für Kleinstbetriebe und wirtschaftlich belastete Unternehmen.
-2. **Industrie- & Sanierungspilot:** Befristete kostenfreie Pilotphase für Produktions- und Automobilstandorte im Umbruch.
+2. **Industrie- & Sanierungspilot:** Befristete Vertraglich geregeltes Start-Kontingent für Produktions- und Automobilstandorte im Umbruch.
 3. **Banken, Enterprise & Channel:** Individuelle Baseline-Vermessung, Volumen-Lizenzen und Revenue-Share-Partnerschaften.
 
 Web: https://rhodium-germany.de | Kontakt: info@rhodium-germany.tech
