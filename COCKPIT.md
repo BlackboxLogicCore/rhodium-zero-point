@@ -1,6 +1,6 @@
 ﻿# RHODIUM GERMANY GLOBAL IT — LIVE SYSTEM- & PARTNER-COCKPIT
 
-**Stand:** 2026-12-04T17:53:45Z  
+**Stand:** 2026-12-04T18:07:48Z  
 **Anbieter:** Rhodium Germany Global IT (Dortmund, Made in Germany)  
 **Web:** https://rhodium-germany.de | **Kontakt:** info@rhodium-germany.tech  
 **Abnahmekriterium:** `P = 0` | `ExitCode 0`
