@@ -1,6 +1,6 @@
-﻿# RHODIUM GERMANY GLOBAL IT — LIVE SYSTEM- & PARTNER-COCKPIT
+﻿# RHODIUM GERMANY GLOBAL IT - LIVE SYSTEM- & PARTNER-COCKPIT
 
-**Stand:** 2026-12-04T17:52:08Z  
+**Stand:** 2026-12-04T17:52:48Z  
 **Anbieter:** Rhodium Germany Global IT (Dortmund, Made in Germany)  
 **Web:** https://rhodium-germany.de | **Kontakt:** info@rhodium-germany.tech  
 **Abnahmekriterium:** `P = 0` | `ExitCode 0`
@@ -25,8 +25,8 @@ Rhodium Germany Global IT dockt nahtlos an bestehende Unternehmens-, Cloud- und 
 | Säule | Baustein | Konditionen & Mechanik |
 | :--- | :--- | :--- |
 | **Säule 1** | **Start-Kontingent** | **4.999 €** (12er-Startpaket) oder **7.500 €** (24er-Kontingent) |
-| **Säule 2** | **Savings Share** | **20 % – 35 %** Beteiligung an nachgewiesenen Strom- und Infrastruktureinsparungen |
-| **Säule 3** | **Revenue Share (5 Jahre)** | **40 % – 60 %** Netto-Lizenzanteil über 5 Jahre; Betrieb & Vertrieb durch den Partner |
+| **Säule 2** | **Savings Share** | **20 % - 35 %** Beteiligung an nachgewiesenen Strom- und Infrastruktureinsparungen |
+| **Säule 3** | **Revenue Share (5 Jahre)** | **40 % - 60 %** Netto-Lizenzanteil über 5 Jahre; Betrieb & Vertrieb durch den Partner |
 | **Säule 4** | **Exklusivität / White-Label** | **+25 %** White-Label-Aufschlag bzw. jährliche Mindestgarantie ab **25.000 € / Jahr** |
 
 ---
