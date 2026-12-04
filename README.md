@@ -1,4 +1,6 @@
-﻿# RHODIUM GERMANY — Made in Germany
+﻿> **Live System- & Partner-Cockpit:** [COCKPIT.md direkt öffnen](./COCKPIT.md) (Stand: 2026-12-04T16:28:59Z | `P = 0`)
+
+# RHODIUM GERMANY — Made in Germany
 **Technologieunabhängig. Datenschutzorientiert. Überprüfbar.**
 
 Deterministische Datenintegrität, isolierte Nachweisablage und Echtzeit-Telemetrie-Validierung nach dem Zero-Knowledge-Prinzip.
@@ -14,3 +16,4 @@ Deterministische Datenintegrität, isolierte Nachweisablage und Echtzeit-Telemet
 3. **Banken, Enterprise & Channel:** Individuelle Baseline-Vermessung, Volumen-Lizenzen und Revenue-Share-Partnerschaften.
 
 Web: https://rhodium-germany.de | Kontakt: info@rhodium-germany.tech
+
