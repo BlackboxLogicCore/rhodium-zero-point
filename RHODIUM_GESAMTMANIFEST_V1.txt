@@ -4,7 +4,7 @@ RHODIUM GERMANY GLOBAL IT - GESAMTMANIFEST FORSCHUNGSPRUEFSTAND (V1.0)
 Aussteller        : Rhodium Germany Global IT (Made in Germany)
 Erstellungszeit   : 2026-12-04T09:24:00Z
 Abnahmekriterium  : P = 0 (Deterministische Integritaet, Riegel & Recovery)
-Kern-Status       : Innerer Kern vollstaendig unter Verschluss
+Kern-Status       : Systemarchitektur vollstaendig unter Verschluss
 --------------------------------------------------------------------------------
 VERIFIZIERTE EINZELNACHWEISE (SHA-256):
 [TEST 01] Forensik & Bitidentisches Recovery : 87C222C879F4A7760663C14690020DFF1FA7366D09975C3BCDBE12DFBFCF1FC3
@@ -17,3 +17,4 @@ Fehlerquote (P)                                  : 0
 ExitCode                                         : 0
 ================================================================================
 MASTER-SHA-256-SIEGEL: FF2E51266FF9F28F6D9D3299B4A6C183FA37274EA952F79D21EBC7130E3F2B6B
+

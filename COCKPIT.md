@@ -1,37 +1,37 @@
 ﻿# RHODIUM GERMANY GLOBAL IT — LIVE SYSTEM- & PARTNER-COCKPIT
 
-**Stand:** 2026-12-04T16:28:59Z  
+**Stand:** 2026-12-04T17:52:08Z  
 **Anbieter:** Rhodium Germany Global IT (Dortmund, Made in Germany)  
 **Web:** https://rhodium-germany.de | **Kontakt:** info@rhodium-germany.tech  
-**Abnahmekriterium:** `P = 0` | `ExitCode 0` | **Innerer Kern:** 100 % unter Verschluss
+**Abnahmekriterium:** `P = 0` | `ExitCode 0`
 
 ---
 
-## 1. Verifizierter System- & Prüfstand-Status
+## 1. Leistungsprofil & Integration
 
-| Modul / Schicht | Funktion | Prüfstand-Status | Nachweis / Messprinzip |
-| :--- | :--- | :--- | :--- |
-| **Direkte Matrix-Ablesung** | Ergebnis + Nachweispfad statt schwerer Neuberechnung | **AKTIV (P = 0)** | Reduktion von CPU-Last, Hardware-Bedarf und Stromverbrauch |
-| **1. Das Auge** | Lückenlose Protokollierung der Übertragungswege | **AKTIV (P = 0)** | Deterministische Pfad-Nachvollziehbarkeit von A nach B |
-| **2. Der Türsteher** | Vorgelagerter Schnittstellen-Riegel | **AKTIV (P = 0)** | Sofortige Anomalie-Abwehr vor dem Produktivsystem ohne Dateneinsicht |
-| **3. Der Transporteur** | Kryptografisch versiegelte Weiterleitung | **AKTIV (P = 0)** | Unveränderte SHA-256-gesicherte Durchlaufprüfung |
-| **4. Der Tresor** | Getrennte, geschützte Sicherungsbestände | **AKTIV (P = 0)** | Isolierte Knotenhaltung ohne Abhängigkeit von Einzelanbietern |
-| **5. Die Wiederherstellung** | Bitidentische Rückgewinnung nach Blackouts | **AKTIV (P = 0)** | Reproduzierbare Wiederherstellung mit `ExitCode 0` |
+Rhodium Germany Global IT dockt nahtlos an bestehende Unternehmens-, Cloud- und Rechenzentrums-Infrastrukturen an, um Rechenlast, Energieverbrauch und Ausfallrisiken messbar zu senken.
+
+| Leistungsbereich | Wirkung im laufenden Betrieb | Prüfstand-Status |
+| :--- | :--- | :--- |
+| **Universelle Integration** | Nahtloses Andocken an bestehende IT-, Cloud- und Netzwerk-Infrastrukturen | **AKTIV (P = 0)** |
+| **Last- & Energie-Reduktion** | Messbare Senkung von CPU-Auslastung, Kühlungsbedarf und Stromkosten | **AKTIV (P = 0)** |
+| **Schnittstellen-Absicherung** | Sofortige Erkennung und Abwehr von Anomalien im laufenden Betrieb | **AKTIV (P = 0)** |
+| **Integrität & Wiederherstellung** | SHA-256-gesicherte Prüfbelege und bitidentische Wiederherstellung (`ExitCode 0`) | **AKTIV (P = 0)** |
 
 ---
 
-## 2. Kommerzielle B2B- & Lizenzpartner-Architektur (5-Jahres-Plan)
+## 2. B2B- & Lizenzpartner-Modell (5-Jahres-Struktur)
 
 | Säule | Baustein | Konditionen & Mechanik |
 | :--- | :--- | :--- |
-| **Säule 1** | **Eintrittsgeld & Start-Kontingent** | **4.999 €** (12er-Startpaket) oder **7.500 €** (volles 24er-Kontingent vorbereiteter Gatekeeper-Pakete) |
-| **Säule 2** | **Savings Share (Energie & Hardware)** | **20 % – 35 %** Beteiligung an nachweisbar eingesparten Strom-, Kühlungs- und Rechenlastkosten |
-| **Säule 3** | **Revenue Share (5-Jahres-Vertrag)** | **40 % – 60 %** Netto-Lizenzanteil über 5 Jahre; Kundenbetrieb & Abrechnung übernimmt der Partner |
-| **Säule 4** | **Exklusivität & White-Label** | **+25 %** White-Label-Aufschlag bzw. jährliche Mindestgarantie ab **25.000 € / Jahr** |
+| **Säule 1** | **Start-Kontingent** | **4.999 €** (12er-Startpaket) oder **7.500 €** (24er-Kontingent) |
+| **Säule 2** | **Savings Share** | **20 % – 35 %** Beteiligung an nachgewiesenen Strom- und Infrastruktureinsparungen |
+| **Säule 3** | **Revenue Share (5 Jahre)** | **40 % – 60 %** Netto-Lizenzanteil über 5 Jahre; Betrieb & Vertrieb durch den Partner |
+| **Säule 4** | **Exklusivität / White-Label** | **+25 %** White-Label-Aufschlag bzw. jährliche Mindestgarantie ab **25.000 € / Jahr** |
 
 ---
 
-## 3. Kryptografische Prüfsiegel & Sicherheitsgrenzen
+## 3. Verifizierter Prüfstand-Nachweis
 
 * **Master-SHA-256-Siegel (Gesamtmanifest V1.0):** `FF2E51266FF9F28F6D9D3299B4A6C183FA37274EA952F79D21EBC7130E3F2B6B`
-* **Kernschutz-Garantie:** Der geschützte innere Kern verbleibt zu 100 % offline unter Verschluss. Dieses öffentliche Cockpit dokumentiert ausschließlich freigegebene Prüfergebnisse und Schnittstellen-Spezifikationen.
+* **Status:** Deterministische Verifikation abgeschlossen (`P = 0`, `ExitCode 0`).
