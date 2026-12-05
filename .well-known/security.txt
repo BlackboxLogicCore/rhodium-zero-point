@@ -1,0 +1,4 @@
+﻿Contact: mailto:info@rhodium-germany.tech
+Preferred-Languages: de, en, ru, zh, ja, fr, es, ar
+Canonical: https://rhodium-germany.de/.well-known/security.txt
+Policy: https://rhodium-germany.de/rechtliches.html

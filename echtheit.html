@@ -27,6 +27,27 @@
     <h2>Für Unternehmen: Minimale Last &amp; lückenlose Nachweise</h2>
     <p>Statt gigantische Datenmengen dauerhaft neu zu verarbeiten, prüft unser Verfahren ausschließlich kompakte kryptografische Prüfsummen. Das reduziert Serverlast und Energieverbrauch auf das technische Minimum und liefert revisionssichere Prüfprotokolle.</p>
   </div>
+    <div class="card" id="local-hash-box">
+    <h2>Live-Test: Lokaler SHA-256-Fingerabdruck (Ohne Cloud-Upload)</h2>
+    <p>Wählen Sie eine beliebige Datei auf Ihrem Gerät. Die Berechnung erfolgt ausschließlich lokal in Ihrem Browser &ndash; Ihre Datei wird niemals übertragen.</p>
+    <input type="file" id="file-input" style="margin:10px 0;color:#e5e7eb;">
+    <pre id="hash-output" style="background:#0b0f17;border:1px solid #374151;padding:12px;border-radius:6px;font-size:0.85rem;overflow-x:auto;color:#34d399;">Bereit für lokale Prüfung...</pre>
+  </div>
+  <script>
+  document.getElementById("file-input").addEventListener("change", async function(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    const buf = await f.arrayBuffer();
+    const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+    const hex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+    const ts = new Date().toISOString();
+    document.getElementById("hash-output").textContent =
+      "DATEI:       " + f.name + " (" + f.size + " Bytes)\n" +
+      "ZEITSTEMPEL: " + ts + "\n" +
+      "SHA-256:     " + hex + "\n" +
+      "STATUS:      LOKAL_VERIFIZIERT (KEIN_UPLOAD)";
+  });
+  </script>
   <footer>
     Rhodium Germany Global IT &ndash; Kai Kuhnert, Dortmund &bull; Web: rhodium-germany.de &bull; Kontakt: info@rhodium-germany.tech &bull; <a href="rechtliches.html" style="color:#60a5fa;text-decoration:none;">Impressum, Datenschutz &amp; Partner-Regeln</a>
   </footer>
@@ -34,6 +55,7 @@
 <script src="lang.js"></script>
 </body>
 </html>
+
 
 
 
